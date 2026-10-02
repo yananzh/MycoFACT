@@ -766,13 +766,7 @@ class MainWindow(QMainWindow):
         path = os.path.abspath(path)
         output_directory = os.path.dirname(path)
         try:
-            save_project(path, self.sequences, self.hits, self.selected_refs, self.results,
-                         self.settings, self.confirmed, self.exported, self.chosen_ref,
-                         workspace={"import_text": self.page_import.import_box.toPlainText(),
-                                    "local_references": self.local_references,
-                                    "reference_mode": self.reference_mode,
-                                    "task_log": self.task_log,
-                                    "last_export_dir": output_directory})
+            self._write_project(path)
         except (OSError, ValueError, TypeError) as ex:
             QMessageBox.warning(self, "Save failed", str(ex))
             return False
@@ -782,6 +776,50 @@ class MainWindow(QMainWindow):
         self.dirty = False
         self.setWindowModified(False)
         return True
+
+    def _write_project(self, path: str):
+        """把当前状态写为项目 JSON（无对话框、不改任何窗口状态）；异常向上抛。"""
+        save_project(path, self.sequences, self.hits, self.selected_refs, self.results,
+                     self.settings, self.confirmed, self.exported, self.chosen_ref,
+                     workspace={"import_text": self.page_import.import_box.toPlainText(),
+                                "local_references": self.local_references,
+                                "reference_mode": self.reference_mode,
+                                "task_log": self.task_log,
+                                "last_export_dir": os.path.dirname(path)})
+
+    def autosave_project(self, out_dir: str) -> str:
+        """导出时把项目文件随 feature table 一并写进输出目录（page 4 默认输出）。
+
+        成功返回 ""，同时项目收编为输出目录内的文件（此后 Ctrl+S 继续存这里）；
+        失败返回原因（导出本身不受影响）。输出目录已有别的项目文件时先确认再
+        覆盖，避免静默清掉其他会话的进度。
+        """
+        if not self.page_review.flush_validation():
+            return "fix the invalid annotation edits on step 3 first"
+        name = os.path.basename(self.project_path) if self.project_path \
+            else "MycoFACT_project.json"
+        target = os.path.join(out_dir, name)
+        same = bool(self.project_path) and \
+            os.path.normcase(os.path.abspath(self.project_path)) == \
+            os.path.normcase(os.path.abspath(target))
+        if not same and os.path.exists(target):
+            answer = QMessageBox.question(
+                self, "Replace project file",
+                f"The output folder already contains {name}.\n"
+                "Replace it with the current project?",
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.No)
+            if answer != QMessageBox.StandardButton.Yes:
+                return f"kept the existing {name}"
+        try:
+            self._write_project(target)
+        except (OSError, ValueError, TypeError) as ex:
+            return str(ex)
+        self.project_path = target
+        self.dirty = False
+        self.setWindowModified(False)
+        self.log(f"Saved project: {target}")
+        return ""
 
     def _new_project(self, checked=False):
         if not self._confirm_discard_changes():

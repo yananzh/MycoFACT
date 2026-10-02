@@ -95,7 +95,9 @@ python main.py
 通过 **Save / Save As** 保存 JSON 项目，通过 **Open** 恢复。项目包含已导入序列、
 尚未导入的文本、参考、结果、确认状态、设置和任务日志。由于比对上下文不序列化，
 恢复的注释可查看、导出，重新注释后才可编辑。**Log** 保留任务消息与失败详情；
-关闭或替换未保存项目时，可选择保存、丢弃或取消。
+导出时项目文件会自动随 feature table 写入输出目录，因此以导出收尾的会话关闭时
+不再弹保存提示；仅当存在未随导出保存的改动时，关闭或替换项目才会让用户选择
+保存、丢弃或取消。
 
 编辑后显示 **Awaiting validation**，导出前会完成验证；无法解析的单元格必须先修正。
 人工确认绑定采纳结果，编辑、切换参考、重新注释或验证变化后会失效。
@@ -134,6 +136,7 @@ python main.py presets
 | ---- | ---- |
 | `<SeqID>.tbl` + `<SeqID>.fsa` | 每条序列的 feature table 与配对 FASTA |
 | `all_features.tbl` | 所有已注释序列的 `>Feature` 记录合并为一个多记录文件，可整文件上传 BankIt（无任何序列产出 feature 时不生成） |
+| `MycoFACT_project.json` | 界面导出时自动写入输出目录的项目文件（此前保存过则沿用原文件名），可用 **Open** 重新打开续作 |
 | `validation_report.csv` | 总体验证报告 |
 | `.mycofact-outputs.json` | 内部产物清单；保留在输出目录中，不上传 BankIt |
 

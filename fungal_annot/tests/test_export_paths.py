@@ -7,7 +7,7 @@ from PyQt6.QtWidgets import QFileDialog, QMessageBox
 
 from fungal_annot.core.models import SeqInput
 from fungal_annot.services.pipeline import annotate_sequence
-from fungal_annot.services.project_store import save_project
+from fungal_annot.services.project_store import load_project, save_project
 
 
 def test_default_export_writes_next_to_fasta(window, tmp_path, monkeypatch,
@@ -156,3 +156,99 @@ def test_unsuccessful_save_as_preserves_directory(window, tmp_path, monkeypatch,
     assert window.project_path == original
     assert window.page_export.dir_edit.text() == str(tmp_path)
     assert window.last_export_dir == str(tmp_path)
+
+
+def _annotated_window(window, tmp_path, monkeypatch, ref_record_seq, ref_gb_text,
+                      out_dir):
+    """导入 + 离线注释一条序列，输出目录指向 out_dir；返回 out 目录。"""
+    source = tmp_path / "input" / "query.fasta"
+    source.parent.mkdir()
+    query = ref_record_seq[0][300:1600]
+    source.write_text(f">sample\n{query}\n", encoding="utf-8")
+    window.page_import.import_box.load_paths([str(source)])
+    window.add_sequence(SeqInput("sample", query, "tef1"))
+    window.results["sample"] = {"REF": annotate_sequence(
+        window.sequences[0], window.make_config(), reference_gb_text=ref_gb_text)}
+    monkeypatch.setattr(QMessageBox, "information", lambda *a, **k: None)
+    window.page_export.dir_edit.setText(str(out_dir))
+    return out_dir
+
+
+def test_export_autosaves_project_into_output_folder(window, tmp_path, monkeypatch,
+                                                     ref_record_seq, ref_gb_text):
+    """page 4 默认输出包含项目文件：从未手动保存的项目在导出时随 feature table
+    一起写进输出目录并收编为当前项目，导出后的关闭不再弹未保存提示。"""
+    out = _annotated_window(window, tmp_path, monkeypatch, ref_record_seq,
+                            ref_gb_text, tmp_path / "MycoFACT_out")
+    questions = []
+    monkeypatch.setattr(QMessageBox, "question",
+                        lambda *a, **k: questions.append(a)
+                        or QMessageBox.StandardButton.Yes)
+    window.page_export._export()
+    project = out / "MycoFACT_project.json"
+    assert project.exists()
+    assert window.project_path == str(project)
+    assert not window.dirty
+    assert not questions          # 全程无需任何确认弹窗
+    (sequences, _h, _s, results, _st, _c, _e, _ch) = load_project(str(project))
+    assert [s.seq_id for s in sequences] == ["sample"]
+    assert results["sample"]["REF"].features
+
+
+def test_export_adopts_project_saved_elsewhere(window, tmp_path, monkeypatch,
+                                               ref_record_seq, ref_gb_text):
+    """项目此前存在别处时，导出按原文件名在输出目录另存一份并收编；
+    此后 Ctrl+S 继续保存输出目录内的这份。"""
+    _annotated_window(window, tmp_path, monkeypatch, ref_record_seq,
+                      ref_gb_text, tmp_path / "first_out")
+    saved_dir = tmp_path / "saved"
+    saved_dir.mkdir()
+    project = saved_dir / "project.json"
+    monkeypatch.setattr(QFileDialog, "getSaveFileName", lambda *a, **k: (str(project), ""))
+    monkeypatch.setattr(QMessageBox, "warning", lambda *a, **k: None)
+    assert window._save_project()
+    out = tmp_path / "second_out"
+    window.page_export.dir_edit.setText(str(out))
+    window.page_export._export()
+    assert (out / "project.json").exists()
+    assert window.project_path == str(out / "project.json")
+    assert not window.dirty
+
+
+def test_export_declines_to_overwrite_foreign_project_file(window, tmp_path,
+                                                           monkeypatch,
+                                                           ref_record_seq,
+                                                           ref_gb_text):
+    """输出目录已有一个非当前项目的同名项目文件时先确认：拒绝则保留原文件，
+    导出照常完成（仅缺项目文件，关闭时会照常询问保存）。"""
+    out = _annotated_window(window, tmp_path, monkeypatch, ref_record_seq,
+                            ref_gb_text, tmp_path / "MycoFACT_out")
+    out.mkdir(parents=True, exist_ok=True)
+    foreign = out / "MycoFACT_project.json"
+    foreign.write_text('{"from": "previous session"}', encoding="utf-8")
+    monkeypatch.setattr(QMessageBox, "question",
+                        lambda *a, **k: QMessageBox.StandardButton.No)
+    window.page_export._export()
+    assert (out / "sample.tbl").exists()
+    assert foreign.read_text(encoding="utf-8") == '{"from": "previous session"}'
+    assert window.project_path is None
+    assert window.dirty
+
+
+def test_export_replaces_foreign_project_file_after_confirm(window, tmp_path,
+                                                            monkeypatch,
+                                                            ref_record_seq,
+                                                            ref_gb_text):
+    out = _annotated_window(window, tmp_path, monkeypatch, ref_record_seq,
+                            ref_gb_text, tmp_path / "MycoFACT_out")
+    out.mkdir(parents=True, exist_ok=True)
+    foreign = out / "MycoFACT_project.json"
+    foreign.write_text('{"from": "previous session"}', encoding="utf-8")
+    monkeypatch.setattr(QMessageBox, "question",
+                        lambda *a, **k: QMessageBox.StandardButton.Yes)
+    window.page_export._export()
+    saved = json.loads(foreign.read_text(encoding="utf-8"))
+    assert saved["version"] == 2
+    assert [s["seq_id"] for s in saved["sequences"]] == ["sample"]
+    assert window.project_path == str(foreign)
+    assert not window.dirty

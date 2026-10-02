@@ -106,7 +106,10 @@ Use **Save / Save As** to save a JSON project and **Open** to resume it. The pro
 includes imported sequences, unimported text, references, results, confirmations,
 settings, and the task log. Restored annotations are read-only until re-annotated
 because alignment context is not serialized. **Log** retains task messages and
-failure details. Closing or replacing a modified project offers Save / Discard / Cancel.
+failure details. Exporting saves the project file into the output folder
+automatically, so a session that ends with an export closes without a save prompt;
+Closing or replacing a modified project that was not exported offers
+Save / Discard / Cancel.
 
 Edits show **Awaiting validation** until rechecked. Export completes validation first;
 invalid cell syntax must be corrected. Confirmation applies to the adopted result and
@@ -149,6 +152,7 @@ python main.py presets
 | ---- | ----------- |
 | `<SeqID>.tbl` + `<SeqID>.fsa` | Feature table and paired FASTA per sequence |
 | `all_features.tbl` | All annotated records' `>Feature` blocks combined into a single multi-record file, uploadable as a whole to BankIt (omitted when no sequence produced features) |
+| `MycoFACT_project.json` | Project file written into the output folder by every GUI export (keeps its earlier name when the project was saved before), so the run can be reopened with **Open** |
 | `validation_report.csv` | Overall validation report |
 | `.mycofact-outputs.json` | Internal output manifest; keep it in the output directory, do not upload it to BankIt |
 

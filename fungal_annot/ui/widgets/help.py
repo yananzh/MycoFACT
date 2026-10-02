@@ -138,8 +138,10 @@ Qualifiers use <code>key: value</code>, one per line.</p>
 <li><b>Open output folder</b> to find per-sequence <code>.tbl</code> files
 and the combined <code>all_features.tbl</code>.</li>
 </ol>
-<p>The project file and results share one folder. For imported FASTA files,
-the default is <code>MycoFACT_out</code> beside the first loaded file.</p>
+<p>Exporting also saves the project file (<code>MycoFACT_project.json</code>)
+into the output folder, so the run can be reopened later and closing the app
+afterwards needs no extra save. For imported FASTA files, the default folder
+is <code>MycoFACT_out</code> beside the first loaded file.</p>
 <p>Upload the table(s) with the matching FASTA in {_SUBMISSION_LINKS[0]}.
 Enter organism and source details in the portal.</p>
 <p>Keep <code>.mycofact-outputs.json</code>. If an existing file conflicts,

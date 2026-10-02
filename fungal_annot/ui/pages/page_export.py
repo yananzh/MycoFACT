@@ -61,7 +61,8 @@ class PageExport(QWidget):
         self.b_export = QPushButton("Export Feature Table")
         self.b_export.setObjectName("PrimaryButton")
         self.b_export.setToolTip("Write one five-column .tbl file per sequence, "
-                                 "plus a combined all_features.tbl with all records")
+                                 "plus a combined all_features.tbl with all records; "
+                                 "the project file is saved into the same folder")
         self.b_export.clicked.connect(self._export)
         b_open = QPushButton("Open output folder")
         b_open.clicked.connect(self._open_folder)
@@ -214,6 +215,9 @@ class PageExport(QWidget):
         self.win.exported = bool(written)
         self.win.mark_dirty()
         self.win.update_summary()
+        # 项目文件随本次导出默认写进输出目录：正常流程导出后即已保存，
+        # 关闭/新建/打开不再弹"未保存项目"提示；失败不拦导出，只附说明
+        note = self.win.autosave_project(out)
         msg = (f"Wrote {len(written)} .tbl file(s) to:\n{out}\n\n"
                + "\n".join(os.path.basename(w) for w in written))
         if skipped:
@@ -222,6 +226,11 @@ class PageExport(QWidget):
             msg += ("\n\nNo feature table written for: " + ", ".join(skipped)
                     + "\n(no feature could be transferred - check the reference "
                       "and the gene preset for these sequences)")
+        if note:
+            msg += "\n\nProject file not saved: " + note
+        else:
+            msg += ("\n\nProject file saved: "
+                    + os.path.basename(self.win.project_path))
         self.win.log(f"Exported {len(written)} .tbl file(s) to {out}"
                      + (f" ({len(skipped)} sequence(s) produced no feature table)"
                         if skipped else ""))
