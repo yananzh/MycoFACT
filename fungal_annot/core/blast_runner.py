@@ -3,10 +3,12 @@
 排序规则：qcovs==100 优先 → 注释完整度（title 线索）→ 模式菌株/培养物记录 →
 pident 降序。RefSeq 仅对 rRNA 类预设加分（蛋白编码 marker 无 RefSeq 覆盖）。
 """
+import http.client
 import re
 import threading
 import time
 from io import StringIO
+from urllib.error import URLError
 
 from Bio.Blast import NCBIXML, NCBIWWW
 
@@ -27,8 +29,9 @@ class _SubmitThrottle:
     """全局共享的 BLAST 提交节流：并发池下相邻两次提交仍间隔 ≥ min_interval。
 
     NCBI URL API 礼仪：提交间隔 ≥ ~10 s（状态轮询由 Biopython 内部控制）。
-    gb_fetcher.Throttle 无锁（Entrez 本就串行调用）；这里的 wait() 会被多个
-    工作线程同时调用，用锁保证排队线程拿到互相错开的提交时刻。
+    gb_fetcher.Throttle 同样加锁（annotate 队列多线程，参考下载也可能并发）；
+    这里的 wait() 会被多个工作线程同时调用，用锁保证排队线程拿到互相错开的
+    提交时刻。
     """
 
     def __init__(self, min_interval: float):
@@ -60,6 +63,10 @@ def run_blast(seq: str, blast_db: str = "core_nt", organism: str = "",
     错开。默认库为 core_nt（NCBI 已将 nt 并入 core_nt，API 层目前仍接受
     nt 别名）；库名为空时回退默认——空 DATABASE 会被 NCBI 以 Message
     ID#56 拒绝。
+
+    仅网络类异常（URLError/OSError/HTTPException，含截断响应的
+    IncompleteRead）按指数退避重试；NCBI 明确拒绝或 XML 解析失败等
+    确定性错误立即原样上抛——重试不会改变结果，只会拖慢报错。
     """
     blast_db = (blast_db or "").strip() or "core_nt"
     last_ex = None
@@ -75,12 +82,14 @@ def run_blast(seq: str, blast_db: str = "core_nt", organism: str = "",
             finally:
                 handle.close()   # 读取失败也不能泄漏连接句柄
             return parse_qblast_xml(xml, query_len=len(seq))
-        except Exception as ex:  # 网络/限流类异常统一退避重试
+        except Exception as ex:  # noqa: BLE001 先分流再决定重试/上抛
             if "Database string" in str(ex):
                 raise BlastError(
                     f"Online BLAST rejected the database name '{blast_db}' "
                     "(NCBI Message ID#56). Check Settings > BLAST database "
                     "(use core_nt).") from ex
+            if not isinstance(ex, (URLError, OSError, http.client.HTTPException)):
+                raise    # 确定性错误（NCBI 拒绝/解析失败）：重试无意义
             last_ex = ex
             if attempt < retries - 1:
                 time.sleep(5 * (2 ** attempt))
@@ -91,6 +100,10 @@ def parse_qblast_xml(xml: str, query_len: int) -> list[BlastHit]:
     hits = []
     for rec in NCBIXML.parse(StringIO(xml)):
         for aln in rec.alignments:
+            if not aln.hsps:
+                # 无 HSP 的命中（少数库/参数组合下 XML 只给描述不给区间）：
+                # 无法取区间与身份指标，跳过该条而非让 min() 抛 ValueError 崩掉整个解析
+                continue
             best_pid, best_hsp = -1.0, None
             spans = []
             for hsp in aln.hsps:

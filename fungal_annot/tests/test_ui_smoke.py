@@ -471,7 +471,7 @@ def test_import_page_blast_section(window):
     assert not hasattr(page, "chip_db") and not hasattr(page, "chip_queue")
     assert not hasattr(page, "b_import") and not hasattr(page, "b_cancel")
     assert not hasattr(page, "b_start")
-    titles = [l for l in page.findChildren(QLabel) if l.objectName() == "PageTitle"]
+    titles = [lbl for lbl in page.findChildren(QLabel) if lbl.objectName() == "PageTitle"]
     assert titles == []                             # 页标题标签已移除
 
     page.refresh()
@@ -1001,10 +1001,6 @@ def test_page_help_buttons_and_guides(window):
     """四页按钮区各有一个 Help 按钮；PAGE_HELP 四篇指南可构建富文本弹窗。"""
     from PyQt6.QtWidgets import QPushButton
 
-    from fungal_annot.ui.pages.page_export import PageExport as _PE
-    from fungal_annot.ui.pages.page_import import PageImport as _PI
-    from fungal_annot.ui.pages.page_reference import PageReference as _PR
-    from fungal_annot.ui.pages.page_review import PageReview as _PV
     from fungal_annot.ui.widgets.help import PAGE_HELP, build_page_help_dialog
 
     assert set(PAGE_HELP) == {"page_import", "page_reference",
@@ -1504,3 +1500,47 @@ def test_clear_decline_keeps_everything(monkeypatch, window):
     window.page_import._clear()
     assert [s.seq_id for s in window.sequences] == ["c2"]
     assert window.page_import.import_box.toPlainText() == ">s3\nTTGC"
+
+
+# ---- Settings 阈值变更对加载态结果的标记（幂等） -----------------------------
+def test_threshold_change_flags_loaded_results_idempotently(window):
+    """回归：identity 阈值变更曾对加载态（detail=None）结果追加 error，且每保存
+    一次 Settings 就多叠一条；提取的标记助手必须幂等，有上下文的结果不动。"""
+    from fungal_annot.core.models import Provenance, SeqInput
+    from fungal_annot.services.pipeline import SeqResult
+
+    window.add_sequence(SeqInput(seq_id="thr1", seq="ACGT" * 20))
+    window.add_sequence(SeqInput(seq_id="thr2", seq="ACGT" * 20))
+    loaded = SeqResult("thr1", issues=[], provenance=Provenance(reference="X1"))
+    contextual = SeqResult("thr2", issues=[], provenance=Provenance(reference="X2"),
+                           status="green")
+    contextual.detail = object()            # 有比对上下文：重验路径接管，不得标红
+    window.results["thr1"] = {"X1": loaded}
+    window.results["thr2"] = {"X2": contextual}
+
+    window._flag_loaded_results_for_reannotation()
+    window._flag_loaded_results_for_reannotation()      # 重复保存 Settings → 不得叠加
+
+    codes = [i.code for i in loaded.issues]
+    assert codes.count("reannotation_required") == 1
+    assert loaded.status == "red"
+    assert not any(i.code == "reannotation_required" for i in contextual.issues)
+    assert contextual.status == "green"
+
+
+# ---- 后台进度日志的代次守卫 ---------------------------------------------------
+def test_stale_worker_progress_is_dropped(window):
+    """回归：进度信号不带代次号时，项目丢弃后作废批次的在途任务仍往状态栏写
+    进度；现在陈旧代次被丢弃，当前批次照常记录，且按队列绑定——别的队列
+    代次号数值相同也不误放行。"""
+    window.task_log.clear()
+    window._on_worker_progress(window.annotate_queue, 99999, "s1", "align", 0.5)
+    assert window.task_log == []                              # 陈旧代次 → 丢弃
+    window._on_worker_progress(window.annotate_queue, window.annotate_queue.gen,
+                               "s1", "align", 0.5)
+    assert len(window.task_log) == 1 and "[s1]" in window.task_log[0]
+
+    window.blast_queue.gen, window.annotate_queue.gen = 7, 3
+    window.task_log.clear()
+    window._on_worker_progress(window.annotate_queue, 7, "s1", "align", 0.5)
+    assert window.task_log == []      # 7 属于 blast 队列 → 配到 annotate 不误放行

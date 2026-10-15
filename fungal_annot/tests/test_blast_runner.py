@@ -217,3 +217,113 @@ def test_parse_qblast_xml_normalizes_minus_strand_subject_span():
     assert plus.pident == 98.0
     assert plus.flags["complete_cds"] is False
     assert minus.flags["complete_cds"] is True   # title 线索解析仍工作
+
+
+# ---- parse_qblast_xml：无 HSP 命中的守卫 -------------------------------------
+_XML_HEADER = """<?xml version="1.0"?>
+<BlastOutput>
+  <BlastOutput_program>blastn</BlastOutput_program>
+  <BlastOutput_version>BLASTN 2.16.0+</BlastOutput_version>
+  <BlastOutput_db>core_nt</BlastOutput_db>
+  <BlastOutput_query-ID>Query_1</BlastOutput_query-ID>
+  <BlastOutput_query-def>tef1</BlastOutput_query-def>
+  <BlastOutput_query-len>400</BlastOutput_query-len>
+  <BlastOutput_param><Parameters><Parameters_expect>0.05</Parameters_expect></Parameters></BlastOutput_param>
+  <BlastOutput_iterations>
+    <Iteration>
+      <Iteration_num>1</Iteration_num>
+      <Iteration_hits>
+"""
+
+_XML_FOOTER = """      </Iteration_hits>
+    </Iteration>
+  </BlastOutput_iterations>
+</BlastOutput>"""
+
+_HSP = """        <Hit>
+          <Hit_num>{n}</Hit_num>
+          <Hit_id>gnl|BL_ORD_ID|{n}</Hit_id>
+          <Hit_def>some strain</Hit_def>
+          <Hit_accession>{acc}</Hit_accession>
+          <Hit_len>3000</Hit_len>
+          <Hit_hsps>{hsps}</Hit_hsps>
+        </Hit>
+"""
+
+_GOOD_HSP = """<Hsp>
+              <Hsp_num>1</Hsp_num>
+              <Hsp_bit-score>200.0</Hsp_bit-score>
+              <Hsp_score>400</Hsp_score>
+              <Hsp_evalue>1e-50</Hsp_evalue>
+              <Hsp_query-from>1</Hsp_query-from>
+              <Hsp_query-to>200</Hsp_query-to>
+              <Hsp_hit-from>100</Hsp_hit-from>
+              <Hsp_hit-to>299</Hsp_hit-to>
+              <Hsp_query-frame>1</Hsp_query-frame>
+              <Hsp_hit-frame>1</Hsp_hit-frame>
+              <Hsp_identity>196</Hsp_identity>
+              <Hsp_positive>196</Hsp_positive>
+              <Hsp_gaps>0</Hsp_gaps>
+              <Hsp_align-len>200</Hsp_align-len>
+              <Hsp_qseq>ACGT</Hsp_qseq>
+              <Hsp_hseq>ACGT</Hsp_hseq>
+            </Hsp>"""
+
+
+def test_parse_qblast_xml_skips_hit_without_hsps():
+    """回归：无 HSP 的命中（XML 只有描述没有区间）曾让 min() 抛 ValueError
+    崩掉整个解析、丢掉全部命中；现在跳过该条，正常命中不受影响。"""
+    xml = (_XML_HEADER
+           + _HSP.format(n=1, acc="EMPTY00.1", hsps="")
+           + _HSP.format(n=2, acc="AB000003.1", hsps=_GOOD_HSP)
+           + _XML_FOOTER)
+    hits = br.parse_qblast_xml(xml, query_len=400)
+    assert [h.accession for h in hits] == ["AB000003.1"]
+    assert (hits[0].subject_start, hits[0].subject_end) == (100, 299)
+
+
+# ---- run_blast：重试只针对网络类异常 -----------------------------------------
+def test_run_blast_no_retry_on_deterministic_error(monkeypatch):
+    """NCBI 明确拒绝/解析失败等确定性错误立即上抛，不空耗退避重试。"""
+    import pytest
+
+    calls = {"n": 0}
+
+    def fake_qblast(program, db, seq, **kw):
+        calls["n"] += 1
+        return io.StringIO("<xml/>")
+
+    def bad_parse(xml, query_len):
+        raise ValueError("Error message from NCBI: bogus request")
+
+    monkeypatch.setattr(br.NCBIWWW, "qblast", fake_qblast)
+    monkeypatch.setattr(br, "parse_qblast_xml", bad_parse)
+    monkeypatch.setattr(br._submit_throttle, "wait", lambda iv=None: None)
+    monkeypatch.setattr(br.time, "sleep", lambda s: calls.__setitem__("slept", True))
+
+    with pytest.raises(ValueError, match="bogus request"):
+        br.run_blast("ACGT", retries=3)
+    assert calls["n"] == 1 and "slept" not in calls   # 未重试、未退避
+
+
+def test_run_blast_retries_network_errors(monkeypatch):
+    """URLError 等网络类异常仍按 5/10 秒退避重试，成功后正常返回。"""
+    from urllib.error import URLError
+
+    calls = {"n": 0}
+    sleeps = []
+
+    def flaky_qblast(program, db, seq, **kw):
+        calls["n"] += 1
+        if calls["n"] < 3:
+            raise URLError("temporarily unreachable")
+        return io.StringIO("<xml/>")
+
+    monkeypatch.setattr(br.NCBIWWW, "qblast", flaky_qblast)
+    monkeypatch.setattr(br, "parse_qblast_xml", lambda xml, query_len: [])
+    monkeypatch.setattr(br._submit_throttle, "wait", lambda iv=None: None)
+    monkeypatch.setattr(br.time, "sleep", lambda s: sleeps.append(s))
+
+    assert br.run_blast("ACGT", retries=3) == []
+    assert calls["n"] == 3
+    assert sleeps == [5, 10]

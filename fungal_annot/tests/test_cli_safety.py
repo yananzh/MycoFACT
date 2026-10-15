@@ -22,3 +22,18 @@ def test_cli_preserves_existing_unmanaged_output(tmp_path, ref_record_seq, ref_g
     code = main(["run", "--input", str(fasta), "--out", str(out), "--ref-gb", str(reference)])
     assert code == 2 and "Export failed" in capsys.readouterr().err
     assert (out / "s.tbl").read_text() == "keep"
+
+
+def test_cli_reports_non_utf8_reference(tmp_path, ref_record_seq, capsys):
+    """回归：非 UTF-8 编码的本地参考（Latin-1 旧记录等）曾以裸 UnicodeDecodeError
+    traceback 崩出；现在给出可操作的指引并以退出码 2 结束。"""
+    fasta = tmp_path / "query.fa"
+    fasta.write_text(">s\n" + ref_record_seq[0][300:1600] + "\n")
+    reference = tmp_path / "ref_latin1.gb"
+    reference.write_bytes("LOCUS       REF00001            1 bp    DNA".encode("latin-1")
+                          + b"\xe9\xff")     # Latin-1 é + 非 UTF-8 首字节
+    code = main(["run", "--input", str(fasta), "--out", str(tmp_path / "out"),
+                 "--ref-gb", str(reference)])
+    err = capsys.readouterr().err
+    assert code == 2
+    assert "not UTF-8" in err and "Re-save" in err

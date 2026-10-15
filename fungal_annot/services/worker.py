@@ -18,7 +18,7 @@ from .pipeline import annotate_sequence
 
 
 class WorkerSignals(QObject):
-    progress = pyqtSignal(str, str, float)   # seq_id, stage, fraction
+    progress = pyqtSignal(int, str, str, float)   # gen, seq_id, stage, fraction
     log = pyqtSignal(str)
     finished = pyqtSignal(int, str, str, object)  # gen, seq_id, ref_key, payload
     failed = pyqtSignal(int, str, str, str)       # gen, seq_id, ref_key, 错误摘要
@@ -76,7 +76,7 @@ class AnnotateWorker(_QueueWorker):
                                   f" vs {self.ref_key}")
 
             def cb(stage, frac):
-                self.signals.progress.emit(self.seq.seq_id, stage, float(frac))
+                self.signals.progress.emit(self.gen, self.seq.seq_id, stage, float(frac))
 
             res = annotate_sequence(
                 self.seq, self.cfg, hits=self.hits,

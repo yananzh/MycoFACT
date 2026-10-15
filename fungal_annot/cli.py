@@ -85,6 +85,13 @@ def main(argv=None) -> int:
         except OSError as ex:
             print(f"Cannot read reference GenBank file: {ex}", file=sys.stderr)
             return 2
+        except UnicodeDecodeError as ex:
+            # 非 UTF-8 编码的本地文件（Latin-1 旧记录等）：给出指引而非裸 traceback
+            print(f"Cannot read reference GenBank file '{args.ref_gb}': "
+                  f"not UTF-8 text ({ex.reason} at byte {ex.start}). "
+                  "Re-save the record as UTF-8 or download it from NCBI.",
+                  file=sys.stderr)
+            return 2
 
     results = []
     for s in seqs:

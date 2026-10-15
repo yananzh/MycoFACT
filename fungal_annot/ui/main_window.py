@@ -21,7 +21,7 @@ from PyQt6.QtWidgets import (QApplication, QDialog, QDialogButtonBox, QFormLayou
 from PyQt6.QtGui import QColor, QGuiApplication
 
 from ..core.blast_runner import BlastHit
-from ..core.models import SeqInput
+from ..core.models import Issue, SeqInput
 from ..core.tbl_writer import tbl_text_from, write_fsa
 from ..core.validator import SEQID_RE
 from ..services.pipeline import PipelineConfig
@@ -165,12 +165,16 @@ class MainWindow(QMainWindow):
         bq.failed.connect(self._on_blast_failed)
         bq.skipped.connect(self._on_blast_skipped)
         bq.log.connect(self.log)
-        bq.progress.connect(self._on_worker_progress)
+        # 进度回调按所属队列绑定：两个队列代次号互不相干，共用处理器会因
+        # 数值巧合把作废批次的进度误判为当前批次
+        bq.progress.connect(lambda g, sid, st, fr: self._on_worker_progress(
+            self.blast_queue, g, sid, st, fr))
         aq.finished.connect(self._on_annotate_finished)
         aq.failed.connect(self._on_annotate_failed)
         aq.skipped.connect(self._on_annotate_skipped)
         aq.log.connect(self.log)
-        aq.progress.connect(self._on_worker_progress)
+        aq.progress.connect(lambda g, sid, st, fr: self._on_worker_progress(
+            self.annotate_queue, g, sid, st, fr))
 
         # ---- 布局：顶部水平步骤条 + 中央页面 ----
         self.nav = StepBar()
@@ -691,7 +695,12 @@ class MainWindow(QMainWindow):
             self._reconcile_gene_types()
             self.page_reference.on_queue_finished()
 
-    def _on_worker_progress(self, seq_id: str, stage: str, frac: float):
+    def _on_worker_progress(self, queue: TaskQueue, gen: int, seq_id: str,
+                            stage: str, frac: float):
+        # 进度只是日志观感，但仍按队列代次号守卫：项目丢弃后作废批次的在途
+        # 任务不再往新会话的状态栏里写进度
+        if gen != queue.gen:
+            return
         self.log(f"[{seq_id}] {stage} {frac:.0%}")
 
     # ---- 项目与设置 ----
@@ -712,18 +721,27 @@ class MainWindow(QMainWindow):
             save_settings(self.settings)
             self.mark_dirty()
             if old_identity != self.make_config().identity_threshold:
-                for s in self.sequences:
-                    self.invalidate_result(s.seq_id)
-                    for res in (self.results.get(s.seq_id) or {}).values():
-                        if res.detail is None:
-                            from ..core.models import Issue
-                            res.issues.append(Issue("error", "reannotation_required",
-                                                    "Validation threshold changed; re-annotate the loaded result"))
-                            res.status = "red"
+                self._flag_loaded_results_for_reannotation()
                 self.page_review.flush_validation()
             self.blast_queue.set_max_threads(self._blast_concurrency())
             self.page_import.refresh()
             self.log("Settings saved.")
+
+    def _flag_loaded_results_for_reannotation(self):
+        """identity 阈值变更后，项目加载态（无比对上下文）的结果无法用新阈值
+        重验，显式标红要求重新注释；有比对上下文的结果由 flush_validation 用
+        新阈值现算。幂等：重复调用不叠加同一条 error（历史缺陷：每保存一次
+        Settings 就多一条 reannotation_required）。"""
+        for s in self.sequences:
+            self.invalidate_result(s.seq_id)
+            for res in (self.results.get(s.seq_id) or {}).values():
+                if res.detail is not None:
+                    continue
+                if not any(i.code == "reannotation_required" for i in res.issues):
+                    res.issues.append(Issue(
+                        "error", "reannotation_required",
+                        "Validation threshold changed; re-annotate the loaded result"))
+                res.status = "red"
 
     def _confirm_discard_changes(self):
         if not self.dirty:

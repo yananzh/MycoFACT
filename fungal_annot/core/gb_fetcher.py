@@ -6,6 +6,7 @@ O(n·m) 全序列比对；efetch 的 seq_start/seq_stop 返回的子记录坐标
 import http.client
 import os
 import re
+import threading
 import time
 from urllib.error import URLError
 
@@ -19,17 +20,24 @@ class GbFetchError(Exception):
 
 
 class Throttle:
-    """相邻两次 NCBI 请求的最小间隔（秒）。"""
+    """相邻两次 NCBI 请求的最小间隔（秒）。
+
+    annotate 队列是多线程（默认 2），参考下载可能并发；wait() 加锁保证
+    并发线程拿到的请求时刻同样互相错开（与 blast_runner._SubmitThrottle
+    同一模式）。
+    """
 
     def __init__(self, min_interval: float):
         self.min_interval = min_interval
         self._last = 0.0
+        self._lock = threading.Lock()
 
     def wait(self):
-        dt = time.monotonic() - self._last
-        if dt < self.min_interval:
-            time.sleep(self.min_interval - dt)
-        self._last = time.monotonic()
+        with self._lock:
+            dt = time.monotonic() - self._last
+            if dt < self.min_interval:
+                time.sleep(self.min_interval - dt)
+            self._last = time.monotonic()
 
 
 def default_cache_dir() -> str:

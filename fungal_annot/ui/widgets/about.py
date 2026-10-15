@@ -5,7 +5,6 @@
 下载页），失败 QMessageBox 简短提示；界面全程不阻塞，失败不影响其他功能。
 """
 import os
-import traceback
 
 from PyQt6.QtCore import QObject, QRunnable, QThreadPool, Qt, QUrl, pyqtSignal
 from PyQt6.QtGui import QDesktopServices, QPixmap
@@ -105,7 +104,6 @@ class AboutDialog(QDialog):
     # ---- 更新检查 ----
     def check_updates(self):
         """后台查询 GitHub Releases；结果由 _on_check_done/_on_check_failed 呈现。"""
-        from ...core import updater
         if self._check_run is not None:      # 已有检查在途
             return
         self.b_check.setEnabled(False)
