@@ -37,3 +37,11 @@ docs/superpowers/
 # 系统文件
 Thumbs.db
 .DS_Store
+
+# 本地工具/调试产物（不入库）
+.defender_fix_log.txt
+.zcode/
+.zcodeignore
+online_test/
+.ruff_cache/
+.superpowers/
