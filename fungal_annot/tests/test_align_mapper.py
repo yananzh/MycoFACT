@@ -1,6 +1,6 @@
 """§6.4 坐标映射单元测试：完全一致 / indel / 末端截断 / 反向互补 / 长参考窗口。"""
 import random
-
+import re
 import pytest
 
 from fungal_annot.core.align_mapper import AlignmentError, build_mapping, revcomp, to_native
@@ -85,6 +85,41 @@ def test_long_reference_window_scale(ref_record_seq):
     assert m.aligned_ref_interval == (10301, 11600)
     assert m.ref_to_query[10301] == 1
     assert m.identity() == pytest.approx(1.0)
+
+
+def test_unaligned_ends_error_reports_which_end_and_how_many(ref_record_seq):
+    """查询两端有无法比对的序列（引物/载体残留等）：报错要说明哪一端、多少 bp，
+    反向互补的查询按其原始方向报告（5' 端仍是用户序列的第一个碱基）。"""
+    seq, _ = ref_record_seq
+
+    def mismatching(base):
+        return "A" if base != "A" else "C"
+
+    # 垃圾序列的每个碱基都取与对角线上对应参考碱基不同的（偶然匹配会被局部比对
+    # 吸收几个碱基，所以不断言具体 bp 数，而断言朝向换算这一性质）
+    left = "".join(mismatching(seq[288 + i]) for i in range(12))
+    right = "".join(mismatching(seq[1600 + i]) for i in range(8))
+    q = left + seq[300:1600] + right
+
+    def unaligned(query):
+        with pytest.raises(AlignmentError) as ex:
+            build_mapping(seq, query)
+        five = re.search(r"first (\d+) bp \(5' end\)", str(ex.value))
+        three = re.search(r"last (\d+) bp \(3' end\)", str(ex.value))
+        assert five and three
+        return int(five.group(1)), int(three.group(1))
+
+    five, three = unaligned(q)
+    assert five > 0 and three > 0 and five != three      # 两端数字不同，互换才可辨
+    assert unaligned(revcomp(q)) == (three, five)         # 反向互补：按用户原始方向换算
+
+
+def test_unaligned_single_end_only_names_that_end(ref_record_seq):
+    seq, _ = ref_record_seq
+    left = "".join(("A" if seq[288 + i] != "A" else "C") for i in range(12))
+    with pytest.raises(AlignmentError) as ex:
+        build_mapping(seq, left + seq[300:1600])
+    assert "5' end" in str(ex.value) and "3' end" not in str(ex.value)
 
 
 def test_ref_shorter_than_query_rejected(ref_record_seq):

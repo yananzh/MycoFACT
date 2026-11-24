@@ -63,6 +63,9 @@ HINTS = {
                         "shifted by a gap placement in the alignment.",
     "large_indel": "The query has a long insertion/deletion inside a coding segment - "
                    "confirm it is real (not a mis-alignment or a different paralog).",
+    "reference_irregular": "The reference record flags this feature as a pseudogene or "
+                           "coding exception - consider choosing a regular reference "
+                           "in step 2.",
 }
 
 

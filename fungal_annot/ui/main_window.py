@@ -238,8 +238,9 @@ class MainWindow(QMainWindow):
         ret = QMessageBox.question(
             self, "Quit with tasks running",
             "BLAST/annotation tasks are still running.\n\n"
-            "Quitting cancels the queued tasks; the in-flight NCBI call cannot "
-            "be interrupted and may delay exit for up to a few minutes.\n\n"
+            "Quitting cancels the queued tasks and stops running BLAST searches "
+            "within a few seconds; a download or alignment already in progress "
+            "is allowed to finish first.\n\n"
             "Quit anyway?",
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.No)
@@ -257,7 +258,7 @@ class MainWindow(QMainWindow):
             # 在途 NCBI 调用返回前保持事件循环存活：QThreadPool 析构会阻塞等待
             # 工作线程，若直接退出，进程会在窗口消失后僵死数分钟（不可见）
             busy = QMessageBox(QMessageBox.Icon.Information, "Exiting",
-                               "Waiting for the in-flight NCBI call to return...",
+                               "Waiting for running tasks to stop...",
                                QMessageBox.StandardButton.NoButton, self)
             busy.show()
             try:

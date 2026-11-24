@@ -179,3 +179,7 @@ MycoFACT/
 ```bash
 pytest
 ```
+
+## 许可证
+
+[MIT](LICENSE) © 2026 yanan zhang

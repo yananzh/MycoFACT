@@ -562,6 +562,32 @@ def test_hit_table_title_tooltip_wrapped(qtbot):
     assert table.item(1, 1).toolTip() == ""                   # 短标题不设冗余提示
 
 
+def test_hit_table_explains_unsuitable_references(qtbot):
+    """命中表对不适合作参考的行给出原因（tooltip）并置灰；自命中只提示；正常行无提示。"""
+    from fungal_annot.core.blast_runner import BlastHit
+    from fungal_annot.ui.widgets import hit_table as ht
+
+    def hit(acc, title, length=2000, pident=99.0):
+        return BlastHit(accession=acc, title=title, pident=pident, qcovs=100.0,
+                        subject_len=length, flags={})
+
+    table = ht.HitTable()
+    qtbot.addWidget(table)
+    table.populate([hit("OK000001.1", "Fusarium tef1 gene"),
+                    hit("UN000001.1", "Uncultured fungus clone"),
+                    hit("SH000001.1", "Fusarium tef1 gene", length=500),
+                    hit("ID000001.1", "Fusarium tef1 gene", pident=100.0)],
+                   query_len=1000)
+    assert table.item(0, 0).toolTip() == ""
+    assert "uncultured" in table.item(1, 0).toolTip().lower()
+    assert "shorter" in table.item(2, 0).toolTip().lower()
+    assert "identical" in table.item(3, 0).toolTip().lower()
+    gray = table.item(1, 1).foreground().color().name()
+    assert gray == table.item(2, 1).foreground().color().name()
+    assert gray != table.item(0, 1).foreground().color().name()   # 不适合的行置灰
+    assert table.item(3, 1).foreground().color().name() == table.item(0, 1).foreground().color().name()
+
+
 def test_reference_row_multi_select_default_and_toggle(window):
     """多参考对比：命中表每行复选框，默认勾前 N（default_refs=3，命中 2 条 → 全选）；
     勾选即生效；至少保留 1 个。"""

@@ -98,7 +98,7 @@ PAGE_HELP = {
 <li>Click <b>BLAST</b> to import and search. Continue to step 2 when searches finish.</li>
 </ol>
 <p><b>Before import:</b> inspect Sanger traces (.ab1) and trim low-quality ends.</p>
-<p><b>STOP</b> skips queued searches; active searches finish.
+<p><b>STOP</b> skips queued searches and stops running ones within a few seconds.
 <b>Clear</b> removes the input and imported sequences.</p>
 """),
     "page_reference": ("How to use: Select Reference", """

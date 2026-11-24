@@ -10,6 +10,8 @@ from .models import Feature, FeaturePart, Issue
 
 # §6.5 三分表
 INHERIT_QUALIFIERS = ("product", "gene", "gene_synonym", "EC_number", "note")
+# 标明参考编码不规整的 qualifier：不迁移，但要提示
+IRREGULAR_QUALIFIERS = ("pseudo", "pseudogene", "transl_except", "exception", "ribosomal_slippage")
 _COMPLETE_RE = re.compile(r"complete\s+(cds|sequence)", re.I)
 _STOPS = ("TAA", "TAG", "TGA")
 
@@ -156,6 +158,14 @@ def transfer_features(ref_features, mapping, query_len: int,
             issues.append(Issue("info", "feature_skipped",
                                 f"{feat.ftype} reference feature does not overlap the query-covered region; not transferred"))
             continue
+        irregular = [k for k in IRREGULAR_QUALIFIERS if k in feat.qualifiers]
+        if irregular:
+            # 这些 qualifier 不随迁移带走（三分表白名单之外）：查询的编码是否同样
+            # 不规整无法由工具判断，必须提示而非静默当正常 CDS 处理
+            issues.append(Issue(
+                "warning", "reference_irregular",
+                f"The reference {feat.ftype} has /{', /'.join(irregular)}, which is not "
+                "transferred; check whether the same exception applies to your sequence"))
         if dropped_before or dropped_after:
             # A2：被丢弃的段是参考 feature 在查询覆盖区外的延续，其截断语义必须落到
             # 保留段对应的坐标端（partial 标记绑定坐标端，故与 strand 无关；反向查询

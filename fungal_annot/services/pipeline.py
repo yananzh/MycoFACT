@@ -180,8 +180,8 @@ def annotate_sequence(seq_input: SeqInput, cfg: PipelineConfig, hits=None,
                     raise BlastError("Offline mode requires --ref-gb or --accession")
                 hits = run_blast(seq_input.seq, blast_db=cfg.blast_db,
                                  organism=cfg.organism_filter,
-                                 hitlist_size=cfg.hitlist_size)
-                hits = rank_hits(hits, preset)   # preset 可为 None（RefSeq 加分跳过）
+                                 hitlist_size=cfg.hitlist_size, email=cfg.email)
+                hits = rank_hits(hits, preset, query_len=L)   # preset 可为 None（RefSeq 加分跳过）
             if not hits:
                 raise BlastError("BLAST returned no hits")
             rec, hit, region, skipped = _fetch_blast_reference(hits, L, cfg, preset)

@@ -34,7 +34,7 @@ def _make_aligner():
     return al
 
 
-def _blocks_and_map(alignment, query_used: str):
+def _blocks_and_map(alignment, query_used: str, reverse: bool = False):
     t_arr, q_arr = alignment.aligned
     blocks, d = [], {}
     for (ts, te), (qs, qe) in zip(t_arr, q_arr):
@@ -45,9 +45,22 @@ def _blocks_and_map(alignment, query_used: str):
     # 比对到参考 gap，不出现在 aligned 块里，但确实被比对消费。
     coords = alignment.coordinates
     q_span = coords[1]
-    if (not blocks or int(q_span[0]) != 0 or int(q_span[-1]) != len(query_used)):
+    if not blocks:
+        raise AlignmentError("The query could not be aligned to the reference at all; "
+                             "check that the reference matches this gene and species")
+    lead, tail = int(q_span[0]), len(query_used) - int(q_span[-1])
+    if lead or tail:
+        # reverse 时比对在 RC 空间，其头部对应用户序列的 3' 端；按用户原始方向报告
+        five, three = (tail, lead) if reverse else (lead, tail)
+        parts = []
+        if five:
+            parts.append(f"first {five} bp (5' end)")
+        if three:
+            parts.append(f"last {three} bp (3' end)")
         raise AlignmentError(
-            "Query was not 100% contained in the alignment (ends trimmed): the reference does not cover the full query, or the sequence is anomalous")
+            "The query is not fully covered by the alignment: " + " and ".join(parts)
+            + " could not be aligned to the reference. Trim primer/vector/low-quality "
+            "ends from the sequence, or choose a closer reference.")
     blocks.sort()
     return blocks, d
 
@@ -68,7 +81,7 @@ def build_mapping(ref_seq: str, query_seq: str) -> Mapping:
     qry_rc = revcomp(query_seq)
     rev = al.align(ref_seq, qry_rc)
     if rev.score > fwd.score:
-        blocks, d = _blocks_and_map(rev[0], qry_rc)
+        blocks, d = _blocks_and_map(rev[0], qry_rc, reverse=True)
         m = Mapping(orientation="reverse", ref_to_query=d, blocks=blocks,
                     ref_seq=ref_seq, query_seq=qry_rc)
     else:

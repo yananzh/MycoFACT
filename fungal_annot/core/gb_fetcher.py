@@ -79,21 +79,21 @@ def fetch_gb_text(accession: str, email: str = "", api_key: str = "",
     os.makedirs(cache_dir, exist_ok=True)
     tag = region.replace("..", "-") if window else "full"
     cache_file = os.path.join(cache_dir, f"{accession.replace('.', '_')}_{tag}.gb")
-    if os.path.exists(cache_file) and os.path.getsize(cache_file) > 0:
-        with open(cache_file, encoding="utf-8") as fh:
-            return fh.read(), region
+    if _is_complete_gb(_read_text(cache_file)):
+        return _read_text(cache_file), region
 
     # 不预设邮箱（NCBI 要求真实联系方式，必须由用户在 Settings / --email 提供）
     email = (email or "").strip()
     if not email:
         raise GbFetchError("NCBI contact email is missing - set it in menu ▸ Settings "
                            "(CLI: pass --email) before downloading.")
-    Entrez.email = email
-    Entrez.api_key = api_key or None
     if throttle is None:
         throttle = Throttle(0.35 if api_key else 1.2)
 
-    params = dict(db="nuccore", id=accession, rettype="gb", retmode="text")
+    # 邮箱/API Key 随每次调用传入，不写 Entrez 的全局变量（多线程下互不覆盖）
+    params = dict(db="nuccore", id=accession, rettype="gb", retmode="text", email=email)
+    if api_key:
+        params["api_key"] = api_key
     if window:
         params["seq_start"] = s
         params["seq_stop"] = e
@@ -114,11 +114,38 @@ def fetch_gb_text(accession: str, email: str = "", api_key: str = "",
         finally:
             if handle is not None:
                 handle.close()
-    if not text or "LOCUS" not in text[:200]:
+    if not _is_complete_gb(text):
         raise GbFetchError(f"{accession}: response is not GenBank text")
-    with open(cache_file, "w", encoding="utf-8") as fh:
-        fh.write(text)
+    _write_atomic(cache_file, text)
     return text, region
+
+
+def _read_text(path: str) -> str:
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return fh.read()
+    except (OSError, UnicodeDecodeError):
+        return ""
+
+
+def _is_complete_gb(text) -> bool:
+    """GenBank 记录以 LOCUS 开头、以 '//' 结尾；被截断的响应或中断写坏的缓存都不满足。"""
+    return bool(text) and "LOCUS" in text[:200] and text.rstrip().endswith("//")
+
+
+def _write_atomic(path: str, text: str) -> None:
+    """先写临时文件再原子替换：中途崩溃不会留下半截缓存。"""
+    tmp = f"{path}.{os.getpid()}.{threading.get_ident()}.tmp"
+    try:
+        with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
+        os.replace(tmp, path)
+    except BaseException:
+        try:
+            os.remove(tmp)
+        except OSError:
+            pass
+        raise
 
 
 def parse_gb(text: str, region: str = "full"):

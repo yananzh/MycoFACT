@@ -1,5 +1,5 @@
 # 核心层（M1-M2 必需）
-biopython>=1.83
+biopython>=1.83,<2
 # UI 层（M3-M5）
 PyQt6>=6.6
 qtawesome>=1.3

@@ -201,3 +201,7 @@ Run the test suite with:
 ```bash
 pytest
 ```
+
+## License
+
+[MIT](LICENSE) © 2026 yanan zhang

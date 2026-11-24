@@ -2,8 +2,9 @@
 
 BLAST 并发池：maxThreadCount 默认 3（Settings 可调 1-4），跨线程的提交
 间隔由 blast_runner 的共享节流器保证 ≥10 s（§6.1 限速）；注释队列小并发。
-单条 BLAST 进行中无法中断（NCBIWWW 阻塞调用）；STOP 后尚未开始的任务在
-run() 入口被跳过（skipped 信号），进行中的一条做完即排空。
+单条 BLAST 在等待结果的间隙检查取消：STOP 或项目作废后进行中的任务也会在
+至多约 1 秒内中止（skipped 信号）；尚未开始的任务在 run() 入口被跳过。
+注释任务（下载 + 比对）不可中断，进行中的一条做完即排空。
 
 信号带批次代次号（gen）：项目丢弃（New/Open/Clear）会作废旧批次，迟到的
 finished/failed 由 UI 按代次号丢弃，不会写进新项目数据。
@@ -12,7 +13,7 @@ import traceback
 
 from PyQt6.QtCore import QObject, QRunnable, QThreadPool, pyqtSignal
 
-from ..core.blast_runner import rank_hits, run_blast
+from ..core.blast_runner import BlastCancelled, rank_hits, run_blast
 from ..core.presets import get as get_preset
 from .pipeline import annotate_sequence
 
@@ -110,11 +111,14 @@ class BlastWorker(_QueueWorker):
                                   "submission throttling)...")
             hits = run_blast(self.seq.seq, blast_db=self.cfg.blast_db,
                              organism=self.cfg.organism_filter,
-                             hitlist_size=self.cfg.hitlist_size)
+                             hitlist_size=self.cfg.hitlist_size,
+                             email=self.cfg.email, should_cancel=self._cancelled)
             preset = get_preset(self.seq.gene_type)
-            hits = rank_hits(hits, preset)
+            hits = rank_hits(hits, preset, query_len=len(self.seq.seq))
             self.signals.finished.emit(self.gen, self.seq.seq_id, NO_REF, hits)
             self.signals.log.emit(f"[{self.seq.seq_id}] BLAST done: {len(hits)} hit(s)")
+        except BlastCancelled:   # 进行中被 STOP/项目作废：与排队中被跳过同一路径
+            self._skip()
         except Exception:  # 网络/限流异常统一回 UI 线程
             self.signals.failed.emit(self.gen, self.seq.seq_id, NO_REF,
                                      traceback.format_exc(limit=3))
@@ -127,7 +131,8 @@ class TaskQueue:
     """页面持有的任务队列：限速小并发（BLAST 默认 3 线程，提交间隔由
     blast_runner 的共享节流器保证），支持 STOP 跳过剩余任务。
 
-    cancel() 后：进行中的任务无法中断（NCBIWWW 阻塞调用），做完照常计数；
+    cancel() 后：进行中的 BLAST 在下一个等待间隙中止、按 skipped 计数；进行中的
+    注释任务无法中断，做完照常计数；
     尚未开始的任务在 run() 入口检查 cancel_requested / 代次号后跳过（skipped），
     由 UI 走与失败相同的排空路径。invalidate() 额外推进代次号，用于项目丢弃时
     作废全部在途回调（含执行中那条的迟到结果）。
@@ -162,8 +167,8 @@ class TaskQueue:
 
     def cancel(self):
         self.cancel_requested = True
-        self.signals.log.emit("Cancel requested - the running task will finish, "
-                              "queued tasks are skipped")
+        self.signals.log.emit("Cancel requested - the running BLAST stops at its next "
+                              "check, queued tasks are skipped")
 
     def invalidate(self):
         """作废整个批次（项目丢弃/清空）：未执行的任务跳过，已发出的回调按代次号作废。"""

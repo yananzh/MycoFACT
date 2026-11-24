@@ -53,36 +53,91 @@ def test_malformed_accession_rejected(tmp_path, accession):
     assert list(tmp_path.iterdir()) == []
 
 
+GB_OK = "LOCUS       fake\nORIGIN\n        1 acgt\n//\n"
+
+
 def test_cached_record_needs_no_email(tmp_path):
     """缓存命中不触网：无需邮箱也返回缓存内容（离线复用不受影响）。"""
     from fungal_annot.core.gb_fetcher import fetch_gb_text
 
-    (tmp_path / "XX000001_1_full.gb").write_text("LOCUS fake", encoding="utf-8")
+    (tmp_path / "XX000001_1_full.gb").write_text(GB_OK, encoding="utf-8")
     text, region = fetch_gb_text("XX000001.1", email="", cache_dir=str(tmp_path))
-    assert text == "LOCUS fake" and region == "full"
+    assert text == GB_OK and region == "full"
 
 
-def test_user_email_is_used(tmp_path, monkeypatch):
-    """用户填写的邮箱 trim 后原样传给 Entrez（不存在预设兜底）。"""
+class _Handle:
+    def __init__(self, text):
+        self._text = text
+
+    def read(self):
+        return self._text
+
+    def close(self):
+        pass
+
+
+def test_user_email_and_key_passed_per_call_not_via_globals(tmp_path, monkeypatch):
+    """邮箱/API Key 随每次 efetch 调用传入，不写 Entrez 全局状态——
+    多线程下不同设置的任务不会互相覆盖。"""
     from Bio import Entrez
 
     from fungal_annot.core.gb_fetcher import fetch_gb_text
 
     captured = {}
-
-    class _Handle:
-        def read(self):
-            return "LOCUS fake"
-
-        def close(self):
-            pass
+    before = (Entrez.email, Entrez.api_key)
 
     def fake_efetch(**params):
-        captured["email"] = Entrez.email
-        return _Handle()
+        captured.update(params)
+        return _Handle(GB_OK)
 
     monkeypatch.setattr(Entrez, "efetch", fake_efetch)
-    text, _ = fetch_gb_text("XX000001.1", email="  me@host.org  ",
+    text, _ = fetch_gb_text("XX000001.1", email="  me@host.org  ", api_key="K1",
                             cache_dir=str(tmp_path))
-    assert captured["email"] == "me@host.org"
-    assert "LOCUS fake" in text
+    assert captured["email"] == "me@host.org" and captured["api_key"] == "K1"
+    assert (Entrez.email, Entrez.api_key) == before
+    assert text == GB_OK
+
+
+def _patch_efetch(monkeypatch, text):
+    from Bio import Entrez
+    calls = []
+    monkeypatch.setattr(Entrez, "efetch",
+                        lambda **params: calls.append(params) or _Handle(text))
+    return calls
+
+
+def test_truncated_cache_is_redownloaded(tmp_path, monkeypatch):
+    """缓存文件被中断写坏（缺 '//' 结尾）：忽略并重新下载，而不是一直读到残缺记录。"""
+    from fungal_annot.core.gb_fetcher import fetch_gb_text
+
+    cache = tmp_path / "XX000001_1_full.gb"
+    cache.write_text("LOCUS       fake\nORIGIN\n        1 ac", encoding="utf-8")
+    calls = _patch_efetch(monkeypatch, GB_OK)
+    text, _ = fetch_gb_text("XX000001.1", email="me@host.org", cache_dir=str(tmp_path))
+    assert len(calls) == 1 and text == GB_OK
+    assert cache.read_text(encoding="utf-8") == GB_OK
+
+
+def test_truncated_download_is_rejected_and_not_cached(tmp_path, monkeypatch):
+    """服务器返回被截断的记录：报错且不落盘，避免坏文件污染缓存。"""
+    from fungal_annot.core.gb_fetcher import GbFetchError, fetch_gb_text
+
+    _patch_efetch(monkeypatch, "LOCUS       fake\nORIGIN\n        1 ac")
+    with pytest.raises(GbFetchError, match="not GenBank text"):
+        fetch_gb_text("XX000001.1", email="me@host.org", cache_dir=str(tmp_path))
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_cache_write_is_atomic(tmp_path, monkeypatch):
+    """落盘经临时文件 + 原子替换：替换失败时既无缓存文件也无 .tmp 残留。"""
+    from fungal_annot.core import gb_fetcher as gf
+
+    _patch_efetch(monkeypatch, GB_OK)
+
+    def boom(src, dst):
+        raise OSError("disk error")
+
+    monkeypatch.setattr(gf.os, "replace", boom)
+    with pytest.raises(OSError):
+        gf.fetch_gb_text("XX000001.1", email="me@host.org", cache_dir=str(tmp_path))
+    assert list(tmp_path.iterdir()) == []

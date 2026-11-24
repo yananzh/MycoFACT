@@ -41,6 +41,30 @@ def _hits(*accessions):
             for a in accessions]
 
 
+def _with_cds_qualifier(gb_text, key, value=""):
+    """给参考记录的 CDS 加一个 qualifier（如 /pseudo、/transl_except）。"""
+    rec = SeqIO.read(io.StringIO(gb_text), "genbank")
+    next(f for f in rec.features if f.type == "CDS").qualifiers[key] = [value]
+    buf = io.StringIO()
+    SeqIO.write(rec, buf, "genbank")
+    return buf.getvalue()
+
+
+def test_irregular_reference_cds_is_flagged(ref_record_seq, ref_gb_text):
+    """参考 CDS 带 /pseudo、/transl_except 等：这些不会随迁移带过来，
+    必须提示用户该参考的编码并不规整，而不是静默当正常 CDS 处理。"""
+    q = ref_record_seq[0][300:1600]
+    clean = annotate_sequence(_mk(q), CFG, reference_gb_text=ref_gb_text)
+    assert not any(i.code == "reference_irregular" for i in clean.issues)
+    for key, value in (("pseudo", ""), ("transl_except", "(pos:300..302,aa:Sec)"),
+                       ("exception", "ribosomal slippage")):
+        res = annotate_sequence(_mk(q), CFG,
+                                reference_gb_text=_with_cds_qualifier(ref_gb_text, key, value))
+        found = [i for i in res.issues if i.code == "reference_irregular"]
+        assert found and found[0].level == "warning" and key in found[0].message, key
+        assert res.status == "yellow"
+
+
 def test_blast_falls_back_to_next_annotated_hit(ref_record_seq, ref_gb_text, monkeypatch):
     """排名第一的命中没有目标注释：自动换下一个有注释的参考，并留下可追溯的提示。"""
     texts = {"XX000001.1": _unannotated(ref_gb_text), "XX000002.1": ref_gb_text}
