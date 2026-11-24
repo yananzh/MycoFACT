@@ -104,7 +104,9 @@ PAGE_HELP = {
     "page_reference": ("How to use: Select Reference", """
 <h3>How to use</h3>
 <ol>
-<li>Select a sequence to see its BLAST hits. Top-ranked references are preselected.</li>
+<li>Select a sequence to see its BLAST hits. Top-ranked references are preselected.
+Greyed rows (reference shorter than your sequence, or an uncultured / environmental
+record) are ranked last - hover the accession to see why.</li>
 <li>Check <b>1-5 references</b> per sequence. <b>View match</b> lets you edit
 accessions; clearing a row restores the recommended hits.</li>
 <li>Click <b>Start Annotation</b>. Review the results in step 3 when it finishes.</li>

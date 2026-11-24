@@ -11,6 +11,8 @@ from PyQt6.QtGui import QColor
 from PyQt6.QtWidgets import (QAbstractItemView, QCheckBox, QHeaderView,
                              QTableWidget, QTableWidgetItem)
 
+from ...core.blast_runner import hit_issues, is_ineligible
+
 # 老式 NCBI 标题前缀 "gi|1779767538|gb|MK967294.1|" —— accession 已单列展示，
 # 显示时剥掉以留出有效描述空间（tooltip 保留原始全文）
 _GI_PREFIX = re.compile(r"^gi\|\d+\|[A-Za-z_]+\|[^|\s]+\|\s*")
@@ -79,6 +81,7 @@ class HitTable(QTableWidget):
             ]
             for col, item in enumerate(items):
                 self.setItem(row, col, item)
+            self._mark_issues(row, h, query_len)
             # 长度比着色：1.0–1.5 绿（推荐区间），>2 黄（基因组级）
             ratio_item = self.item(row, 4)
             if 1.0 <= ratio <= 1.5:
@@ -97,6 +100,17 @@ class HitTable(QTableWidget):
             chk.toggled.connect(lambda on, i=row: self._check_toggled(on, i))
             self.setCellWidget(row, 5, chk)
             self._checks.append(chk)
+
+    def _mark_issues(self, row: int, hit, query_len: int):
+        """不适合作参考的行：accession 的 tooltip 说明原因，不适合的整行置灰
+        （自命中只提示，不置灰）。置灰用前景色，之后的长度比/覆盖度着色会覆盖其自身列。"""
+        issues = hit_issues(hit, query_len)
+        if not issues:
+            return
+        self.item(row, 0).setToolTip("\n".join(text for _, text in issues))
+        if is_ineligible(hit, query_len):
+            for col in (0, 1, 2):
+                self.item(row, col).setForeground(QColor("#8c959f"))
 
     def sync_checks(self, selected: list[str]):
         """把勾选状态统一同步回 selected 列表（页面拒绝某次勾选后回调撤回用）。"""
