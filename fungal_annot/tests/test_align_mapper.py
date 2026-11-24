@@ -53,6 +53,25 @@ def test_deletion_mapping(ref_record_seq):
     assert m.identity() > 0.99
 
 
+def test_identity_counts_gap_columns(ref_record_seq):
+    """30bp 缺失而无错配：identity 按比对列数（含 gap）计，不能仍是 100%。"""
+    seq, _ = ref_record_seq
+    q = seq[300:1600]
+    q = q[:500] + q[530:]
+    m = build_mapping(seq, q)
+    assert m.identity() == pytest.approx(1270 / 1300)
+
+
+def test_identity_span_counts_only_gaps_inside_span(ref_record_seq):
+    """ref_span 只统计该区间内的 gap：缺失在 ref 801..830，span 不含它则仍为 100%。"""
+    seq, _ = ref_record_seq
+    q = seq[300:1600]
+    q = q[:500] + q[530:]
+    m = build_mapping(seq, q)
+    assert m.identity((301, 700)) == pytest.approx(1.0)
+    assert m.identity((701, 1149)) == pytest.approx(419 / 449)
+
+
 def test_long_reference_window_scale(ref_record_seq):
     """查询仅为长参考（~22.6kb）的内部片段：§6.4 禁止全序列比对的前提是先窗口截取，
     此处验证对长参考本身做一次 glocal 比对的坐标正确性。"""

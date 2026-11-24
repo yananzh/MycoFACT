@@ -100,6 +100,25 @@ def test_load_project_v1_migrates_to_variants(tmp_path):
     assert selected_refs == {"s1": ["REF00001.1"]}
 
 
+def test_save_project_omits_credentials(tmp_path):
+    """项目文件会随导出目录被分享：NCBI 邮箱与 API Key 不得写入，其余设置保留。"""
+    p = str(tmp_path / "proj.json")
+    save_project(p, [], {}, {}, {},
+                 {"email": "me@host.org", "api_key": "SECRET", "blast_db": "core_nt"})
+    raw = (tmp_path / "proj.json").read_text(encoding="utf-8")
+    assert "SECRET" not in raw and "me@host.org" not in raw
+    assert load_project(p)[4] == {"blast_db": "core_nt"}
+
+
+def test_load_project_ignores_legacy_credentials(tmp_path):
+    """旧版本项目文件里残留的凭据不得带回内存，覆盖用户本机的设置。"""
+    p = tmp_path / "old.json"
+    p.write_text(json.dumps({"version": project_store.PROJECT_VERSION,
+                             "settings": {"email": "old@x.org", "api_key": "K",
+                                          "blast_db": "core_nt"}}), encoding="utf-8")
+    assert load_project(str(p))[4] == {"blast_db": "core_nt"}
+
+
 def test_save_project_leaves_no_tmp_file(tmp_path):
     """回归：save 成功后不得遗留 path + ".tmp"（json.dump 中途异常时也需清理）。"""
     p = str(tmp_path / "proj.json")

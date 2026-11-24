@@ -43,6 +43,16 @@ def test_missing_email_raises(tmp_path):
         fetch_gb_text("XX000001.1", email="   ", cache_dir=str(tmp_path))
 
 
+@pytest.mark.parametrize("accession", ["../evil", "a/b", "a\\b", "", "XX 1", "X;rm"])
+def test_malformed_accession_rejected(tmp_path, accession):
+    """accession 直接拼进缓存文件名：路径分隔符等非法字符必须在触网/落盘前拒绝。"""
+    from fungal_annot.core.gb_fetcher import GbFetchError, fetch_gb_text
+
+    with pytest.raises(GbFetchError, match="accession"):
+        fetch_gb_text(accession, email="me@host.org", cache_dir=str(tmp_path))
+    assert list(tmp_path.iterdir()) == []
+
+
 def test_cached_record_needs_no_email(tmp_path):
     """缓存命中不触网：无需邮箱也返回缓存内容（离线复用不受影响）。"""
     from fungal_annot.core.gb_fetcher import fetch_gb_text

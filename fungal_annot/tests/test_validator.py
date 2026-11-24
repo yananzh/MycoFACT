@@ -46,6 +46,54 @@ def test_seqid_invalid(ref_record_seq, ref_gb_text):
     assert "seqid_invalid" in _codes(res, "error")
 
 
+def test_seqid_over_50_chars_invalid(ref_record_seq, ref_gb_text):
+    """NCBI Seq-id 上限 50 字符：50 通过，51 报错。"""
+    q = ref_record_seq[0][300:1600]
+    assert "seqid_invalid" not in _codes(_run(q, ref_gb_text, seq_id="a" * 50))
+    assert "seqid_invalid" in _codes(_run(q, ref_gb_text, seq_id="a" * 51), "error")
+
+
+def _warnings(res):
+    return _codes(res, "warning")
+
+
+def test_canonical_intron_has_no_splice_warning(ref_record_seq, ref_gb_text):
+    """GT…AG 内含子：正向与反向互补查询都不得有剪接位点警告（链方向换算正确）。"""
+    from fungal_annot.core.align_mapper import revcomp
+    q = ref_record_seq[0][300:1600]
+    for query in (q, revcomp(q)):
+        w = _warnings(_run(query, ref_gb_text))
+        assert not w & {"splice_site_noncanonical", "intron_too_short"}
+
+
+def test_noncanonical_splice_site_warning(ref_record_seq, ref_gb_text):
+    """供体 GT 被改成 CC：内含子边界不规范，必须提示（反向互补同样）。"""
+    from fungal_annot.core.align_mapper import revcomp
+    q = list(ref_record_seq[0][300:1600])
+    q[300:302] = "CC"
+    q = "".join(q)
+    assert "splice_site_noncanonical" in _warnings(_run(q, ref_gb_text))
+    assert "splice_site_noncanonical" in _warnings(_run(revcomp(q), ref_gb_text))
+
+
+def test_too_short_intron_warning(ref_record_seq, ref_gb_text):
+    """内含子被缩到 15bp（<20）：真菌内含子不会这么短，多半是边界错位。"""
+    q = ref_record_seq[0][300:1600]
+    q = q[:307] + q[392:]          # 内含子 100bp 删去 85bp，无论缺失落在何处都只剩 15bp
+    assert "intron_too_short" in _warnings(_run(q, ref_gb_text))
+
+
+def test_large_indel_in_cds_warning(ref_record_seq, ref_gb_text):
+    """CDS 内 ≥15bp 的框内缺失/插入：蛋白框不破，但属于需要核对的结构差异。"""
+    q = ref_record_seq[0][300:1600]
+    deleted = q[:500] + q[515:]
+    inserted = q[:500] + "GCC" * 5 + q[500:]
+    assert "large_indel" in _warnings(_run(deleted, ref_gb_text))
+    assert "large_indel" in _warnings(_run(inserted, ref_gb_text))
+    small = q[:500] + q[503:]
+    assert "large_indel" not in _warnings(_run(small, ref_gb_text))
+
+
 def test_n_boundary_warning(ref_record_seq, ref_gb_text):
     seq, _ = ref_record_seq
     q = list(seq[300:1600])

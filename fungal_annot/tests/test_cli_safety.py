@@ -11,6 +11,30 @@ def test_cli_rejects_invalid_identity_threshold(threshold):
     assert ex.value.code == 2
 
 
+def test_cli_api_key_falls_back_to_environment(tmp_path, ref_record_seq, ref_gb_text, monkeypatch):
+    """--api-key 会暴露在进程列表/shell 历史：未给时读取 NCBI_API_KEY 环境变量。"""
+    from fungal_annot import cli
+
+    seen = {}
+    real = cli.annotate_sequence
+
+    def spy(s, cfg, **kw):
+        seen["key"] = cfg.api_key
+        return real(s, cfg, **kw)
+
+    monkeypatch.setattr(cli, "annotate_sequence", spy)
+    monkeypatch.setenv("NCBI_API_KEY", "ENVKEY")
+    fasta = tmp_path / "q.fa"
+    fasta.write_text(">s\n" + ref_record_seq[0][300:1600] + "\n")
+    ref = tmp_path / "ref.gb"
+    ref.write_text(ref_gb_text, encoding="utf-8")
+    main(["run", "--input", str(fasta), "--out", str(tmp_path / "out"), "--ref-gb", str(ref)])
+    assert seen["key"] == "ENVKEY"
+    main(["run", "--input", str(fasta), "--out", str(tmp_path / "out2"), "--ref-gb", str(ref),
+          "--api-key", "CLIKEY"])
+    assert seen["key"] == "CLIKEY"
+
+
 def test_cli_preserves_existing_unmanaged_output(tmp_path, ref_record_seq, ref_gb_text, capsys):
     fasta = tmp_path / "query.fa"
     fasta.write_text(">s\n" + ref_record_seq[0][300:1600] + "\n")

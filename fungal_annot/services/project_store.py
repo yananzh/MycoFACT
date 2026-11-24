@@ -15,6 +15,12 @@ from dataclasses import dataclass, field
 from ..core.tbl_writer import tbl_text_from
 
 PROJECT_VERSION = 2
+# 项目文件会随导出目录被分享，联系方式与密钥只留在本机 settings.json
+_PRIVATE_SETTINGS = ("email", "api_key")
+
+
+def _shareable(settings) -> dict:
+    return {k: v for k, v in (settings or {}).items() if k not in _PRIVATE_SETTINGS}
 
 
 def _settings_path() -> str:
@@ -119,7 +125,7 @@ def save_project(path: str, sequences, hits: dict, selected_refs: dict,
         # 否则重新打开项目后导出被再次拦截（确认作废）
         "confirmed": dict(confirmed or {}),
         "exported": bool(exported),
-        "settings": settings or {},
+        "settings": _shareable(settings),
         "workspace": workspace or {},
     }
     tmp = path + ".tmp"
@@ -188,7 +194,9 @@ def load_project(path: str, with_workspace: bool = False):
         chosen_ref[sid] = chosen if chosen in variants else (
             next(iter(variants)) if variants else "")
 
-    state = (sequences, hits, selected_refs, results, data.get("settings", {}),
+    raw_settings = data.get("settings", {})
+    settings = _shareable(raw_settings) if isinstance(raw_settings, dict) else raw_settings
+    state = (sequences, hits, selected_refs, results, settings,
              data.get("confirmed", {}), bool(data.get("exported", False)), chosen_ref)
     return (*state, data.get("workspace", {})) if with_workspace else state
 

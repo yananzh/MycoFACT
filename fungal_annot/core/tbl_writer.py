@@ -41,7 +41,8 @@ def feature_lines(feat) -> list[str]:
     for k, vals in feat.qualifiers.items():
         for v in vals:
             # 五列格式：列 1-3 留空，qualifier 在列 4、值在列 5（三个前导制表符）
-            lines.append(f"\t\t\t{k}\t{v}")
+            # 值内的制表符/换行会拆坏列结构，折叠为单个空格
+            lines.append(f"\t\t\t{k}\t{' '.join(str(v).split())}")
     return lines
 
 

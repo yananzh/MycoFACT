@@ -88,6 +88,51 @@ class SeqResult:
         }
 
 
+MAX_REFERENCE_ATTEMPTS = 3   # 排名靠前的命中没有目标注释时，最多依次尝试的参考数
+
+
+def _has_target_annotation(rec, preset) -> bool:
+    """参考是否带有可迁移的注释（仅有 gene 或 source 不算）。preset 未知时放宽为
+    "有 source 以外的任何 feature"。"""
+    if preset is not None:
+        return any(f.ftype != "gene" for f in extract_features(rec, preset))
+    return any(f.type not in ("source", "gene") for f in rec.features)
+
+
+def _fetch_blast_reference(hits, L: int, cfg: PipelineConfig, preset):
+    """按排名取参考，跳过没有目标注释的记录（下载失败的候选同样跳过）。
+
+    返回 (记录, 所选命中, region, 被跳过的 accession 列表)。没有任何候选带注释时
+    保持原行为：用排名第一的（后续校验会报红）；第一个候选的下载错误仍原样上抛。
+    """
+    first, first_error, skipped = None, None, []
+    for hit in hits[:MAX_REFERENCE_ATTEMPTS]:
+        # 长参考（基因组级）按 HSP 窗口截取（§6.2）
+        window = None
+        if hit.subject_len > max(4 * L, 20000):
+            window = (hit.subject_start, hit.subject_end)
+        try:
+            text, region = fetch_gb_text(hit.accession, email=cfg.email,
+                                         api_key=cfg.api_key, window=window,
+                                         flank=cfg.window_flank,
+                                         max_window=cfg.max_window,
+                                         cache_dir=cfg.cache_dir,
+                                         seq_len=hit.subject_len or None)
+            rec = parse_gb(text, region)
+        except GbFetchError as ex:
+            first_error = first_error or ex
+            skipped.append(hit.accession)
+            continue
+        if first is None:
+            first = (rec, hit, region)
+        if _has_target_annotation(rec, preset):
+            return rec, hit, region, skipped
+        skipped.append(hit.accession)
+    if first is None:
+        raise first_error
+    return (*first, [])
+
+
 def annotate_sequence(seq_input: SeqInput, cfg: PipelineConfig, hits=None,
                       reference_gb_text: str | None = None,
                       reference_accession: str | None = None,
@@ -139,18 +184,12 @@ def annotate_sequence(seq_input: SeqInput, cfg: PipelineConfig, hits=None,
                 hits = rank_hits(hits, preset)   # preset 可为 None（RefSeq 加分跳过）
             if not hits:
                 raise BlastError("BLAST returned no hits")
-            hit = hits[0]
-            # 长参考（基因组级）按 HSP 窗口截取（§6.2）
-            window = None
-            if hit.subject_len > max(4 * L, 20000):
-                window = (hit.subject_start, hit.subject_end)
-            text, region = fetch_gb_text(hit.accession, email=cfg.email,
-                                         api_key=cfg.api_key, window=window,
-                                         flank=cfg.window_flank,
-                                         max_window=cfg.max_window,
-                                         cache_dir=cfg.cache_dir,
-                                         seq_len=hit.subject_len or None)
-            rec = parse_gb(text, region)
+            rec, hit, region, skipped = _fetch_blast_reference(hits, L, cfg, preset)
+            if skipped:
+                res.issues.append(Issue(
+                    "info", "reference_fallback",
+                    f"Higher-ranked hit(s) {', '.join(skipped)} have no annotated "
+                    f"feature to transfer; used {hit.accession} instead"))
             res.provenance.source = "blast"
             res.provenance.region = region
             res.provenance.reference = hit.accession

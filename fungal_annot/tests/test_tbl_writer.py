@@ -27,6 +27,14 @@ def test_plus_join_and_partial():
     assert lines.index("\t\t\tgene\ttef1") > lines.index("401\t849")
 
 
+def test_qualifier_value_cannot_break_columns():
+    """qualifier 值里的制表符/换行会拆坏五列结构：折叠为单个空格。"""
+    f = Feature(ftype="gene", strand=1, parts=[FeaturePart(1, 9)],
+                qualifiers={"note": ["line1\nline2\tcol\r\n  end "]})
+    lines = feature_lines(f)
+    assert lines == ["1\t9\tgene", "\t\t\tnote\tline1 line2 col end"]
+
+
 def test_minus_descending_and_markers():
     f = Feature(ftype="CDS", strand=-1,
                 parts=[FeaturePart(452, 900, partial_low=True),

@@ -141,7 +141,8 @@ python main.py presets
 
 > [!NOTE]
 > Online BLAST requires network access, and NCBI requires a contact email
-> (`--email`). Optional flags: `--api-key` (higher Entrez rate limit), `--organism`
+> (`--email`). Optional flags: `--api-key` (higher Entrez rate limit; or set the
+> `NCBI_API_KEY` environment variable to keep it out of your shell history), `--organism`
 > (Entrez filter, e.g. `Fusarium`), `--db` (BLAST database, default `core_nt`),
 > `--identity` (hit identity threshold, default 97), and `--no-auto-partial`
 > (disable auto-partial for features touching sequence ends).

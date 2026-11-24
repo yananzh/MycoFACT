@@ -57,6 +57,12 @@ HINTS = {
                  "partial if it genuinely is.",
     "protein_identity": "Protein differs a lot from the reference - it may be misannotated "
                         "or from a distant species.",
+    "splice_site_noncanonical": "Fungal introns almost always start GT and end AG; check "
+                                "the exon boundary against the alignment (View alignment).",
+    "intron_too_short": "Introns under ~20 bp are unusual - the exon boundary is probably "
+                        "shifted by a gap placement in the alignment.",
+    "large_indel": "The query has a long insertion/deletion inside a coding segment - "
+                   "confirm it is real (not a mis-alignment or a different paralog).",
 }
 
 

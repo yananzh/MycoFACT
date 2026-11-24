@@ -68,6 +68,8 @@ def ref_record_seq():
     seq = list(bg)
     seq[200:600] = list(cds[:400])       # exon1 = 201..600
     seq[700:1149] = list(cds[400:])      # exon2 = 701..1149
+    seq[600:602] = list("GT")            # 内含子 601..700 带规范剪接位点 GT…AG
+    seq[698:700] = list("AG")
     return "".join(seq), cds
 
 

@@ -126,7 +126,8 @@ python main.py presets
 
 > [!NOTE]
 > 在线 BLAST 需要联网，NCBI 要求提供联系邮箱（`--email`）。可选参数：
-> `--api-key`（更高的 Entrez 限速）、`--organism`（Entrez 过滤，如 `Fusarium`）、
+> `--api-key`（更高的 Entrez 限速；也可设置环境变量 `NCBI_API_KEY`，避免密钥进入 shell 历史）、
+> `--organism`（Entrez 过滤，如 `Fusarium`）、
 > `--db`（BLAST 数据库，默认 `core_nt`）、`--identity`（命中一致性阈值，默认 97）、
 > `--no-auto-partial`（关闭对触及序列末端的 feature 自动 partial）。
 

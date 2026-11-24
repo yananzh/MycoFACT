@@ -1,7 +1,8 @@
 """命令行入口（M1–M2 交付物）。UI（M3–M5）复用 services/pipeline 同一编排。"""
 import argparse
-import sys
 import math
+import os
+import sys
 
 from Bio import SeqIO
 
@@ -50,7 +51,8 @@ def main(argv=None) -> int:
                         "optional - auto-detected from BLAST hit titles or the offline "
                         "reference annotation when omitted")
     r.add_argument("--email", default="", help="NCBI contact email (required for online mode)")
-    r.add_argument("--api-key", default="", help="Entrez API key (optional, higher rate limit)")
+    r.add_argument("--api-key", default="", help="Entrez API key (optional, higher rate limit); prefer the "
+                        "NCBI_API_KEY environment variable to keep it out of shell history")
     r.add_argument("--organism", default="", help="BLAST Entrez query filter (e.g. 'Fusarium')")
     r.add_argument("--db", default="core_nt",
                    help="BLAST database (default core_nt; NCBI has merged nt into core_nt)")
@@ -72,7 +74,8 @@ def main(argv=None) -> int:
 
     seqs = load_fasta(args.input)
     cfg = PipelineConfig(
-        email=args.email, api_key=args.api_key, organism_filter=args.organism,
+        email=args.email, api_key=args.api_key or os.environ.get("NCBI_API_KEY", ""),
+        organism_filter=args.organism,
         blast_db=args.db, identity_threshold=args.identity,
         auto_partial=not args.no_auto_partial,
         online=bool(args.ref_gb or args.accession or args.email),

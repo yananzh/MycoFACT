@@ -17,7 +17,8 @@ class SeqInput:
     source_qualifiers: dict = field(default_factory=dict)  # key -> str
 
     def __post_init__(self):
-        self.seq = "".join(self.seq.upper().split())
+        # RNA 的 U 转成 T：下游比对/翻译只认 DNA
+        self.seq = "".join(self.seq.upper().split()).replace("U", "T")
         bad = set(self.seq) - NUC_CHARS
         if bad:
             # 尽早失败（导入/改名处即报错），避免流入翻译/导出等深处才炸
@@ -121,9 +122,25 @@ class Mapping:
             return self.ref_to_query[self._sorted_refs[i - 1]], True
         return None, False
 
-    def identity(self, ref_span=None):
-        """比对恒等度；ref_span=(起,止) 时只统计该参考区间（分 exon identity 用）。"""
-        tot = eq = 0
+    def _junction_gaps(self, ref_span=None):
+        """相邻比对块之间的 gap：逐个产出 (参考侧缺失碱基数, 查询侧插入碱基数)。
+
+        ref_span 给定时只保留落在该参考区间内的部分（分 exon 统计时内含子不计入）。"""
+        lo, hi = ref_span if ref_span else (None, None)
+        for (_prs, pre, _pqs, pqe), (rs, _re, qs, _qe) in zip(self.blocks, self.blocks[1:]):
+            g_lo, g_hi = pre + 1, rs - 1
+            if ref_span:
+                g_lo, g_hi = max(g_lo, lo), min(g_hi, hi)
+            ref_gap = max(0, g_hi - g_lo + 1)
+            inside = ref_span is None or (lo <= pre and rs <= hi)
+            query_gap = qs - pqe - 1 if inside else 0
+            if ref_gap or query_gap:
+                yield ref_gap, query_gap
+
+    def identity_counts(self, ref_span=None):
+        """(相同碱基数, 比对列数)。列数含 gap 列（与 BLAST 的 pident 同口径）：
+        只数比对上的碱基会让大段缺失/插入"零惩罚"地通过 identity 门禁。"""
+        eq = tot = 0
         for (rs, re_, _qs, _qe) in self.blocks:
             s = rs if ref_span is None else max(rs, ref_span[0])
             e = re_ if ref_span is None else min(re_, ref_span[1])
@@ -131,4 +148,15 @@ class Mapping:
                 tot += 1
                 if self.ref_seq[p - 1] == self.query_seq[self.ref_to_query[p] - 1]:
                     eq += 1
+        for ref_gap, query_gap in self._junction_gaps(ref_span):
+            tot += ref_gap + query_gap
+        return eq, tot
+
+    def identity(self, ref_span=None):
+        """比对恒等度（含 gap 列）；ref_span=(起,止) 时只统计该参考区间（分 exon identity 用）。"""
+        eq, tot = self.identity_counts(ref_span)
         return (eq / tot) if tot else None
+
+    def max_indel(self, ref_span=None) -> int:
+        """区间内最长的单个 gap（参考缺失或查询插入，碱基数）。"""
+        return max((max(g) for g in self._junction_gaps(ref_span)), default=0)

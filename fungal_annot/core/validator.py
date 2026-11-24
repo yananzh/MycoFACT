@@ -9,11 +9,41 @@ import re
 from Bio.Data.CodonTable import TranslationError
 from Bio.Seq import Seq
 
+from .align_mapper import revcomp
 from .feature_transfer import _spliced_cds, resolve_transl_table
 from .models import Issue
 
 SEQID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:\-|+]*$")
+SEQID_MAX_LEN = 50      # NCBI Seq-id 长度上限
+LARGE_INDEL_BP = 15     # CDS 段内单个 indel 达到此长度即提示核对
+MIN_INTRON_BP = 20      # 真菌内含子下限（更短几乎必是边界错位）
+# 供体/受体二核苷酸：GT-AG 为主，GC-AG 与 AT-AC 少见但真实存在
+CANONICAL_SPLICE = {("GT", "AG"), ("GC", "AG"), ("AT", "AC")}
 _STOPS = ("TAA", "TAG", "TGA")
+
+
+def _check_splice_sites(feature, seq: str) -> list:
+    """CDS 相邻区段之间的内含子：长度下限 + 供体/受体二核苷酸（按读码方向）。"""
+    issues = []
+    parts = feature.parts
+    for a, b in zip(parts, parts[1:]):
+        intron = seq[a.end:b.start - 1]
+        if feature.strand < 0:
+            intron = revcomp(intron)
+        where = f"{a.end + 1}..{b.start - 1}"
+        if len(intron) < MIN_INTRON_BP:
+            issues.append(Issue("warning", "intron_too_short",
+                                f"Intron {where} is only {len(intron)} bp (< {MIN_INTRON_BP}); "
+                                "the exon boundary is likely misplaced"))
+            continue
+        donor, acceptor = intron[:2], intron[-2:]
+        if "N" in donor + acceptor:
+            continue
+        if (donor, acceptor) not in CANONICAL_SPLICE:
+            issues.append(Issue("warning", "splice_site_noncanonical",
+                                f"Intron {where} has non-canonical splice sites {donor}..{acceptor} "
+                                "(expected GT..AG); verify the exon boundaries"))
+    return issues
 
 
 def status_of(issues) -> str:
@@ -127,10 +157,11 @@ def validate(seq_input, features, mapping, ref_features, ref_seq, preset, cfg):
     refresh_reference_spans(features, mapping, L)
 
     # ---- Seq ID 合法性 ----
-    if not SEQID_RE.match(seq_input.seq_id or ""):
+    if not SEQID_RE.match(seq_input.seq_id or "") or len(seq_input.seq_id) > SEQID_MAX_LEN:
         issues.append(Issue("error", "seqid_invalid",
-                            f"Seq ID '{seq_input.seq_id}' contains spaces or invalid characters"
-                            "(allowed: alphanumerics and . _ : - | +); must match the FASTA header"))
+                            f"Seq ID '{seq_input.seq_id}' is invalid (allowed: alphanumerics and "
+                            f". _ : - | +, at most {SEQID_MAX_LEN} characters, no spaces); "
+                            "must match the FASTA header"))
 
     # ---- 零产出：没有任何可提交 feature 时必须报错，不得绿灯放行 ----
     # 只有 >Feature 记录头的 .tbl 会被 BankIt 拒收，导出侧也会跳过它；
@@ -179,6 +210,7 @@ def validate(seq_input, features, mapping, ref_features, ref_seq, preset, cfg):
             continue
         if not f.parts or any(not (1 <= p.start <= p.end <= L) for p in f.parts):
             continue
+        issues.extend(_check_splice_sites(f, seq))
         ref_f = _match_ref_cds(f, ref_cds)
         table, conflict, certain = resolve_transl_table(ref_f, preset, cfg.user_transl_table)
         if conflict:
@@ -244,19 +276,24 @@ def validate(seq_input, features, mapping, ref_features, ref_seq, preset, cfg):
 
     # ---- Nucleotide identity 门禁：非编码用全局，CDS 按 exon 加权（§6.6）----
     if new_cds:
-        tot = eq = 0
+        eq = tot = 0
+        max_indel = 0
         missing_context = False
         for f in new_cds:
             for p in f.parts:
                 if p.ref_start and p.ref_end:
-                    for (rs, re_, _qs, _qe) in mapping.blocks:
-                        s, e = max(rs, p.ref_start), min(re_, p.ref_end)
-                        for pos in range(s, e + 1):
-                            tot += 1
-                            if mapping.ref_seq[pos - 1] == mapping.query_seq[mapping.ref_to_query[pos] - 1]:
-                                eq += 1
+                    span = (p.ref_start, p.ref_end)
+                    e, t = mapping.identity_counts(span)
+                    eq += e
+                    tot += t
+                    max_indel = max(max_indel, mapping.max_indel(span))
                 else:
                     missing_context = True
+        if max_indel >= LARGE_INDEL_BP:
+            issues.append(Issue(
+                "warning", "large_indel",
+                f"An indel of {max_indel} bp lies inside a CDS segment relative to the reference; "
+                "verify the alignment and exon boundaries"))
         nt = (eq / tot) if tot else None
         if nt is None or missing_context:
             # 查不了 ≠ 通过：CDS 全无参考坐标（手工新增的行、或溯源丢失）时

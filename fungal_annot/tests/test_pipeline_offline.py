@@ -25,6 +25,47 @@ def _mk(seq, seq_id="user_seq", gene_type="tef1"):
                                        "lat_lon": "30.5 N 114.3 E"})
 
 
+def _unannotated(gb_text):
+    """同一序列但只保留 source feature 的 GenBank 文本（模拟无注释的 BLAST 命中）。"""
+    rec = SeqIO.read(io.StringIO(gb_text), "genbank")
+    rec.features = [f for f in rec.features if f.type == "source"]
+    buf = io.StringIO()
+    SeqIO.write(rec, buf, "genbank")
+    return buf.getvalue()
+
+
+def _hits(*accessions):
+    from fungal_annot.core.blast_runner import BlastHit
+    return [BlastHit(accession=a, title="Fusarium tef1 gene", pident=99.0, qcovs=100.0,
+                     subject_len=2000, subject_start=301, subject_end=1600)
+            for a in accessions]
+
+
+def test_blast_falls_back_to_next_annotated_hit(ref_record_seq, ref_gb_text, monkeypatch):
+    """排名第一的命中没有目标注释：自动换下一个有注释的参考，并留下可追溯的提示。"""
+    texts = {"XX000001.1": _unannotated(ref_gb_text), "XX000002.1": ref_gb_text}
+    monkeypatch.setattr("fungal_annot.services.pipeline.fetch_gb_text",
+                        lambda acc, **kw: (texts[acc], "full"))
+    q = ref_record_seq[0][300:1600]
+    res = annotate_sequence(_mk(q), CFG, hits=_hits("XX000001.1", "XX000002.1"))
+    assert res.provenance.reference == "XX000002.1"
+    assert res.status != "red"
+    fallback = [i for i in res.issues if i.code == "reference_fallback"]
+    assert fallback and "XX000001.1" in fallback[0].message
+
+
+def test_blast_without_any_annotated_hit_keeps_top_hit(ref_record_seq, ref_gb_text, monkeypatch):
+    """所有候选都没有注释：保持原行为（用排名第一的并报红），不静默换成别的。"""
+    bare = _unannotated(ref_gb_text)
+    monkeypatch.setattr("fungal_annot.services.pipeline.fetch_gb_text",
+                        lambda acc, **kw: (bare, "full"))
+    q = ref_record_seq[0][300:1600]
+    res = annotate_sequence(_mk(q), CFG, hits=_hits("XX000001.1", "XX000002.1"))
+    assert res.provenance.reference == "XX000001.1"
+    assert res.status == "red"
+    assert any(i.code == "no_reference_features" for i in res.issues)
+
+
 def test_end_to_end_plus(ref_record_seq, ref_gb_text, tmp_path):
     seq, _ = ref_record_seq
     q = query_plus_insertion(seq)

@@ -13,6 +13,8 @@ from urllib.error import URLError
 from Bio import Entrez, SeqIO
 
 _REGION_RE = re.compile(r"REGION:\s*(\d+)\.\.(\d+)")
+# accession 会成为缓存文件名的一部分，必须排除路径分隔符等字符
+_ACCESSION_RE = re.compile(r"^[A-Za-z]{1,6}_?\d{5,12}(\.\d+)?$")
 
 
 class GbFetchError(Exception):
@@ -56,6 +58,9 @@ def fetch_gb_text(accession: str, email: str = "", api_key: str = "",
     返回 (gb_text, region)；region 为 "full" 或 "a..b"。带 API key 时限速 10 req/s，
     否则按 NCBI 限制保守取 1.2s 间隔。
     """
+    accession = (accession or "").strip()
+    if not _ACCESSION_RE.match(accession):
+        raise GbFetchError(f"Invalid accession '{accession}' (expected e.g. MN123456.1 or NC_000001.1)")
     if window:
         s = max(1, window[0] - flank)
         e = window[1] + flank
