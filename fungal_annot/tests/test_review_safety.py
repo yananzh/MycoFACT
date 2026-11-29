@@ -143,3 +143,13 @@ def test_invalid_rename_is_rejected_before_mutating(window, ref_record_seq, ref_
         window.rename_sequence("s1", "bad id")
     assert window.sequences[0].seq_id == "s1"
     assert "s1" in window.results
+
+
+def test_rename_over_50_chars_is_rejected(window, ref_record_seq, ref_gb_text):
+    """重命名与 validator 保持一致：50 字符允许，51 字符必须在修改前拒绝。"""
+    _populate(window, ref_record_seq, ref_gb_text)
+    with pytest.raises(ValueError, match="50"):
+        window.rename_sequence("s1", "a" * 51)
+    assert window.sequences[0].seq_id == "s1"
+    window.rename_sequence("s1", "a" * 50)
+    assert window.sequences[0].seq_id == "a" * 50

@@ -13,8 +13,9 @@ from urllib.error import URLError
 from Bio import Entrez, SeqIO
 
 _REGION_RE = re.compile(r"REGION:\s*(\d+)\.\.(\d+)")
-# accession 会成为缓存文件名的一部分，必须排除路径分隔符等字符
-_ACCESSION_RE = re.compile(r"^[A-Za-z]{1,6}_?\d{5,12}(\.\d+)?$")
+# accession 会成为缓存文件名的一部分，必须排除路径分隔符等字符；
+# 同时覆盖 NZ_CP012345.1 / NZ_ABCD01000001.1 等带字母前缀的 RefSeq 记录
+_ACCESSION_RE = re.compile(r"^(?:[A-Za-z]{2}_[A-Za-z]{2,6}|[A-Za-z]{1,6}_?)\d{5,12}(\.\d+)?$")
 
 
 class GbFetchError(Exception):
@@ -59,7 +60,7 @@ def fetch_gb_text(accession: str, email: str = "", api_key: str = "",
     否则按 NCBI 限制保守取 1.2s 间隔。
     """
     accession = (accession or "").strip()
-    if not _ACCESSION_RE.match(accession):
+    if not _ACCESSION_RE.fullmatch(accession):
         raise GbFetchError(f"Invalid accession '{accession}' (expected e.g. MN123456.1 or NC_000001.1)")
     if window:
         s = max(1, window[0] - flank)

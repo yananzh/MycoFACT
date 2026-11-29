@@ -23,7 +23,7 @@ from PyQt6.QtGui import QColor, QGuiApplication
 from ..core.blast_runner import BlastHit
 from ..core.models import Issue, SeqInput
 from ..core.tbl_writer import tbl_text_from, write_fsa
-from ..core.validator import SEQID_RE
+from ..core.validator import SEQID_MAX_LEN, SEQID_RE
 from ..services.pipeline import PipelineConfig
 from ..services.project_store import load_settings, save_settings, load_project, save_project
 from ..services.worker import AnnotateWorker, BlastWorker, TaskQueue
@@ -461,8 +461,10 @@ class MainWindow(QMainWindow):
 
     def rename_sequence(self, old: str, new: str | None):
         if new is not None:
-            if not SEQID_RE.fullmatch(new):
-                raise ValueError("Seq ID must contain only alphanumerics and . _ : - | +")
+            if not SEQID_RE.fullmatch(new) or len(new) > SEQID_MAX_LEN:
+                raise ValueError(
+                    f"Seq ID must be at most {SEQID_MAX_LEN} characters and contain "
+                    "only alphanumerics and . _ : - | +")
             if any(s.seq_id == new and s.seq_id != old for s in self.sequences):
                 raise ValueError(f"Duplicate Seq ID: {new}")
             if not self.page_review.flush_validation():

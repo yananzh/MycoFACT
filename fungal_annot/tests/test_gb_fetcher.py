@@ -141,3 +141,18 @@ def test_cache_write_is_atomic(tmp_path, monkeypatch):
     with pytest.raises(OSError):
         gf.fetch_gb_text("XX000001.1", email="me@host.org", cache_dir=str(tmp_path))
     assert list(tmp_path.iterdir()) == []
+
+
+@pytest.mark.parametrize("accession", [
+    "NZ_CP012345.1",
+    "NZ_ABCD01000001.1",
+    "NZ_JAAABC010000001.1",
+])
+def test_refseq_letter_prefix_accessions_accepted(tmp_path, accession):
+    """RefSeq 基因组/WGS 记录（如 NZ_CP012345.1、NZ_ABCD01000001.1）允许下划线后带字母前缀。"""
+    from fungal_annot.core.gb_fetcher import fetch_gb_text
+
+    (tmp_path / f"{accession.replace('.', '_')}_full.gb").write_text(GB_OK, encoding="utf-8")
+    text, region = fetch_gb_text(accession, email="", cache_dir=str(tmp_path))
+    assert text == GB_OK and region == "full"
+

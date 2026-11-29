@@ -78,6 +78,57 @@ def test_blast_falls_back_to_next_annotated_hit(ref_record_seq, ref_gb_text, mon
     assert fallback and "XX000001.1" in fallback[0].message
 
 
+def test_blast_fallback_keeps_fetch_error_when_later_hits_unannotated(
+        ref_record_seq, ref_gb_text, monkeypatch):
+    """高排名命中下载失败、次选命中无目标注释并最终兜底时，仍须保留前置下载失败提示。"""
+    from fungal_annot.core.gb_fetcher import GbFetchError
+
+    bare = _unannotated(ref_gb_text)
+
+    def fake_fetch(acc, **kw):
+        if acc == "XX000001.1":
+            raise GbFetchError("network error")
+        return bare, "full"
+
+    monkeypatch.setattr("fungal_annot.services.pipeline.fetch_gb_text", fake_fetch)
+    q = ref_record_seq[0][300:1600]
+    res = annotate_sequence(_mk(q), CFG, hits=_hits("XX000001.1", "XX000002.1"))
+    assert res.provenance.reference == "XX000002.1"
+    assert res.status == "red"
+    fallback = [i for i in res.issues if i.code == "reference_fallback"]
+    assert fallback
+    assert "XX000001.1" in fallback[0].message
+    assert "failed to download" in fallback[0].message
+    assert "no annotated feature" not in fallback[0].message
+
+
+def test_blast_fallback_distinguishes_fetch_error_from_no_annotation(
+        ref_record_seq, ref_gb_text, monkeypatch):
+    """高排名命中有下载失败也有无目标注释时，reference_fallback 文案分别准确说明。"""
+    from fungal_annot.core.gb_fetcher import GbFetchError
+
+    bare = _unannotated(ref_gb_text)
+
+    def fake_fetch(acc, **kw):
+        if acc == "XX000001.1":
+            raise GbFetchError("404")
+        if acc == "XX000002.1":
+            return bare, "full"
+        return ref_gb_text, "full"
+
+    monkeypatch.setattr("fungal_annot.services.pipeline.fetch_gb_text", fake_fetch)
+    q = ref_record_seq[0][300:1600]
+    res = annotate_sequence(
+        _mk(q), CFG, hits=_hits("XX000001.1", "XX000002.1", "XX000003.1"))
+    assert res.provenance.reference == "XX000003.1"
+    assert res.status != "red"
+    fallback = [i for i in res.issues if i.code == "reference_fallback"]
+    assert fallback
+    msg = fallback[0].message
+    assert "XX000001.1 failed to download" in msg
+    assert "XX000002.1 have no annotated feature to transfer" in msg
+
+
 def test_blast_without_any_annotated_hit_keeps_top_hit(ref_record_seq, ref_gb_text, monkeypatch):
     """所有候选都没有注释：保持原行为（用排名第一的并报红），不静默换成别的。"""
     bare = _unannotated(ref_gb_text)

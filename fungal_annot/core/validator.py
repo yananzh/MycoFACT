@@ -157,7 +157,7 @@ def validate(seq_input, features, mapping, ref_features, ref_seq, preset, cfg):
     refresh_reference_spans(features, mapping, L)
 
     # ---- Seq ID 合法性 ----
-    if not SEQID_RE.match(seq_input.seq_id or "") or len(seq_input.seq_id) > SEQID_MAX_LEN:
+    if not SEQID_RE.fullmatch(seq_input.seq_id or "") or len(seq_input.seq_id) > SEQID_MAX_LEN:
         issues.append(Issue("error", "seqid_invalid",
                             f"Seq ID '{seq_input.seq_id}' is invalid (allowed: alphanumerics and "
                             f". _ : - | +, at most {SEQID_MAX_LEN} characters, no spaces); "

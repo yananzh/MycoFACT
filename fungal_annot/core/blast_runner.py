@@ -97,6 +97,16 @@ def _post(params: dict, timeout: float) -> str:
         return resp.read().decode("utf-8", "replace")
 
 
+def _extract_ncbi_error(page: str) -> str:
+    for pattern in (r'<div class="error msInf">\s*([^<\n]+)',
+                    r'<p class="error">\s*([^<\n]+)',
+                    r"(Message ID#[^<\n]+)"):
+        found = re.search(pattern, page)
+        if found:
+            return found.group(1).strip()
+    return ""
+
+
 def _parse_submit_page(page: str, blast_db: str) -> tuple[str, int]:
     """提交响应 → (RID, RTOE)。没有 RID 说明被 NCBI 拒绝：抽出其错误信息，
     这是确定性错误（重试不会改变结果）。"""
@@ -104,14 +114,7 @@ def _parse_submit_page(page: str, blast_db: str) -> tuple[str, int]:
     if rid:
         rtoe = re.search(r"RTOE\s*=\s*(\d+)", page)
         return rid.group(1), int(rtoe.group(1)) if rtoe else 0
-    msg = ""
-    for pattern in (r'<div class="error msInf">\s*([^<\n]+)',
-                    r'<p class="error">\s*([^<\n]+)',
-                    r"(Message ID#[^<\n]+)"):
-        found = re.search(pattern, page)
-        if found:
-            msg = found.group(1).strip()
-            break
+    msg = _extract_ncbi_error(page)
     if "Database string" in msg:
         raise BlastError(
             f"Online BLAST rejected the database name '{blast_db}' "
@@ -145,7 +148,10 @@ def _wait_for_results(rid: str, timeout: float, should_cancel) -> str:
     deadline = time.monotonic() + timeout
     delay, failures = POLL_FIRST_DELAY, 0
     while True:
-        _sleep(delay, should_cancel)
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise BlastError(f"Online BLAST timed out after {timeout:.0f} s (RID {rid})")
+        _sleep(min(delay, remaining), should_cancel)
         delay = POLL_INTERVAL
         if time.monotonic() >= deadline:
             raise BlastError(f"Online BLAST timed out after {timeout:.0f} s (RID {rid})")
@@ -161,10 +167,20 @@ def _wait_for_results(rid: str, timeout: float, should_cancel) -> str:
             continue                  # 处理中的空页
         status = re.search(r"Status=(\w+)", page)
         if status is None:
-            return page               # 就绪的 XML 不含 Status 行
+            if "<BlastOutput" in page:
+                return page           # 就绪的 XML 不含 Status 行
+            msg = _extract_ncbi_error(page)
+            raise BlastError(
+                f"NCBI returned an error for RID {rid}: {msg}" if msg else
+                f"NCBI returned unexpected non-XML response for RID {rid}")
         state = status.group(1).upper()
         if state == "READY":
-            return page
+            if "<BlastOutput" in page:
+                return page
+            msg = _extract_ncbi_error(page)
+            raise BlastError(
+                f"NCBI returned READY without BLAST XML for RID {rid}"
+                + (f": {msg}" if msg else ""))
         if state in ("FAILED", "UNKNOWN"):
             raise BlastError(f"NCBI reported status {state} for RID {rid} "
                              "(the search failed or the result expired)")

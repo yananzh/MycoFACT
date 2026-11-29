@@ -59,7 +59,7 @@ class FakeNcbi:
     """替身 NCBI：按 CMD 区分提交/取结果并记录请求；页面项为异常实例时抛出。
     get_pages 用尽后重复最后一项。时钟是假的：sleep 只推进时间，测试瞬间完成。"""
 
-    def __init__(self, monkeypatch, puts=(PUT_OK,), gets=("<xml/>",), parse=None):
+    def __init__(self, monkeypatch, puts=(PUT_OK,), gets=("<BlastOutput/>",), parse=None):
         self.put_pages, self.get_pages = list(puts), list(gets)
         self.puts, self.gets, self.timeouts, self.throttle_waits = [], [], [], []
         self.now = 1000.0
@@ -123,7 +123,7 @@ def test_organism_filter_is_scoped_to_the_organism_field(monkeypatch, given, sen
 
 def test_run_blast_polls_until_ready_without_resubmitting(monkeypatch):
     """结果未就绪（WAITING / 空页）只继续轮询同一个 RID，绝不重新提交任务。"""
-    net = FakeNcbi(monkeypatch, gets=("Status=WAITING\n", "\n\n", "<xml/>"))
+    net = FakeNcbi(monkeypatch, gets=("Status=WAITING\n", "\n\n", "<BlastOutput/>"))
     assert br.run_blast("ACGT") == [{"len": 4}]
     assert len(net.puts) == 1 and len(net.gets) == 3
     assert {g["RID"] for g in net.gets} == {"R1"}
@@ -132,7 +132,7 @@ def test_run_blast_polls_until_ready_without_resubmitting(monkeypatch):
 def test_poll_network_error_does_not_resubmit(monkeypatch):
     """轮询期的瞬时网络错误只重试轮询：重新提交会在 NCBI 侧多开一个任务。"""
     from urllib.error import URLError
-    net = FakeNcbi(monkeypatch, gets=(URLError("blip"), "<xml/>"))
+    net = FakeNcbi(monkeypatch, gets=(URLError("blip"), "<BlastOutput/>"))
     assert br.run_blast("ACGT") == [{"len": 4}]
     assert len(net.puts) == 1 and len(net.gets) == 2
 
@@ -483,3 +483,28 @@ def test_run_blast_parse_error_propagates_without_retry(monkeypatch):
     with pytest.raises(ValueError, match="corrupt xml"):
         br.run_blast("ACGT", retries=3)
     assert len(net.puts) == 1
+
+
+@pytest.mark.parametrize("page", [
+    "<html><body>503 Service Unavailable</body></html>",
+    "Status=READY\n<div class=\"error msInf\">NCBI busy</div>",
+])
+def test_wait_for_results_rejects_non_xml_response(monkeypatch, page):
+    """CMD=Get 返回 HTML 错误页或不含 <BlastOutput 的 READY 页时，必须报含 RID 的 BlastError。"""
+    FakeNcbi(monkeypatch, gets=(page,))
+    with pytest.raises(br.BlastError, match="R1"):
+        br.run_blast("ACGT")
+
+
+def test_run_blast_clamps_poll_sleep_to_timeout(monkeypatch):
+    """小 timeout 或接近截止时限时，轮询等待不得超出 timeout。"""
+    net = FakeNcbi(monkeypatch, gets=("Status=WAITING\n",))
+    with pytest.raises(br.BlastError, match=r"timed out.*R1"):
+        br.run_blast("ACGT", timeout=5)
+    assert net.now - 1000.0 == 5.0
+
+    net2 = FakeNcbi(monkeypatch, gets=("Status=WAITING\n",))
+    with pytest.raises(br.BlastError, match=r"timed out.*R1"):
+        br.run_blast("ACGT", timeout=25)
+    assert net2.now - 1000.0 == 25.0
+

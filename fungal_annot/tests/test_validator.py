@@ -53,6 +53,12 @@ def test_seqid_over_50_chars_invalid(ref_record_seq, ref_gb_text):
     assert "seqid_invalid" in _codes(_run(q, ref_gb_text, seq_id="a" * 51), "error")
 
 
+def test_seqid_trailing_newline_invalid(ref_record_seq, ref_gb_text):
+    """fullmatch 必须拒绝末尾带换行的 Seq ID（.match() + $ 会误放行）。"""
+    q = ref_record_seq[0][300:1600]
+    assert "seqid_invalid" in _codes(_run(q, ref_gb_text, seq_id="abc\n"), "error")
+
+
 def _warnings(res):
     return _codes(res, "warning")
 
