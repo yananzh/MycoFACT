@@ -45,3 +45,11 @@ Thumbs.db
 online_test/
 .ruff_cache/
 .superpowers/
+
+# 基准评估大缓存与压缩包
+benchmark/data/queries/
+benchmark/data/blast/
+benchmark/data/refs/
+benchmark/data/candidates/
+benchmark/results/*/*.zip
+benchmark/results/*.zip
