@@ -23,8 +23,8 @@ PZ721909.1,tub2,dev,self,False,green,KF042062.1,0.9875259875259875,98.75,False,o
 PZ721909.1,tub2,dev,species,False,green,KF042062.1,0.9875259875259875,98.75,False,ok,True,True,True,True,True,True,0,6,0,0,0
 PZ660201.1,tub2,dev,self,False,green,PZ660198.1,0.9975062344139651,99.75,False,ok,True,True,True,True,True,True,0,6,0,0,0
 PZ660201.1,tub2,dev,species,False,green,KR045679.1,0.9551122194513716,95.51,False,structural,False,False,False,True,False,False,0,0,0,0,0
-OQ989193.1,act,dev,self,False,red,OR764007.1,,87.3,False,no_output,False,False,False,False,False,False,0,0,0,0,0
-OQ989193.1,act,dev,species,False,red,OR764007.1,,87.3,False,no_output,False,False,False,False,False,False,0,0,0,0,0
+OQ989193.1,act,dev,self,False,red,OR764007.1,0.8209459459459459,87.3,False,ok,True,True,True,True,True,True,0,6,0,0,0
+OQ989193.1,act,dev,species,False,red,OR764007.1,0.8209459459459459,87.3,False,ok,True,True,True,True,True,True,0,6,0,0,0
 PP442653.1,act,dev,self,False,green,PP442655.1,0.9973262032085561,99.73,False,ok,True,True,True,True,True,True,0,4,0,0,0
 PP442653.1,act,dev,species,False,green,PP442655.1,0.9973262032085561,99.73,False,ok,True,True,True,True,True,True,0,4,0,0,0
 OP311906.1,act,dev,self,False,green,AY694422.1,0.975103734439834,97.51,False,ok,True,True,True,True,True,True,0,2,0,0,0
@@ -47,8 +47,8 @@ PX511741.1,gapdh,dev,self,False,green,PX511740.1,0.9978021978021978,99.78,False,
 PX511741.1,gapdh,dev,species,False,green,OM522436.1,0.9934065934065934,99.34,False,ok,True,True,True,True,True,True,0,4,0,0,0
 EF685139.1,gapdh,dev,self,False,yellow,EF685142.1,0.9689320388349515,96.89,False,ok,True,True,True,True,True,True,0,12,0,0,0
 EF685139.1,gapdh,dev,species,False,yellow,EF685142.1,0.9689320388349515,96.89,False,ok,True,True,True,True,True,True,0,12,0,0,0
-PX833316.1,his3,dev,self,False,red,PP841645.1,,99.73,False,no_output,False,False,False,False,False,False,0,0,0,0,0
-PX833316.1,his3,dev,species,False,red,PP841645.1,,99.73,False,no_output,False,False,False,False,False,False,0,0,0,0,0
+PX833316.1,his3,dev,self,False,green,PP841645.1,0.9891304347826086,99.73,False,ok,True,True,True,True,True,True,0,4,0,0,0
+PX833316.1,his3,dev,species,False,green,PP841645.1,0.9891304347826086,99.73,False,ok,True,True,True,True,True,True,0,4,0,0,0
 PX216419.1,his3,dev,self,False,green,JF735518.1,0.9957805907172996,99.58,False,ok,True,True,True,True,True,True,0,6,0,0,0
 PX216419.1,his3,dev,species,False,green,JF735565.1,0.9600840336134454,96.01,False,ok,True,True,True,True,True,True,0,6,0,0,0
 PV757580.1,his3,dev,self,False,green,MW118667.1,0.9976851851851852,99.77,False,ok,True,True,True,True,True,True,0,6,0,0,0
@@ -87,8 +87,8 @@ PZ721909.1,tub2,dev,self,True,green,KF042062.1,0.9875259875259875,98.75,False,ok
 PZ721909.1,tub2,dev,species,True,green,KF042062.1,0.9875259875259875,98.75,False,ok,True,True,True,True,True,True,0,6,0,0,0
 PZ660201.1,tub2,dev,self,True,green,PZ660198.1,0.9975062344139651,99.75,False,ok,True,True,True,True,True,True,0,6,0,0,0
 PZ660201.1,tub2,dev,species,True,green,KR045679.1,0.9551122194513716,95.51,False,structural,False,False,False,True,False,False,0,0,0,0,0
-OQ989193.1,act,dev,self,True,red,OR764007.1,,87.3,False,no_output,False,False,False,False,False,False,0,0,0,0,0
-OQ989193.1,act,dev,species,True,red,OR764007.1,,87.3,False,no_output,False,False,False,False,False,False,0,0,0,0,0
+OQ989193.1,act,dev,self,True,green,OR764007.1,0.8209459459459459,87.3,False,ok,True,True,True,True,True,True,0,6,0,0,0
+OQ989193.1,act,dev,species,True,green,OR764007.1,0.8209459459459459,87.3,False,ok,True,True,True,True,True,True,0,6,0,0,0
 PP442653.1,act,dev,self,True,green,PP442655.1,0.9973262032085561,99.73,False,ok,True,True,True,True,True,True,0,4,0,0,0
 PP442653.1,act,dev,species,True,green,PP442655.1,0.9973262032085561,99.73,False,ok,True,True,True,True,True,True,0,4,0,0,0
 OP311906.1,act,dev,self,True,green,AY694422.1,0.975103734439834,97.51,False,ok,True,True,True,True,True,True,0,2,0,0,0
@@ -111,8 +111,8 @@ PX511741.1,gapdh,dev,self,True,green,PX511740.1,0.9978021978021978,99.78,False,o
 PX511741.1,gapdh,dev,species,True,green,OM522436.1,0.9934065934065934,99.34,False,ok,True,True,True,True,True,True,0,4,0,0,0
 EF685139.1,gapdh,dev,self,True,yellow,EF685142.1,0.9689320388349515,96.89,False,ok,True,True,True,True,True,True,0,12,0,0,0
 EF685139.1,gapdh,dev,species,True,yellow,EF685142.1,0.9689320388349515,96.89,False,ok,True,True,True,True,True,True,0,12,0,0,0
-PX833316.1,his3,dev,self,True,red,PP841645.1,,99.73,False,no_output,False,False,False,False,False,False,0,0,0,0,0
-PX833316.1,his3,dev,species,True,red,PP841645.1,,99.73,False,no_output,False,False,False,False,False,False,0,0,0,0,0
+PX833316.1,his3,dev,self,True,green,PP841645.1,0.9891304347826086,99.73,False,ok,True,True,True,True,True,True,0,4,0,0,0
+PX833316.1,his3,dev,species,True,green,PP841645.1,0.9891304347826086,99.73,False,ok,True,True,True,True,True,True,0,4,0,0,0
 PX216419.1,his3,dev,self,True,green,JF735518.1,0.9957805907172996,99.58,False,ok,True,True,True,True,True,True,0,6,0,0,0
 PX216419.1,his3,dev,species,True,green,JF735565.1,0.9600840336134454,96.01,False,ok,True,True,True,True,True,True,0,6,0,0,0
 PV757580.1,his3,dev,self,True,green,MW118667.1,0.9976851851851852,99.77,False,ok,True,True,True,True,True,True,0,6,0,0,0
