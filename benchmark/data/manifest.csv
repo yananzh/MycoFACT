@@ -1,0 +1,33 @@
+accession,marker,set,species,genus,phylum,order,length,title,seed,selected_at
+PX395620.1,tef1,dev,Fusarium proliferatum,Fusarium,Ascomycota,Hypocreales,981,"Fusarium proliferatum isolate UMN FI-1307 translation elongation factor 1-alpha (tef1) gene, partial cds",1,2026-12-08T08:53:19Z
+QB180560.1,tef1,dev,Flammulina finlandica,Flammulina,Basidiomycota,Agaricales,574,"Flammulina finlandica isolate PATKA4114 translation elongation factor 1-alpha (tef1) gene, partial cds",1,2026-12-08T08:53:19Z
+PZ480520.1,tef1,dev,Clonostachys capitata,Clonostachys,Ascomycota,Hypocreales,808,"Clonostachys capitata voucher HKAS 152876 translation elongation factor 1-alpha (TEF1) gene, partial cds",1,2026-12-08T08:53:19Z
+PQ820198.1,tef1,dev,Calocera tibetica,Calocera,Basidiomycota,Dacrymycetales,435,"Calocera tibetica voucher Dai 20178 translation elongation factor 1-alpha (tef1) gene, partial cds",1,2026-12-08T08:53:19Z
+PZ172544.1,rpb2,dev,Trichoderma aureoviride,Trichoderma,Ascomycota,Hypocreales,813,"Trichoderma aureoviride voucher FJAU 34815 RNA polymerase II second largest subunit (rpb2) gene, partial cds",1,2026-12-08T08:53:19Z
+QB183788.1,rpb2,dev,Flammulina elastica,Flammulina,Basidiomycota,Agaricales,637,"Flammulina elastica isolate PATML519 RNA polymerase II second largest subunit (rpb2) gene, partial cds",1,2026-12-08T08:53:19Z
+QB104282.1,rpb2,dev,Fusarium solani,Fusarium,Ascomycota,Hypocreales,907,"Fusarium solani isolate ALM 5 RNA polymerase II second largest subunit (RPB2) gene, partial cds",1,2026-12-08T08:53:19Z
+PX762513.1,rpb2,dev,Leucoagaricus centricastaneus,Leucoagaricus,Basidiomycota,Agaricales,639,"Leucoagaricus centricastaneus isolate FJAU77836 RNA polymerase II second largest subunit (rpb2) gene, partial cds",1,2026-12-08T08:53:19Z
+PZ967983.1,tub2,dev,Penicillium albocoremium,Penicillium,Ascomycota,Eurotiales,382,"Penicillium albocoremium strain KACC 43480 beta-tubulin (BenA) gene, partial cds",1,2026-12-08T08:53:19Z
+PZ721918.1,tub2,dev,Epichloe coenophiala,Epichloe,Ascomycota,Hypocreales,492,"Neotyphodium coenophialum strain NS240 492 bp beta-tubulin (tub2) gene, partial cds",1,2026-12-08T08:53:19Z
+PZ721909.1,tub2,dev,Epichloe coenophiala,Epichloe,Ascomycota,Hypocreales,481,"Neotyphodium coenophialum strain NS230 481 bp beta-tubulin (tub2) gene, partial cds",1,2026-12-08T08:53:19Z
+PZ660201.1,tub2,dev,Cytospora translucens,Cytospora,Ascomycota,Diaporthales,401,"Cytospora translucens isolate 2_69 TUB2 gene, partial cds",1,2026-12-08T08:53:19Z
+OQ989193.1,act,dev,Neophyllosticta multicorniculata,Neophyllosticta,Ascomycota,Botryosphaeriales,581,"Neophyllosticta multicorniculata culture CBS:149077 actin (actA) gene, partial cds",1,2026-12-08T08:53:19Z
+PP442653.1,act,dev,Armillaria ostoyae,Armillaria,Basidiomycota,Agaricales,748,"Armillaria ostoyae isolate F142 actin (act) gene, partial cds",1,2026-12-08T08:53:19Z
+OP311906.1,act,dev,Choanephora infundibulifera,Choanephora,Mucoromycota,Mucorales,482,"Choanephora infundibulifera strain F214060 actin (act-1) gene, exon 1 and partial cds",1,2026-12-08T08:53:19Z
+OR100923.1,act,dev,Trichoderma harzianum,Trichoderma,Ascomycota,Hypocreales,636,"Trichoderma harzianum strain PGTH-1 actin (act) gene, partial cds",1,2026-12-08T08:53:19Z
+PQ890603.1,cal,dev,Aspergillus egyptiacus,Aspergillus,Ascomycota,Eurotiales,527,"Aspergillus egyptiacus strain CBS 126705 calmodulin (CaM) gene, partial cds",1,2026-12-08T08:53:19Z
+PQ890883.1,cal,dev,Aspergillus iizukae,Aspergillus,Ascomycota,Eurotiales,564,"Aspergillus iizukae strain CBS 115.56 calmodulin (CaM) gene, partial cds",1,2026-12-08T08:53:19Z
+PQ890675.1,cal,dev,Aspergillus flavus,Aspergillus,Ascomycota,Eurotiales,543,"Aspergillus flavus strain CBS 116416 calmodulin (CaM) gene, partial cds",1,2026-12-08T08:53:19Z
+PZ735157.1,cal,dev,Pyricularia pennisetigena,Pyricularia,Ascomycota,Magnaporthales,504,"Pyricularia pennisetigena isolate Pp_1SKN calmodulin (CaM) gene, partial cds",1,2026-12-08T08:53:19Z
+PZ714208.1,gapdh,dev,Sclerotinia sclerotiorum,Sclerotinia,Ascomycota,Helotiales,908,"Sclerotinia sclerotiorum isolate GHJ-3 glyceraldehyde-3-phosphate dehydrogenase (GAPDH) gene, partial cds",1,2026-12-08T08:53:19Z
+EF685128.1,gapdh,dev,Lactarius olympianus,Lactarius,Basidiomycota,Russulales,793,"Lactarius olympianus isolate olym032 glyceraldehyde 3-phosphate dehydrogenase (gpd) gene, partial cds",1,2026-12-08T08:53:19Z
+PX511741.1,gapdh,dev,Alternaria longiformis,Alternaria,Ascomycota,Pleosporales,455,"Alternaria longiformis isolate NB1133 glyceraldehyde 3-phosphate deshydrogenase (gapdh) gene, partial cds",1,2026-12-08T08:53:19Z
+EF685139.1,gapdh,dev,Lactarius semisanguifluus,Lactarius,Basidiomycota,Russulales,1030,"Lactarius semisanguifluus isolate SLM19703 glyceraldehyde 3-phosphate dehydrogenase (gpd) gene, partial cds",1,2026-12-08T08:53:19Z
+PX833316.1,his3,dev,Colletotrichum philodendrifolium,Colletotrichum,Ascomycota,Glomerellales,368,"Colletotrichum philodendrifolium strain COAD:3513 histone H3 (HIS3) gene, partial cds",1,2026-12-08T08:53:19Z
+PX216419.1,his3,dev,Ilyonectria robusta,Ilyonectria,Ascomycota,Hypocreales,474,"Ilyonectria robusta isolate C5 histone H3 gene, partial cds",1,2026-12-08T08:53:19Z
+PV757580.1,his3,dev,Calonectria canadiana,Calonectria,Ascomycota,Hypocreales,432,"Calonectria canadiana strain CSFF31735 histone H3 (his3) gene, partial cds",1,2026-12-08T08:53:19Z
+PZ247328.1,his3,dev,Fusarium proliferatum,Fusarium,Ascomycota,Hypocreales,517,"Fusarium proliferatum strain XJF15-1-8/2024 histone H3 (H3) gene, partial cds",1,2026-12-08T08:53:19Z
+QB173864.1,LSU,dev,Fusarium solani,Fusarium,Ascomycota,Hypocreales,481,"Fusarium solani isolate CDC 2008732300 large subunit ribosomal RNA gene, partial sequence",1,2026-12-08T08:53:19Z
+PZ532660.1,LSU,dev,Phlebopus roseus,Phlebopus,Basidiomycota,Boletales,921,"Phlebopus roseus voucher FHMU13531 large subunit ribosomal RNA gene, partial sequence",1,2026-12-08T08:53:19Z
+QB173829.1,LSU,dev,Fusarium contaminatum,Fusarium,Ascomycota,Hypocreales,839,"Fusarium contaminatum large subunit ribosomal RNA gene, partial sequence",1,2026-12-08T08:53:19Z
+PZ326369.1,LSU,dev,Micropsalliota purpureobrunneola,Micropsalliota,Basidiomycota,Agaricales,1127,"Micropsalliota purpureobrunneola voucher FFAAS 3459 large subunit ribosomal RNA gene, partial sequence",1,2026-12-08T08:53:19Z
