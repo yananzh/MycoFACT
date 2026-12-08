@@ -403,8 +403,10 @@ def main(
             seq_str = str(record.seq).upper()
 
             if truth.ftype == "CDS":
+                tt = int((truth.qualifiers.get("transl_table") or ["1"])[0])
                 prot_id: bool | str = (
-                    translate_feature(seq_str, best) == translate_feature(seq_str, truth)
+                    translate_feature(seq_str, best, table=tt)
+                    == translate_feature(seq_str, truth, table=tt)
                     if best is not None
                     else False
                 )

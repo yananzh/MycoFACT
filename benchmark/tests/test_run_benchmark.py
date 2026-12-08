@@ -60,6 +60,41 @@ def _fake_git(dirty: bool, tag: str | None):
     return git_fn
 
 
+def test_check_frozen_ignores_benchmark_results_in_real_git_repo(tmp_path, monkeypatch):
+    import subprocess
+
+    def g(*args):
+        return subprocess.check_output(["git", *args], cwd=tmp_path, text=True).strip()
+
+    g("init")
+    g("config", "user.email", "t@example.com")
+    g("config", "user.name", "Test")
+    (tmp_path / "code.py").write_text("x = 1\n", encoding="utf-8")
+    g("add", "code.py")
+    g("commit", "-m", "init")
+    g("tag", "v1.0")
+
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "benchmark" / "results" / "test").mkdir(parents=True)
+    (tmp_path / "benchmark" / "results" / "test" / "runs.jsonl").write_text("{}\n", encoding="utf-8")
+    info = check_frozen("test")
+    assert info.frozen is True and info.dirty is False and info.tag == "v1.0"
+
+    (tmp_path / "code.py").write_text("x = 2\n", encoding="utf-8")
+    with pytest.raises(NotFrozenError):
+        check_frozen("test")
+
+
+def test_check_frozen_outside_git_repo_allows_dev_and_force(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    dev_info = check_frozen("dev")
+    assert dev_info.commit == "" and dev_info.frozen is False
+    with pytest.raises(NotFrozenError):
+        check_frozen("test")
+    forced = check_frozen("test", force=True)
+    assert forced.commit == "" and forced.frozen is False
+
+
 @pytest.mark.parametrize(
     "dirty,tag,force,raises",
     [

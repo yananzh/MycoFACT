@@ -229,3 +229,71 @@ def test_compare_run_and_main_end_to_end(tmp_path, ref_record_seq):
     assert main(["--set", "dev"], data_dir=tmp_path, results_dir=res_dir) == 0
     assert (res_dir / "comparison.csv").exists()
     assert (res_dir / "disagreements.csv").exists()
+
+
+def test_protein_identical_uses_truth_transl_table_12(tmp_path):
+    import io
+    from Bio import SeqIO
+
+    # CTG encodes Ser in table 12 vs Leu in table 1
+    q_seq = "A" * 50 + "ATGCTGTAA" + "A" * 50
+    rec = SeqRecord(Seq(q_seq), id="QRY00012.1", name="QRY00012")
+    rec.annotations["molecule_type"] = "DNA"
+    rec.annotations["organism"] = "Candida albicans"
+    rec.features = [
+        SeqFeature(SimpleLocation(0, len(q_seq)), type="source"),
+        SeqFeature(
+            SimpleLocation(50, 59, strand=1),
+            type="CDS",
+            qualifiers={"codon_start": ["1"], "transl_table": ["12"]},
+        ),
+    ]
+    (tmp_path / "queries").mkdir()
+    buf = io.StringIO()
+    SeqIO.write(rec, buf, "genbank")
+    (tmp_path / "queries" / "QRY00012_1_full.gb").write_text(buf.getvalue(), encoding="utf-8")
+
+    row = ManifestRow(
+        accession="QRY00012.1",
+        marker="tef1",
+        set="dev",
+        species="Candida albicans",
+        genus="Candida",
+        phylum="Ascomycota",
+        order="Saccharomycetales",
+        length=len(q_seq),
+        title="t",
+        seed=1,
+        selected_at="2026-12-08T00:00:00Z",
+    )
+    write_manifest(tmp_path / "manifest.csv", [row])
+
+    # Tool feature has identical coordinates (no transl_table qualifier) but differs in partial flag
+    tool_feat = _cds([FeaturePart(51, 59, partial_low=True)])
+    run_def = {
+        "accession": "QRY00012.1",
+        "marker": "tef1",
+        "set": "dev",
+        "scenario": "species",
+        "diagnostic": False,
+        "status": "green",
+        "issues": [],
+        "no_reference": False,
+        "reference": "REF00001.1",
+        "region": "full",
+        "reference_file": "refs_used/REF00001.1__full.gb",
+        "pident": 99.0,
+        "qcovs": 100.0,
+        "nt_identity": 0.99,
+        "features": [_feature_to_dict(tool_feat)],
+        "error": None,
+    }
+    res_dir = tmp_path / "results" / "dev"
+    res_dir.mkdir(parents=True)
+    (res_dir / "runs.jsonl").write_text(json.dumps(run_def) + "\n", encoding="utf-8")
+
+    assert main(["--set", "dev"], data_dir=tmp_path, results_dir=res_dir) == 0
+    with (res_dir / "disagreements.csv").open("r", encoding="utf-8", newline="") as fh:
+        rows = list(csv.DictReader(fh))
+    assert len(rows) == 1
+    assert rows[0]["protein_identical"] == "True"

@@ -44,13 +44,19 @@ def check_frozen(
     force: bool = False,
     git: Callable[[list[str]], str] = _git,
 ) -> FreezeInfo:
-    commit = git(["rev-parse", "HEAD"])
-    dirty = bool(git(["status", "--porcelain"]).strip())
     try:
-        tag = git(["describe", "--exact-match", "--tags", "HEAD"]) or None
+        commit = git(["rev-parse", "HEAD"])
+        dirty = bool(
+            git(["status", "--porcelain", "--", ".", ":(exclude)benchmark/results"]).strip()
+        )
+    except (subprocess.CalledProcessError, FileNotFoundError, OSError):
+        commit = ""
+        dirty = False
+    try:
+        tag = (git(["describe", "--exact-match", "--tags", "HEAD"]) or None) if commit else None
     except Exception:
         tag = None
-    frozen = (not dirty) and (tag is not None)
+    frozen = bool(commit) and (not dirty) and (tag is not None)
     if set_name == "test" and not frozen and not force:
         raise NotFrozenError(
             "Test set requires a clean working tree on a tagged commit "
