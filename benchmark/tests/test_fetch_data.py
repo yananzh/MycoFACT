@@ -119,3 +119,34 @@ def test_fetch_blast_writes_file_even_when_no_hits(tmp_path, ref_gb_text, monkey
 def test_load_query_record_is_cache_only(tmp_path):
     with pytest.raises(GbFetchError):
         load_query_record(tmp_path, "KX000001.1")
+
+
+def test_fetch_blast_retries_on_timeout(tmp_path, ref_gb_text, monkeypatch):
+    from fungal_annot.core.blast_runner import BlastError
+
+    queries_dir = tmp_path / "queries"
+    blast_dir = tmp_path / "blast"
+    monkeypatch.setattr(Entrez, "efetch", lambda **params: _Handle(ref_gb_text))
+    rows = [_row("REF00001.1"), _row("REF00002.1")]
+    fetch_queries(rows, queries_dir, email="me@host.org")
+
+    attempts = {}
+
+    def flaky_blast(seq, **kw):
+        n = attempts.get(seq[:16], 0) + 1
+        attempts[seq[:16]] = n
+        if n == 1:
+            raise BlastError("Online BLAST timed out after 1200 s (RID TEST)")
+        return [BlastHit("HIT00001.1", "Fusarium solani tef1", pident=97.0, qcovs=100.0)]
+
+    fetch_blast(
+        rows,
+        queries_dir,
+        blast_dir,
+        email="me@host.org",
+        blast=flaky_blast,
+        workers=2,
+        timeout_retries=1,
+    )
+    assert (blast_dir / "REF00001.1.json").exists()
+    assert (blast_dir / "REF00002.1.json").exists()
