@@ -34,7 +34,38 @@ def _make_aligner():
     return al
 
 
-def _blocks_and_map(alignment, query_used: str, reverse: bool = False):
+MAX_TERMINAL_EXT = 3
+_TERM_WINDOW = 15
+_TERM_MIN_BLOCK = 10
+_TERM_MIN_ID = 0.75
+
+
+def _can_extend_5p(ref_seq: str, query_seq: str, blocks: list, lead: int, r_start0: int) -> bool:
+    if not (0 < lead <= MAX_TERMINAL_EXT) or r_start0 < lead:
+        return False
+    block_len = blocks[0][1] - blocks[0][0] + 1
+    if block_len < _TERM_MIN_BLOCK:
+        return False
+    win = min(_TERM_WINDOW, len(query_seq), block_len + lead)
+    r0 = r_start0 - lead
+    eq = sum(1 for i in range(win) if ref_seq[r0 + i] == query_seq[i])
+    return eq / win >= _TERM_MIN_ID
+
+
+def _can_extend_3p(ref_seq: str, query_seq: str, blocks: list, tail: int, r_end0: int, q_end0: int) -> bool:
+    if not (0 < tail <= MAX_TERMINAL_EXT) or (len(ref_seq) - r_end0) < tail:
+        return False
+    block_len = blocks[-1][1] - blocks[-1][0] + 1
+    if block_len < _TERM_MIN_BLOCK:
+        return False
+    win = min(_TERM_WINDOW, len(query_seq), block_len + tail)
+    r0 = r_end0 + tail - win
+    q0 = len(query_seq) - win
+    eq = sum(1 for i in range(win) if ref_seq[r0 + i] == query_seq[q0 + i])
+    return eq / win >= _TERM_MIN_ID
+
+
+def _blocks_and_map(alignment, ref_seq: str, query_used: str, reverse: bool = False):
     t_arr, q_arr = alignment.aligned
     blocks, d = [], {}
     for (ts, te), (qs, qe) in zip(t_arr, q_arr):
@@ -44,11 +75,29 @@ def _blocks_and_map(alignment, query_used: str, reverse: bool = False):
     # 查询 100% 进入比对的判定用 coordinates（含 gap 列）：查询中插入参考的碱基
     # 比对到参考 gap，不出现在 aligned 块里，但确实被比对消费。
     coords = alignment.coordinates
-    q_span = coords[1]
+    r_span, q_span = coords[0], coords[1]
     if not blocks:
         raise AlignmentError("The query could not be aligned to the reference at all; "
                              "check that the reference matches this gene and species")
     lead, tail = int(q_span[0]), len(query_used) - int(q_span[-1])
+    r_start0, r_end0 = int(r_span[0]), int(r_span[-1])
+    q_end0 = int(q_span[-1])
+    if _can_extend_5p(ref_seq, query_used, blocks, lead, r_start0):
+        for k in range(1, lead + 1):
+            d[r_start0 - lead + k] = k
+        if blocks[0][0] == r_start0 + 1 and blocks[0][2] == lead + 1:
+            blocks[0] = (r_start0 - lead + 1, blocks[0][1], 1, blocks[0][3])
+        else:
+            blocks.insert(0, (r_start0 - lead + 1, r_start0, 1, lead))
+        lead = 0
+    if _can_extend_3p(ref_seq, query_used, blocks, tail, r_end0, q_end0):
+        for k in range(1, tail + 1):
+            d[r_end0 + k] = q_end0 + k
+        if blocks[-1][1] == r_end0 and blocks[-1][3] == q_end0:
+            blocks[-1] = (blocks[-1][0], r_end0 + tail, blocks[-1][2], q_end0 + tail)
+        else:
+            blocks.append((r_end0 + 1, r_end0 + tail, q_end0 + 1, q_end0 + tail))
+        tail = 0
     if lead or tail:
         # reverse 时比对在 RC 空间，其头部对应用户序列的 3' 端；按用户原始方向报告
         five, three = (tail, lead) if reverse else (lead, tail)
@@ -81,11 +130,11 @@ def build_mapping(ref_seq: str, query_seq: str) -> Mapping:
     qry_rc = revcomp(query_seq)
     rev = al.align(ref_seq, qry_rc)
     if rev.score > fwd.score:
-        blocks, d = _blocks_and_map(rev[0], qry_rc, reverse=True)
+        blocks, d = _blocks_and_map(rev[0], ref_seq, qry_rc, reverse=True)
         m = Mapping(orientation="reverse", ref_to_query=d, blocks=blocks,
                     ref_seq=ref_seq, query_seq=qry_rc)
     else:
-        blocks, d = _blocks_and_map(fwd[0], query_seq)
+        blocks, d = _blocks_and_map(fwd[0], ref_seq, query_seq)
         m = Mapping(orientation="forward", ref_to_query=d, blocks=blocks,
                     ref_seq=ref_seq, query_seq=query_seq)
     m._sorted_refs = sorted(d)

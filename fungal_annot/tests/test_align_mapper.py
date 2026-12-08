@@ -126,3 +126,36 @@ def test_ref_shorter_than_query_rejected(ref_record_seq):
     seq, _ = ref_record_seq
     with pytest.raises(AlignmentError):
         build_mapping(seq[300:1600], seq[200:1700])
+
+
+def test_terminal_mismatch_up_to_3bp_is_extended_when_ref_has_room(ref_record_seq):
+    seq, _ = ref_record_seq
+    base = seq[300:1600]
+    flip = lambda c: "A" if c != "A" else "C"  # noqa: E731
+    # 1 bp mismatch at 5' end + 3 bp mismatches at 3' end
+    q = flip(base[0]) + base[1:-3] + "".join(flip(c) for c in base[-3:])
+
+    for query, want_ori in ((q, "forward"), (revcomp(q), "reverse")):
+        m = build_mapping(seq, query)
+        assert m.orientation == want_ori
+        assert m.aligned_ref_interval == (301, 1600)
+        assert m.ref_to_query[301] == 1
+        assert m.ref_to_query[1600] == len(q)
+        assert m.identity() == pytest.approx((len(q) - 4) / len(q))
+
+
+def test_terminal_mismatch_not_extended_past_reference_bounds(ref_record_seq):
+    seq, _ = ref_record_seq
+    # Query has 2 extra bases upstream of ref pos 1
+    q = "AA" + seq[:500]
+    with pytest.raises(AlignmentError, match="5' end"):
+        build_mapping(seq, q)
+
+
+def test_terminal_mismatch_over_3bp_still_raises(ref_record_seq):
+    seq, _ = ref_record_seq
+    base = seq[300:1600]
+    # 8 bp mismatching tail (same style as test_unaligned_ends_error_reports_which_end_and_how_many)
+    tail = "".join(("A" if seq[1600 + i] != "A" else "C") for i in range(8))
+    with pytest.raises(AlignmentError, match="3' end"):
+        build_mapping(seq, base + tail)

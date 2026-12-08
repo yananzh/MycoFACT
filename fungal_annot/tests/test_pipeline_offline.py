@@ -141,6 +141,45 @@ def test_blast_without_any_annotated_hit_keeps_top_hit(ref_record_seq, ref_gb_te
     assert any(i.code == "no_reference_features" for i in res.issues)
 
 
+def test_blast_falls_back_when_top_hit_fails_alignment(ref_record_seq, ref_gb_text, monkeypatch):
+    """排名靠前的命中有注释但与查询端区不覆盖（AlignmentError）：回退到下一个能完整比对的候选。"""
+    rec1 = SeqIO.read(io.StringIO(ref_gb_text), "genbank")
+    # Truncate reference at 5' end so query[300:1600] overhangs ref pos 1 by 12 bp,
+    # while still keeping a valid CDS feature inside the reference slice.
+    sub = rec1[312:1650]
+    sub.features.append(SeqFeature(SimpleLocation(100, 900, strand=1), type="CDS", qualifiers={"gene": ["tef1"]}))
+    buf = io.StringIO()
+    SeqIO.write(sub, buf, "genbank")
+    short_5p_text = buf.getvalue()
+
+    texts = {"XX000001.1": short_5p_text, "XX000002.1": ref_gb_text}
+    monkeypatch.setattr("fungal_annot.services.pipeline.fetch_gb_text",
+                        lambda acc, **kw: (texts[acc], "full"))
+    q = ref_record_seq[0][300:1600]
+    res = annotate_sequence(_mk(q), CFG, hits=_hits("XX000001.1", "XX000002.1"))
+    assert res.provenance.reference == "XX000002.1"
+    assert res.status != "red"
+    fallback = [i for i in res.issues if i.code == "reference_fallback"]
+    assert fallback and "XX000001.1" in fallback[0].message
+
+
+def test_blast_without_any_alignable_hit_keeps_top_hit_error(ref_record_seq, ref_gb_text, monkeypatch):
+    """全部候选均无法覆盖查询全长：保留排名第一的候选并报 AlignmentError（红灯）。"""
+    rec1 = SeqIO.read(io.StringIO(ref_gb_text), "genbank")
+    sub = rec1[312:1650]
+    buf = io.StringIO()
+    SeqIO.write(sub, buf, "genbank")
+    short_5p_text = buf.getvalue()
+
+    monkeypatch.setattr("fungal_annot.services.pipeline.fetch_gb_text",
+                        lambda acc, **kw: (short_5p_text, "full"))
+    q = ref_record_seq[0][300:1600]
+    res = annotate_sequence(_mk(q), CFG, hits=_hits("XX000001.1", "XX000002.1"))
+    assert res.provenance.reference == "XX000001.1"
+    assert res.status == "red"
+    assert any(i.code == "pipeline" for i in res.issues)
+
+
 def test_end_to_end_plus(ref_record_seq, ref_gb_text, tmp_path):
     seq, _ = ref_record_seq
     q = query_plus_insertion(seq)

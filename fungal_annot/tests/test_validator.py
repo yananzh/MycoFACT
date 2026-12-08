@@ -123,3 +123,24 @@ def test_preset_unknown_is_red():
     res = annotate_sequence(s, CFG, reference_gb_text="dummy")
     assert res.status == "red"
     assert any(i.code == "preset_unknown" for i in res.issues)
+
+
+def test_low_identity_distinguishes_cds_exon_scope(ref_record_seq, ref_gb_text):
+    seq, _ = ref_record_seq
+    q = list(seq[300:1600])
+    for i in range(20, len(q) - 20, 13):
+        q[i] = "A" if q[i] != "A" else "C"
+    res = _run("".join(q), ref_gb_text)
+    msg = next(i.message for i in res.issues if i.code == "low_identity")
+    assert "CDS exon nucleotide identity" in msg
+
+
+def test_severe_protein_drop_mentions_possible_frameshift(ref_record_seq, ref_gb_text):
+    # Delete 1 bp inside 3'-partial CDS (without creating stop) -> severe aa drop (<80%)
+    seq, _ = ref_record_seq
+    q = seq[300:1050]  # 3'-partial (ends inside exon 2 before TAA)
+    # Delete 1 bp near exon 2 start (pos 450 in q) so >35% of aa shifts without stop
+    q_fs = q[:450] + q[451:]
+    res = _run(q_fs, ref_gb_text)
+    prot_issues = [i for i in res.issues if i.code == "protein_identity"]
+    assert prot_issues and "possible frameshift" in prot_issues[0].message

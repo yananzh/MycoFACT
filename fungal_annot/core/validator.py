@@ -270,9 +270,10 @@ def validate(seq_input, features, mapping, ref_features, ref_seq, preset, cfg):
                 if ref_aa is not None:
                     ident = _aa_identity(core, ref_aa[:-1] if ref_aa.endswith("*") else ref_aa)
                     if ident is not None and ident < 0.95:
+                        hint = " (possible frameshift or wrong reading frame)" if ident < 0.80 else ""
                         issues.append(Issue(
                             "warning", "protein_identity",
-                            f"Protein identity vs reference {ident:.1%} < 95%"))
+                            f"Protein identity vs reference {ident:.1%} < 95%{hint}"))
 
     # ---- Nucleotide identity 门禁：非编码用全局，CDS 按 exon 加权（§6.6）----
     if new_cds:
@@ -307,9 +308,10 @@ def validate(seq_input, features, mapping, ref_features, ref_seq, preset, cfg):
     else:
         nt = mapping.identity()
     if nt is not None and nt * 100 < cfg.identity_threshold:
+        scope = "CDS exon nucleotide identity" if new_cds else "Nucleotide identity"
         issues.append(Issue(
             "error", "low_identity",
-            f"Nucleotide identity {nt:.1%} is below threshold {cfg.identity_threshold}%; "
+            f"{scope} {nt:.1%} is below threshold {cfg.identity_threshold}%; "
             "confirm the reference choice manually"))
 
     return issues

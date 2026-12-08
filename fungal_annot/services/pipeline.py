@@ -99,13 +99,14 @@ def _has_target_annotation(rec, preset) -> bool:
     return any(f.type not in ("source", "gene") for f in rec.features)
 
 
-def _fetch_blast_reference(hits, L: int, cfg: PipelineConfig, preset):
-    """按排名取参考，跳过没有目标注释的记录（下载失败的候选同样跳过）。
+def _fetch_blast_reference(hits, query_seq: str, cfg: PipelineConfig, preset):
+    """按排名取参考，跳过没有目标注释或无法完整覆盖比对的记录（下载失败的候选同样跳过）。
 
-    返回 (记录, 所选命中, region, 被跳过的 (accession, reason) 列表)。没有任何候选
-    带注释时保持原行为：用首个成功下载的候选（后续校验会报红），但保留在其之前
-    因下载失败而跳过的候选；首个候选的下载错误仍原样上抛。
+    返回 (记录, 所选命中, region, mapping_or_none, 被跳过的 (accession, reason) 列表)。
+    没有任何候选既带注释又能比对时保持原行为：用首个成功下载的候选（后续校验会报红），
+    但保留在其之前因下载失败而跳过的候选；首个候选的下载错误仍原样上抛。
     """
+    L = len(query_seq)
     first, first_skipped, first_error, skipped = None, [], None, []
     for hit in hits[:MAX_REFERENCE_ATTEMPTS]:
         # 长参考（基因组级）按 HSP 窗口截取（§6.2）
@@ -125,11 +126,17 @@ def _fetch_blast_reference(hits, L: int, cfg: PipelineConfig, preset):
             skipped.append((hit.accession, "fetch_error"))
             continue
         if first is None:
-            first = (rec, hit, region)
+            first = (rec, hit, region, None)
             first_skipped = list(skipped)
-        if _has_target_annotation(rec, preset):
-            return rec, hit, region, skipped
-        skipped.append((hit.accession, "no_annotation"))
+        if not _has_target_annotation(rec, preset):
+            skipped.append((hit.accession, "no_annotation"))
+            continue
+        try:
+            mapping = build_mapping(str(rec.seq).upper(), query_seq)
+        except AlignmentError:
+            skipped.append((hit.accession, "alignment_error"))
+            continue
+        return rec, hit, region, mapping, skipped
     if first is None:
         raise first_error
     return (*first, first_skipped)
@@ -138,11 +145,14 @@ def _fetch_blast_reference(hits, L: int, cfg: PipelineConfig, preset):
 def _format_fallback_message(skipped: list[tuple[str, str]], chosen_acc: str) -> str:
     failed = [acc for acc, reason in skipped if reason == "fetch_error"]
     no_annot = [acc for acc, reason in skipped if reason == "no_annotation"]
+    align_err = [acc for acc, reason in skipped if reason == "alignment_error"]
     parts = []
     if failed:
         parts.append(f"{', '.join(failed)} failed to download")
     if no_annot:
         parts.append(f"{', '.join(no_annot)} have no annotated feature to transfer")
+    if align_err:
+        parts.append(f"{', '.join(align_err)} failed to cover the query alignment")
     return f"Higher-ranked hit(s) {'; '.join(parts)}; used {chosen_acc} instead"
 
 
@@ -173,6 +183,7 @@ def annotate_sequence(seq_input: SeqInput, cfg: PipelineConfig, hits=None,
     try:
         # ---- 1. 参考获取 ----
         rec = None
+        mapping = None
         if reference_gb_text:
             rec = parse_gb(reference_gb_text)
             res.provenance.source = "local-gb"
@@ -197,7 +208,7 @@ def annotate_sequence(seq_input: SeqInput, cfg: PipelineConfig, hits=None,
                 hits = rank_hits(hits, preset, query_len=L)   # preset 可为 None（RefSeq 加分跳过）
             if not hits:
                 raise BlastError("BLAST returned no hits")
-            rec, hit, region, skipped = _fetch_blast_reference(hits, L, cfg, preset)
+            rec, hit, region, mapping, skipped = _fetch_blast_reference(hits, seq_input.seq, cfg, preset)
             if skipped:
                 res.issues.append(Issue(
                     "info", "reference_fallback",
@@ -243,7 +254,8 @@ def annotate_sequence(seq_input: SeqInput, cfg: PipelineConfig, hits=None,
         if progress:
             progress("align", 0.4)
         ref_seq = str(rec.seq).upper()
-        mapping = build_mapping(ref_seq, seq_input.seq)
+        if mapping is None:
+            mapping = build_mapping(ref_seq, seq_input.seq)
         res.provenance.orientation = mapping.orientation
         res.provenance.nt_identity = mapping.identity()
 
