@@ -10,6 +10,7 @@ from benchmark.select_samples import (
     Candidate,
     collect_candidates,
     main,
+    prefetch_batch,
     species_set,
     split_and_sample,
 )
@@ -257,3 +258,39 @@ def test_main_preserves_unrequested_set_rows(tmp_path, ref_gb_text):
     rows = read_manifest(manifest)
     assert existing_test in rows
     assert any(r.set == "dev" for r in rows)
+
+
+def test_default_n_test_is_10():
+    rows = split_and_sample(_pool(markers=("tef1",), n=200), seed=1)
+    test = [r for r in rows if r.set == "test" and r.marker == "tef1"]
+    assert len(test) == 10
+
+
+def test_prefetch_batch_splits_and_caches_records(tmp_path, ref_gb_text, monkeypatch):
+    from Bio import Entrez
+    from fungal_annot.core.gb_fetcher import fetch_gb_text
+
+    r1 = SeqIO.read(io.StringIO(ref_gb_text), "genbank")
+    r2 = copy.deepcopy(r1)
+    r2.id = "REF00002.1"
+    r2.name = "REF00002"
+    buf = io.StringIO()
+    SeqIO.write([r1, r2], buf, "genbank")
+    combined = buf.getvalue()
+
+    class _H:
+        def read(self):
+            return combined
+
+        def close(self):
+            pass
+
+    calls = []
+    monkeypatch.setattr(Entrez, "efetch", lambda **p: calls.append(p) or _H())
+    prefetch_batch(["REF00001.1", "REF00002.1"], email="u@example.org", cache_dir=tmp_path)
+    assert len(calls) == 1
+    assert calls[0]["id"] == "REF00001.1,REF00002.1"
+
+    t1, _ = fetch_gb_text("REF00001.1", email="", cache_dir=str(tmp_path))
+    t2, _ = fetch_gb_text("REF00002.1", email="", cache_dir=str(tmp_path))
+    assert "REF00001.1" in t1 and "REF00002.1" in t2

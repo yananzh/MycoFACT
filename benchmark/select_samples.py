@@ -25,7 +25,15 @@ from benchmark.common import (
 )
 from benchmark.markers import MARKERS, Marker, build_term
 from benchmark.truth import truth_problem
-from fungal_annot.core.gb_fetcher import GbFetchError, Throttle, fetch_gb_text, parse_gb
+from fungal_annot.core.gb_fetcher import (
+    GbFetchError,
+    Throttle,
+    _is_complete_gb,
+    _read_text,
+    _write_atomic,
+    fetch_gb_text,
+    parse_gb,
+)
 
 _PRIORITY_PHYLA = ("Ascomycota", "Basidiomycota", "Mucoromycota")
 
@@ -54,10 +62,10 @@ def collect_candidates(
     *,
     seed: int = 1,
     n_dev: int = 4,
-    n_test: int = 20,
+    n_test: int = 10,
     per_species: int = 2,
     per_genus: int = 4,
-    pool_size: int = 120,
+    pool_size: int = 60,
     target_sets: tuple[str, ...] = ("dev", "test"),
 ) -> tuple[list[Candidate], dict[str, int]]:
     dev_cap = max(2 * n_dev, pool_size // 5)
@@ -184,7 +192,7 @@ def _sample_group(
 def split_and_sample(
     candidates: list[Candidate],
     n_dev: int = 4,
-    n_test: int = 20,
+    n_test: int = 10,
     seed: int = 1,
     per_species: int = 2,
     per_genus: int = 4,
@@ -241,6 +249,73 @@ def _esearch(term: str, retmax: int, email: str) -> list[str]:
     return []
 
 
+def _split_gb_records(text: str) -> list[str]:
+    blocks: list[str] = []
+    cur: list[str] = []
+    for line in text.splitlines(keepends=True):
+        if not cur and not line.strip():
+            continue
+        cur.append(line)
+        if line.rstrip() == "//":
+            blocks.append("".join(cur))
+            cur = []
+    return blocks
+
+
+def prefetch_batch(
+    accessions: list[str],
+    *,
+    email: str,
+    cache_dir: Path,
+    throttle: Throttle | None = None,
+) -> None:
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    missing: list[str] = []
+    for acc in accessions:
+        cf = cache_dir / f"{acc.replace('.', '_')}_full.gb"
+        if not _is_complete_gb(_read_text(str(cf))):
+            missing.append(acc)
+    if not missing:
+        return
+    th = throttle or Throttle(1.2)
+    text = ""
+    for attempt in range(3):
+        handle = None
+        try:
+            th.wait()
+            handle = Entrez.efetch(
+                db="nuccore",
+                id=",".join(missing),
+                rettype="gb",
+                retmode="text",
+                email=email,
+            )
+            text = handle.read()
+            break
+        except (URLError, OSError, http.client.HTTPException):
+            if attempt == 2:
+                return
+            time.sleep(5 * (2**attempt))
+        finally:
+            if handle is not None:
+                handle.close()
+    if not text:
+        return
+    by_acc = {a: a for a in missing}
+    by_base = {a.split(".", 1)[0]: a for a in missing}
+    for block in _split_gb_records(text):
+        if not _is_complete_gb(block):
+            continue
+        try:
+            rec = parse_gb(block)
+        except Exception:
+            continue
+        target = by_acc.get(rec.id) or by_base.get(rec.id.split(".", 1)[0])
+        if target:
+            cf = cache_dir / f"{target.replace('.', '_')}_full.gb"
+            _write_atomic(str(cf), block)
+
+
 def main(
     argv: list[str] | None = None,
     *,
@@ -255,7 +330,7 @@ def main(
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--retmax", type=int, default=2000)
     parser.add_argument("--n-dev", type=int, default=4)
-    parser.add_argument("--n-test", type=int, default=20)
+    parser.add_argument("--n-test", type=int, default=10)
     args = parser.parse_args(argv)
 
     requested_sets = tuple(s.strip() for s in args.sets.split(",") if s.strip())
@@ -266,6 +341,8 @@ def main(
     c_dir = candidates_dir or (DATA_DIR / "candidates")
     esearch = esearch_fn or _esearch
     fetch = fetch_fn or fetch_gb_text
+    use_batch = fetch_fn is None
+    batch_throttle = Throttle(1.2)
 
     new_rows: list[ManifestRow] = []
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -277,12 +354,21 @@ def main(
         rng.shuffle(accs)
 
         def iter_records(acc_list=accs):
-            for acc in acc_list:
-                try:
-                    text, region = fetch(acc, email=args.email, cache_dir=str(c_dir))
-                    yield parse_gb(text, region)
-                except GbFetchError as ex:
-                    print(f"[{name}] skip {acc}: {ex}", file=sys.stderr)
+            for i in range(0, len(acc_list), 50):
+                chunk = acc_list[i : i + 50]
+                if use_batch:
+                    prefetch_batch(
+                        chunk,
+                        email=args.email,
+                        cache_dir=c_dir,
+                        throttle=batch_throttle,
+                    )
+                for acc in chunk:
+                    try:
+                        text, region = fetch(acc, email=args.email, cache_dir=str(c_dir))
+                        yield parse_gb(text, region)
+                    except GbFetchError as ex:
+                        print(f"[{name}] skip {acc}: {ex}", file=sys.stderr)
 
         cands, reasons = collect_candidates(
             marker,
