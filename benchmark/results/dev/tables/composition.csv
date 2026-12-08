@@ -1,0 +1,9 @@
+marker,set,n,n_species,n_genera,n_phyla,n_orders
+tef1,dev,4,4,4,2,3
+rpb2,dev,4,4,4,2,2
+tub2,dev,4,3,3,1,3
+act,dev,4,4,4,3,4
+cal,dev,4,4,2,1,2
+gapdh,dev,4,4,3,2,3
+his3,dev,4,4,4,1,2
+LSU,dev,4,4,3,2,3

@@ -1,0 +1,54 @@
+LOCUS       NG_075194                950 bp    DNA     linear   PLN 09-JUN-2021
+DEFINITION  Phlebopus mexicanus FCME J.Cifuentes and S.Cappello-2009-233 28S
+            rRNA gene, partial sequence; from TYPE material.
+ACCESSION   NG_075194
+VERSION     NG_075194.1
+DBLINK      BioProject: PRJNA51803
+KEYWORDS    RefSeq.
+SOURCE      Phlebopus mexicanus
+  ORGANISM  Phlebopus mexicanus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Boletales; Sclerodermatineae;
+            Boletinellaceae; Phlebopus.
+REFERENCE   1  (bases 1 to 950)
+  AUTHORS   Baroni,T.J., Cifuentes-Blanco,J., Ortiz-Santana,B. and
+            Cappello-Garcia,S.
+  TITLE     A new species of Phlebopus (Boletales, Basidiomycota) from Mexico
+  JOURNAL   Unpublished
+COMMENT     REVIEWED REFSEQ: This record has been curated by NCBI staff. The
+            reference sequence is identical to KM676001.
+            
+            ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..950
+                     /organism="Phlebopus mexicanus"
+                     /mol_type="genomic DNA"
+                     /host="Salix"
+                     /specimen_voucher="FCME:J.Cifuentes and
+                     S.Cappello-2009-233"
+                     /type_material="holotype of Phlebopus mexicanus"
+                     /db_xref="taxon:1676625"
+                     /geo_loc_name="Mexico: Tabasco"
+     rRNA            <1..>950
+                     /product="28S ribosomal RNA"
+ORIGIN      
+        1 caataagcgg aggaaaagaa actaacaagg attcccctag taactgcgag tgaagcggga
+       61 agagctcaaa ttttgaatct ggcggtctct ggccgtccga gttgtaatct agagaagcgt
+      121 cttccgcgct ggaccgtgta caagtctcct ggaagggagc ygtcgtagag ggtgataatc
+      181 ccgtctctga cacggactac cagggctttg tgatgcgctc tcgacgagtc gagttgtttg
+      241 ggaatgcagc tcaaataggg tggtaaattc catctaaagc taaatatggg cgagagaccg
+      301 atagcgaaca agtaccgtga gggaaagatg aaaagaactt tggaaagaga gttaaacagt
+      361 acgtgaaatt gctgaaaggg aaacgcttga tgtcagtcgc gtcggccggg gatcagcctt
+      421 gcgttagttc gctgggcgta cttcctggtc gatgggtcag catcgatttc ggtcgtcgta
+      481 caagggcgga ggaaacgtgg cactcctcgg agtgtgttat agtccttcgt cggatgcgac
+      541 gaccgggatc gaggaactca gcacgacccc tcgagggttc gggacttcgg tccacgctcg
+      601 cgtgcttagg atgctggcat aatggcctta agcgacccgt cttgaaacac ggaccaagga
+      661 gtctaacatg cctgcgagtg tttgggtgga aaactcgagc gcgcaatgaa agtgaaagtc
+      721 gagaccttcg tcgtgaaggg caccgacgcc cggacctgag cctctggcga cggatctgcg
+      781 gtagagcaag tatgttggga cccgaaagat ggtgaactat gcctgaatag ggtgaagcca
+      841 gaggaaactc tggtggaggc tcgtagcgat tctgacgtgc aaatcgatcg tcgaatttgg
+      901 gtataggggc gaaagactaa tcgaaccatc tagtagctgg ttcctgccga
+//
+

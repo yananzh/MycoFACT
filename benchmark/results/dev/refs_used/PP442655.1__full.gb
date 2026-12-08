@@ -1,0 +1,62 @@
+LOCUS       PP442655                 748 bp    DNA     linear   PLN 13-JAN-2025
+DEFINITION  Armillaria solidipes isolate B123 actin (act) gene, partial cds.
+ACCESSION   PP442655
+VERSION     PP442655.1
+KEYWORDS    .
+SOURCE      Armillaria solidipes
+  ORGANISM  Armillaria solidipes
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Marasmiineae;
+            Physalacriaceae; Armillaria.
+REFERENCE   1  (bases 1 to 748)
+  AUTHORS   Qin,G.-F., Qin,W.-M., Wang,H.-C., Zhao,J., Korhonen,K., Chen,J.,
+            Dai,Y.-C. and Yuan,Y.
+  TITLE     Phylogeny and species diversity of Armillaria in China based on
+            morphological, mating test, and GCPSR criteria
+  JOURNAL   Mycology, 1-35 (2024)
+  REMARK    DOI: 10.1080/21501203.2024.2404121
+REFERENCE   2  (bases 1 to 748)
+  AUTHORS   Qin,G.F.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (25-FEB-2024) The Germplasm Bank of Wild Species, Kunming
+            Institute of Botany, Chinese Academy of Sciences, 132 Lanhei Road,
+            Kunming, Yunnan 650201, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..748
+                     /organism="Armillaria solidipes"
+                     /mol_type="genomic DNA"
+                     /isolate="B123"
+                     /db_xref="taxon:1076256"
+     gene            <1..>748
+                     /gene="act"
+     mRNA            join(<1..578,631..>702)
+                     /gene="act"
+                     /product="actin"
+     CDS             join(<1..578,631..>702)
+                     /gene="act"
+                     /codon_start=1
+                     /product="actin"
+                     /protein_id="XER79372.1"
+                     /translation="RGILTLKYPIEHGIVTNWDDMEKIWHHTFYNELRVAPEEHPVLL
+                     TEAPLNPKANREKMTQIMFETFNAPAFYVAIQAVLSLYASGRTTGIVLDSGDGVTHTV
+                     PIYEGFALPHAILRLDLAGRDLTEYLIKNLMERGYPFTTTAEREIVRDIKEKLCYVAL
+                     DFEQELQTAAQSSALEKSYELPDGQVITIGNERFRAPEALFQPAFLGLEAAGIHETT"
+ORIGIN      
+        1 cgaggtatct taactttgaa ataccctatc gaacacggta tcgtcacgaa ctgggatgac
+       61 atggaaaaga tctggcatca caccttctac aacgagctgc gtgtcgcccc tgaggagcac
+      121 ccagtcctgt tgacggaggc acctcttaac ccgaaggcga acagggagaa gatgacccag
+      181 atcatgttcg agaccttcaa cgcccctgcc ttctacgttg ctatccaggc cgtgttgtct
+      241 ctatacgcct ccggtcgtac cactggtatc gtcttggatt ccggtgatgg tgttacacac
+      301 accgtgccca tttacgaagg tttcgctctt cctcacgcta tcctccgtct tgaccttgcg
+      361 ggtcgtgatt tgacggagta cttgatcaag aacttgatgg agcgtggata ccccttcacc
+      421 accacggccg agcgggaaat tgtccgggac atcaaggaga agctgtgcta tgtcgctctt
+      481 gacttcgagc aggagctgca gaccgctgca cagagcagtg ccctggagaa gtcttacgaa
+      541 ttgcccgatg gacaggttat caccatcggt aacgaacggt gggttcatct gcactgttac
+      601 gttacacact taactgatac tttttggtag gttccgtgct cctgaagcct tgttccaacc
+      661 ggcgttcttg ggattggaag ccgctggtat ccacgagaca acgtatgcta ctacttcgtc
+      721 gtcctattac tgttgtcgct catcgaca
+//
+

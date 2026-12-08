@@ -1,0 +1,61 @@
+LOCUS       JQ314427                 952 bp    DNA     linear   PLN 20-MAR-2012
+DEFINITION  Sclerotinia nivalis strain SsSn-24 glyceraldehyde 3-phosphate
+            dehydrogenase (g3pdh) gene, partial cds.
+ACCESSION   JQ314427
+VERSION     JQ314427.1
+KEYWORDS    .
+SOURCE      Sclerotinia nivalis
+  ORGANISM  Sclerotinia nivalis
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Leotiomycetes; Helotiales; Sclerotiniaceae; Sclerotinia.
+REFERENCE   1  (bases 1 to 952)
+  AUTHORS   Fan,X., Zhang,J., Zhang,Q. and Li,G.
+  TITLE     First report of Sclerotinia nivalis on Sedum sarmentosum in central
+            China
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 952)
+  AUTHORS   Fan,X., Zhang,J., Zhang,Q. and Li,G.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (29-NOV-2011) Department of Plant Protection, Huazhong
+            Agriculture University, No. 1, Shizishan Street Hongshan District,
+            Wuhan, Hubei 430070, China
+FEATURES             Location/Qualifiers
+     source          1..952
+                     /organism="Sclerotinia nivalis"
+                     /mol_type="genomic DNA"
+                     /strain="SsSn-24"
+                     /db_xref="taxon:352851"
+     gene            <1..>952
+                     /gene="g3pdh"
+     mRNA            join(<91..775,831..>952)
+                     /gene="g3pdh"
+                     /product="glyceraldehyde 3-phosphate dehydrogenase"
+     CDS             join(<91..775,831..>952)
+                     /gene="g3pdh"
+                     /codon_start=1
+                     /product="glyceraldehyde 3-phosphate dehydrogenase"
+                     /protein_id="AFD61564.1"
+                     /translation="AYMLKYDSTHGQFKGDIKVLPDGLEVNGKKVKFYTERDPANIPW
+                     AESEAYYVVESTGVFTTTEKAKAHLKGGAKKVVISAPSADAPMYVMGVNNETYNGEAD
+                     VISNASCTTNCLAPLAKVINDEFTIIEGLMTTIHSYTATQKTVDGPSAKDWRGGRTAA
+                     QNIIPSSTGAAKAVGKVIPELNGKLTGMSMRVPTANVSVVDLTVRIEKGASYDEIKEV
+                     IKKAANGPLKGILAYTEDDVVSTDMNGNNHSSIFDAKAGISLNKNFVKLVS"
+ORIGIN      
+        1 tcctttcatc gagactgaat atgccgtaag tggccgctac cggacctccc aatgacacca
+       61 aggacccgag ctaattttca tcgtttacag gcatatatgt tgaagtatga ctccactcac
+      121 ggtcaattca agggcgatat caaggtcctt cccgacggat tggaggttaa tggcaagaaa
+      181 gtcaagttct acactgagag agaccctgcc aacatcccat gggctgagtc tgaggcatac
+      241 tacgttgtcg agtccaccgg tgttttcacc accaccgaga aggctaaggc acatttgaag
+      301 ggtggtgcca agaaggttgt catctctgct ccttccgccg atgccccaat gtacgttatg
+      361 ggtgtcaaca acgagaccta caatggtgaa gcagatgtta tttccaacgc ttcttgcaca
+      421 accaactgct tggctcctct cgccaaggtc atcaacgatg agttcaccat cattgaaggt
+      481 ttgatgacca ccattcactc ctacactgcc acccaaaaga ccgttgatgg tccatccgca
+      541 aaggattggc gtggaggacg taccgctgct caaaacatca ttccgtcgag caccggtgcc
+      601 gccaaggccg tcggaaaggt cattccagag cttaatggca agctcaccgg aatgtctatg
+      661 cgtgttccaa ctgccaacgt ctcagttgtt gacttgactg tccgcattga gaagggtgct
+      721 tcttatgatg agatcaagga ggtcatcaag aaggctgcta atggtcctct taagggtaag
+      781 aaacttgaca aatatttatt actttgcaat ttactaataa cgatgtatag gcatattggc
+      841 ttacaccgag gacgatgttg tctccaccga catgaacggt aacaaccact catccatctt
+      901 cgatgccaag gccggtatct ccctcaacaa gaacttcgtc aagttggttt cc
+//
+

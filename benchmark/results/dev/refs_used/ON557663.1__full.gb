@@ -1,0 +1,53 @@
+LOCUS       ON557663                 728 bp    DNA     linear   PLN 09-MAY-2023
+DEFINITION  Flammulina aff. velutipes voucher HMUT M957 RNA polymerase II
+            subunit 2 gene, partial cds.
+ACCESSION   ON557663
+VERSION     ON557663.1
+KEYWORDS    .
+SOURCE      Flammulina aff. velutipes
+  ORGANISM  Flammulina aff. velutipes
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Marasmiineae;
+            Physalacriaceae; Flammulina.
+REFERENCE   1  (bases 1 to 728)
+  AUTHORS   Xu,B. and Zhao,Z.X.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (17-MAY-2022) Innovative Institute for Plant Health,
+            Zhongkai University of Agriculture and Engineering, 501 Zhongkai
+            street, Guangzhou, Guangdong 510225, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..728
+                     /organism="Flammulina aff. velutipes"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="HMUT M957"
+                     /db_xref="taxon:2944964"
+     mRNA            complement(<1..>728)
+                     /product="RNA polymerase II subunit 2"
+     CDS             complement(<1..>728)
+                     /codon_start=3
+                     /product="RNA polymerase II subunit 2"
+                     /protein_id="WGO20192.1"
+                     /translation="EGQACGLVKNLALMSCISVGSYSAPVIEFLEEWGLESLEENAHS
+                     TTPCTKVFVNGVWMGVHRDPANLVKTIKKLRRKDDISPEVSLVRDIREKELRLYTDPG
+                     RVCRPLFIVENQQLVLQKKHVKWIVRGSDDDGQEYKWEQLIKTGIIELLDAEEEETVM
+                     ISMSPDDLETSRNQQNGLDTHTNEGEFDPAARLKAGVNAHTWTHCEIHPSMILGICAS
+                     IIPFPDHNQVRYSPVPVKLNLTAP"
+ORIGIN      
+        1 tggcgctgtt agattgagct tgactgggac tggagaataa cgtacttggt tgtggtccgg
+       61 gaaggggatg atactggcac aaatacccaa aatcatactg ggatgaatct cgcaatgggt
+      121 ccacgtatgg gcattgacac cagccttgag acgagcagca ggatcaaact ctccttcatt
+      181 ggtgtgagta tccagcccat tctgctggtt tctggaagtc tccaaatcat caggggacat
+      241 tgatatcatg acggtctcct cctcttctgc gtccaatagc tcgatgatac cagtcttgat
+      301 gagctgctcc cacttgtact cttggccatc gtcgtccgaa ccgcgaacta tccactttac
+      361 gtgtttcttc tgtaggacga gttgctggtt ctcgacgatg aacaggggac ggcacacccg
+      421 gccagggtcc gtgtagagcc taagttcctt ctctcggata tctcgtacta gagacacctc
+      481 gggactgata tcgtccttcc gacggagttt cttgattgtt ttcaccaagt ttgcaggatc
+      541 tcggtggacg cccatccaca caccattgac gaacactttg gtacacggtg ttgtcgaatg
+      601 cgcgttttcc tccagagact ccagacccca ctcctccaaa aactcgatga caggcgccga
+      661 atatgacccg acggatatac aagacatcaa ggcaagattc ttcaccaggc cgcaagcttg
+      721 cccttcgg
+//
+

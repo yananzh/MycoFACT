@@ -1,0 +1,57 @@
+LOCUS       MW130301                 436 bp    DNA     linear   PLN 04-JAN-2022
+DEFINITION  Dacrymyces cf. minor voucher H:Miettinen 19137 translation
+            elongation factor 1-alpha (tef1) gene, partial cds.
+ACCESSION   MW130301
+VERSION     MW130301.1
+KEYWORDS    .
+SOURCE      Dacrymyces cf. minor
+  ORGANISM  Dacrymyces cf. minor
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Dacrymycetes; Dacrymycetales; Dacrymycetaceae; Dacrymyces.
+REFERENCE   1  (bases 1 to 436)
+  AUTHORS   Savchenko,A., Zamora,J.C., Shirouzu,T., Spirin,V., Malysheva,V.,
+            Koljalg,U. and Miettinen,O.
+  TITLE     Revision of Cerinomyces (Dacrymycetes, Basidiomycota) with notes on
+            morphologically and historically related taxa
+  JOURNAL   Stud Mycol 99, 100117 (2021)
+   PUBMED   34934464
+REFERENCE   2  (bases 1 to 436)
+  AUTHORS   Savchenko,A., Zamora,J.C. and Koljalg,U.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (16-OCT-2020) Institute of Ecology and Earth Sciences,
+            University of Tartu, Ravila 14a, Tartu 50411, Estonia
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..436
+                     /organism="Dacrymyces cf. minor"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="H:Miettinen 19137"
+                     /db_xref="taxon:2781348"
+                     /geo_loc_name="Finland"
+                     /note="personal sequence id: Savchenko SS1312"
+     gene            <1..>436
+                     /gene="tef1"
+     mRNA            <1..>436
+                     /gene="tef1"
+                     /product="translation elongation factor 1-alpha"
+     CDS             <1..>436
+                     /gene="tef1"
+                     /codon_start=1
+                     /product="translation elongation factor 1-alpha"
+                     /protein_id="UHU33991.1"
+                     /translation="CAILIIAAGTGEFEAGISKDGQTREHALLAFTLGVRQLIVAVNK
+                     MDTTKWSESRFEEIIKETSTFIKKVGYNPKAVPFVPISGWHGDNMLEESTNMTWFKGW
+                     TKETKAGVTKGKTLLDAIDAIEPPSRPSDKPLRLPLQDVYKIG"
+ORIGIN      
+        1 tgcgctatcc tcatcatcgc cgccggtact ggtgagttcg aggctggtat ctccaaggat
+       61 ggccagaccc gcgagcacgc cctcctcgcc ttcaccctcg gtgtccgtca gctcatcgtt
+      121 gccgtcaaca agatggacac caccaagtgg tccgagtccc gcttcgagga aatcatcaag
+      181 gagacctcca ccttcatcaa gaaggtcggc tacaacccca aggccgttcc cttcgtcccc
+      241 atctccggct ggcacggtga caacatgctc gaggagtcga ccaacatgac ctggttcaag
+      301 ggctggacca aggagaccaa ggccggtgtt accaagggca agacccttct cgatgccatc
+      361 gatgccattg agcccccgtc ccgtccctcc gacaagcccc tccgtctccc cctccaggat
+      421 gtctacaaga tcggtg
+//
+

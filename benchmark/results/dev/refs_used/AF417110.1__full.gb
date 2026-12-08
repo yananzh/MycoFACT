@@ -1,0 +1,79 @@
+LOCUS       AF417110                1905 bp    DNA     linear   PLN 02-OCT-2001
+DEFINITION  Sclerotinia sclerotiorum glyceraldehyde-3-phosphate dehydrogenase
+            (gpds) gene, complete cds.
+ACCESSION   AF417110
+VERSION     AF417110.1
+KEYWORDS    .
+SOURCE      Sclerotinia sclerotiorum
+  ORGANISM  Sclerotinia sclerotiorum
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Leotiomycetes; Helotiales; Sclerotiniaceae; Sclerotinia.
+REFERENCE   1  (bases 1 to 1905)
+  AUTHORS   Kasza,Z., Cotton,P. and Fevre,M.
+  TITLE     Isolation and characterization of the glyceraldehyde-3-phosphate
+            dehydrogenase gene of Sclerotinia sclerotiorum
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 1905)
+  AUTHORS   Kasza,Z., Cotton,P. and Fevre,M.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (06-SEP-2001) Biologie Cellulaire Fongique, Unite de
+            Microbiologie et Genetique, UMR CNRS 5122, Universite Lyon 1 Bat A.
+            Lwoff, 10 Rue Dubois, Villeurbanne Cedex 69622, France
+FEATURES             Location/Qualifiers
+     source          1..1905
+                     /organism="Sclerotinia sclerotiorum"
+                     /mol_type="genomic DNA"
+                     /db_xref="taxon:5180"
+     gene            <714..>1849
+                     /gene="gpds"
+     mRNA            join(<714..842,908..1592,1647..>1849)
+                     /gene="gpds"
+                     /product="glyceraldehyde-3-phosphate dehydrogenase"
+     CDS             join(714..842,908..1592,1647..1849)
+                     /gene="gpds"
+                     /note="GPDS"
+                     /codon_start=1
+                     /product="glyceraldehyde-3-phosphate dehydrogenase"
+                     /protein_id="AAL09701.1"
+                     /translation="MAPTKVGINGFGRIGRIVFRNAIEHDDIDIVAVNDPFIETEYAA
+                     YMLKYDSTHGQFKGDIKVLSDGLEVNGKKVKFYTERDPANIPWAESEAYYVVESTGVF
+                     TTTEKAKAHLKGGAKKVVISAPSADAPMYVMGVNNETYNGEADVISNASCTTNCLAPL
+                     AKVINDEFTIIESLMTTIHSYTATQKTVDGPSAKDWRGGRTAAQNIIPSSTGAAKAVG
+                     KVIPELNGKLTGMSMRVPTATVSVVDLTVRIEKAASYDEIKEVIKKAANGPLKGILAY
+                     TEDDVVSTDMNGDNHSSIFDAKAGISLNKNFVKLVSWYDNEWGYSRRVLDLLHYISKV
+                     DNKQ"
+ORIGIN      
+        1 acagtgcttg cagcggattt actattacta ctattactat taatgctact attaatgctt
+       61 atcgatagtg atgcaatctg aagctaagcc caatcaaagg caaagagtac aaagtaggta
+      121 ataaatttta tgaaagttta tatcatacaa gacaagacca ggtagctagc tgtatgaaag
+      181 ggaacctatc aaggtcaaat tcgaaacaaa accaagaatg ttaagagtaa cacgtacttc
+      241 attcatactt catacttcat cagttcatta ctttgtttgc ttcttaggcc aatctgatct
+      301 acccccttcc gacggtgctt tctaaacttg gcgctttaca taccagtatt taagggacta
+      361 acatggtcca ccatccatcc acatgcatca attcattcca cgctaaagga ggggcgctac
+      421 cgcaaaattg attcaacaac gaccccacca aattcatctc ccccctcccg tttcttcctt
+      481 tcctacataa acaaccaatt ctccccttcg aaaatcattt caagaatcat caaaaatctt
+      541 acaagtaagt atcctcatac ctatatcatt cctctgcttc tccgttgtgc cttttggtga
+      601 tctatagctt caaacgggta catccgaagc tattttttaa ccttcccgcg ctactcttgt
+      661 caacaaacaa acgcaaaaaa aggcttttct tacattttct aacatcatct agaatggctc
+      721 ctactaaagt tggtatcaac ggtttcggac gtatcggacg tatcgtcttc agaaatgcta
+      781 tcgagcatga tgacatcgat atcgtcgctg tcaacgatcc tttcattgag actgaatatg
+      841 ccgtaagttg ccgctaccgg acctcccaat gacaccaagg acccgagcta atttttatcc
+      901 ttcacaggca tacatgttga aatatgactc cactcacggt caattcaagg gtgatatcaa
+      961 agtcctctcc gacggattgg aggttaatgg caagaaagtc aagttctaca ctgagagaga
+     1021 ccctgccaac atcccatggg ctgagtctga ggcatactac gttgtcgagt ccaccggtgt
+     1081 tttcaccacc accgagaagg ctaaggcaca tttgaagggt ggtgccaaga aggttgtcat
+     1141 ctctgctcct tccgccgatg ccccaatgta cgtcatgggt gtcaacaacg agacctacaa
+     1201 tggtgaagca gatgttatct ccaacgcttc ttgcacaacc aactgcttgg ctcctctcgc
+     1261 caaggtcatc aacgatgagt tcaccatcat tgaaagtttg atgaccacca ttcactccta
+     1321 cactgccacc caaaagaccg ttgatggtcc atccgctaag gattggcgtg gaggacgtac
+     1381 cgctgctcaa aacatcattc catcgagcac cggtgccgcc aaggccgtcg gaaaagtcat
+     1441 tccagagctt aacggcaagc tcaccggaat gtctatgcgt gttccaactg ccaccgtctc
+     1501 tgttgttgac ttgactgtcc gcattgagaa ggctgcttct tatgatgaga tcaaggaggt
+     1561 catcaagaag gccgccaatg gtcctctcaa gggtaagaaa tttgtcaata ttcattactt
+     1621 ttcaatttac taacaacaat gtataggcat attggcttac accgaggacg atgttgtctc
+     1681 cactgacatg aacggtgaca accactcctc catcttcgat gccaaggccg gtatctccct
+     1741 caacaagaac ttcgtcaagt tggtttcctg gtacgacaac gagtggggtt actctcgtcg
+     1801 tgtccttgac ctcctccact acatctccaa ggttgataac aagcagtagg agatttctgc
+     1861 tcagtattta ggaagtaatc aagactctga ccactatttg gcaga
+//
+

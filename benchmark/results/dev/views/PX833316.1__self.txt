@@ -1,0 +1,11 @@
+Truth (CDS): +(cs=1):<1..141,203..>368
+Tool  (none): <no output>
+
+Truth boundaries:
+  part 1 start 1: |GCTGCCCGCAAGAGCGCCCC
+  part 1 end   141: AAGCTCCCCTTCCAGCGTCT|CGTAAGCTCGCCTCCCACTT
+  part 2 start 203: CTAACGCGCATTGCCCTCAG|GTTCGTGAGATCGCCCAGGA
+  part 2 end   368: TCCAGTCCAAGGACATCCCC|G
+
+Tool boundaries:
+  <none>

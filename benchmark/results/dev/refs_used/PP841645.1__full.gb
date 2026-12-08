@@ -1,0 +1,54 @@
+LOCUS       PP841645                 378 bp    DNA     linear   PLN 06-OCT-2024
+DEFINITION  Colletotrichum karsti strain CNUCC 778-1 histone H3 (HIS) gene,
+            partial cds.
+ACCESSION   PP841645
+VERSION     PP841645.1
+KEYWORDS    .
+SOURCE      Colletotrichum karsti
+  ORGANISM  Colletotrichum karsti
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Hypocreomycetidae; Glomerellales; Glomerellaceae;
+            Colletotrichum; Colletotrichum boninense species complex.
+REFERENCE   1  (bases 1 to 378)
+  AUTHORS   Sui,X., Guo,M., Wang,Q., Wang,H., Zhou,H., Huang,X., Yu,Z. and
+            Hou,C.
+  TITLE     Taxonomy and Phylogeny of Colletotrichum on Important Forest Plants
+            in China
+  JOURNAL   Mycosphere 15 (1), 4569-4743 (2024)
+REFERENCE   2  (bases 1 to 378)
+  AUTHORS   Sui,X.-N.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (27-MAY-2024) College of Life Science, Capital Normal
+            University, Xisanhuanbeilu 105, Haidian, Beijing 100048, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..378
+                     /organism="Colletotrichum karsti"
+                     /mol_type="genomic DNA"
+                     /strain="CNUCC 778-1"
+                     /db_xref="taxon:1095194"
+     gene            <1..>378
+                     /gene="HIS"
+     mRNA            join(<1..150,212..>378)
+                     /gene="HIS"
+                     /product="histone H3"
+     CDS             join(<1..150,212..>378)
+                     /gene="HIS"
+                     /codon_start=1
+                     /product="histone H3"
+                     /protein_id="XHM99024.1"
+                     /translation="ASNAARKSAPSTGGVKKPHRYKPGTVALREIRRYQKSTELLIRK
+                     LPFQRLVREIAQDFKSDLRFQSSAIGALQESVESYLVSLFEDTNLCAIHAKRVTIQSK
+                     DIQ"
+ORIGIN      
+        1 gcctccaatg ctgcccgcaa gagcgccccc tccaccggag gtgtcaagaa gcctcaccgc
+       61 tacaagcccg gtaccgtcgc tctccgtgag atccgtcgtt accagaagtc caccgagctt
+      121 ctgatccgca agctcccctt ccagcgtctc gtaagctcgc ctcccacttc atgctgtttg
+      181 accataccca gctaacgcgc attgccctca ggttcgtgag atcgcccagg acttcaagtc
+      241 cgacctccgc ttccagtctt cggccatcgg cgctcttcag gagtccgtcg agtcctacct
+      301 cgtctctctc ttcgaggaca ccaacctttg cgccatccac gccaagcgtg tcaccatcca
+      361 gtccaaggac atccagca
+//
+

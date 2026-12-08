@@ -1,0 +1,55 @@
+LOCUS       MN735937                 537 bp    DNA     linear   PLN 08-SEP-2020
+DEFINITION  Aspergillus egyptiacus strain CBS 991.72C calmodulin (CaM) gene,
+            partial cds.
+ACCESSION   MN735937
+VERSION     MN735937.1
+KEYWORDS    .
+SOURCE      Aspergillus egyptiacus
+  ORGANISM  Aspergillus egyptiacus
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Eurotiomycetes; Eurotiomycetidae; Eurotiales; Aspergillaceae;
+            Aspergillus; Aspergillus subgen. Nidulantes.
+REFERENCE   1  (bases 1 to 537)
+  AUTHORS   Sun,B., Houbraken,J., Frisvad,J., Jiang,X., Chen,A. and Samson,R.
+  TITLE     New species in Aspergillus section Usti and an overview of
+            Aspergillus section Cavernicolarum
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 537)
+  AUTHORS   Sun,B., Houbraken,J., Frisvad,J., Jiang,X., Chen,A. and Samson,R.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (25-NOV-2019) China General Microbiological Culture
+            Collection Centre, Institute of Microbiology, Chinese Academy of
+            Sciences, Beijing, Beijing 100101, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..537
+                     /organism="Aspergillus egyptiacus"
+                     /mol_type="genomic DNA"
+                     /strain="CBS 991.72C"
+                     /db_xref="taxon:41743"
+     gene            <1..>537
+                     /gene="CaM"
+     mRNA            join(<1..14,94..109,221..346,415..>537)
+                     /gene="CaM"
+                     /product="calmodulin"
+     CDS             join(<1..14,94..109,221..346,415..>537)
+                     /gene="CaM"
+                     /codon_start=3
+                     /product="calmodulin"
+                     /protein_id="QNN89564.1"
+                     /translation="FSLFDKDGDGQITTKELGTVMRSLGQNPSESELQDMINEVDADN
+                     NGTIDFPEFLTMMARKMKDTDSEEEIREAFKVFDRDNNGFISAAELRH"
+ORIGIN      
+        1 ccttctccct gtttgtaagt tgcgcctgat atctctcgat ctcagaaggg tcgcttttct
+       61 ggggattatt atttactttt tcggtctcaa caggacaagg atggcgatgg ttagtacagc
+      121 tcactccgac accgttatcg cacactttta cttctatctt tccatttcca ttgagtattt
+      181 gtgttatttg ctcaatactg aaaatgacat acgtggttag gccagatcac caccaaggag
+      241 ctcggcactg tgatgcgctc gctcggccag aacccctctg agtccgaact ccaggacatg
+      301 atcaacgaag tcgatgccga caacaatggc accatcgatt tcccaggtgc gatatatgct
+      361 gccgttctaa ggaaacaaac aagggaattg aagcgattac taactccgag ttagagttcc
+      421 tcacgatgat ggccagaaag atgaaggaca ccgattccga ggaagaaatc cgcgaggctt
+      481 tcaaggtttt cgaccgtgat aacaatggtt tcatctcagc tgctgaactg cgccacg
+//
+

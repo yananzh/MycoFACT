@@ -1,0 +1,56 @@
+LOCUS       KR045679                 647 bp    DNA     linear   PLN 22-JUL-2024
+DEFINITION  Cytospora hoffmannii strain CFCC 89641 beta-tubulin 2 gene, partial
+            cds.
+ACCESSION   KR045679
+VERSION     KR045679.1
+KEYWORDS    .
+SOURCE      Cytospora hoffmannii
+  ORGANISM  Cytospora hoffmannii
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Sordariomycetidae; Diaporthales; Cytosporaceae;
+            Cytospora.
+REFERENCE   1  (bases 1 to 647)
+  AUTHORS   Tian,C. and Fan,X.
+  TITLE     One stop shop: backbones trees for important phytopathogenic
+            genera: II
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 647)
+  AUTHORS   Tian,C. and Fan,X.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (28-MAR-2015) Beijing Forestry University, College of
+            Forest, Haidian District Qinghua Eastern Road 35, Beijing 100083,
+            China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..647
+                     /organism="Cytospora hoffmannii"
+                     /mol_type="genomic DNA"
+                     /strain="CFCC 89641"
+                     /host="Elaeagnus angustifolia L."
+                     /db_xref="taxon:1230083"
+                     /geo_loc_name="China: Ningxia Province"
+                     /collected_by="Xinlei Fan"
+     mRNA            join(<150..173,236..261,345..386,454..508,590..>647)
+                     /product="beta-tubulin 2"
+     CDS             join(<150..173,236..261,345..386,454..508,590..>647)
+                     /codon_start=1
+                     /product="beta-tubulin 2"
+                     /protein_id="ALF07283.2"
+                     /translation="VHLQTGQCGNQIGAAFWQTISGEHGLDSNGVYNGTSELQLERMN
+                     VYFNEASGNKYVPRAVLIDLEPGT"
+ORIGIN      
+        1 cccctgagtc gactctacca ccccccacca tcgcgaccac catcacccag ggcctcggct
+       61 caccacgaga cctcgagagg cattgcaata cgcactactc catgaaccac gcgtcagata
+      121 gctaacgtgt tcttttccct cgcgtacagg tccacctcca gaccggccaa tgcgtaagtc
+      181 gcctcccgaa agtcaacaac cgtctgccgt tgggcacagc tgacacgttt cgcagggtaa
+      241 ccaaatcggt gctgctttct ggtgcgtacc agccttcgac cacggcagca gacgataaac
+      301 gacaatgata atgttgaagg attgaaactg acctcgatca acaggcaaac catctctggc
+      361 gagcacggtc tcgacagcaa tggagtgtac gtatatgctt cggcctcatc ttccgcgctg
+      421 gcccaaaagc tgtactgacc gaccatcgcg cagttacaac ggtacttctg agctccagct
+      481 ggagcgcatg aacgtctact tcaacgaggt tcgtgaatcc gacacaagcc attatccgag
+      541 ctgtcaccgc caccgtcttg ttcaatttta ctgacgcgct ttcttccagg cttccggcaa
+      601 caagtatgtt cctcgcgctg tcctcatcga tctcgagccc ggtacca
+//
+

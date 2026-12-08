@@ -1,0 +1,78 @@
+LOCUS       KU171727                1383 bp    mRNA    linear   HTC 04-JUN-2018
+DEFINITION  Fusarium proliferatum strain NRRL 62905 translation elongation
+            factor 1-alpha (TEF1) mRNA, complete cds.
+ACCESSION   KU171727
+VERSION     KU171727.1
+KEYWORDS    HTC.
+SOURCE      Fusarium proliferatum (Gibberella intermedia)
+  ORGANISM  Fusarium proliferatum
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Hypocreomycetidae; Hypocreales; Nectriaceae;
+            Fusarium; Fusarium fujikuroi species complex.
+REFERENCE   1  (bases 1 to 1383)
+  AUTHORS   Brown,D.W. and Proctor,R.H.
+  TITLE     Insights into natural products biosynthesis from analysis of 490
+            polyketide synthases from Fusarium
+  JOURNAL   Fungal Genet. Biol. 89, 37-51 (2016)
+   PUBMED   26826610
+REFERENCE   2  (bases 1 to 1383)
+  AUTHORS   Brown,D.W. and Proctor,R.H.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (19-NOV-2015) Mycotoxin Prevention and Applied
+            Microbiology Research Unit, United States Department of
+            Agriculture, Agriculture Research Service, National Center for
+            Agricultural Utilization Research, 1815 N. University St., Peoria,
+            IL 61604, USA
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: CLC Genomics Workbench v. 8.0
+            Sequencing Technology :: Illumina; IonTorrent
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..1383
+                     /organism="Fusarium proliferatum"
+                     /mol_type="mRNA"
+                     /strain="NRRL 62905"
+                     /db_xref="taxon:948311"
+     gene            1..1383
+                     /gene="TEF1"
+     CDS             1..1383
+                     /gene="TEF1"
+                     /codon_start=1
+                     /product="translation elongation factor 1-alpha"
+                     /protein_id="AMD38889.1"
+                     /translation="MGKEDKTHLNVVVIGHVDSGKSTTTGHLIYQCGGIDKRTIEKFE
+                     KEAAELGKGSFKYAWVLDKLKAERERGITIDIALWKFETPRYYVTVIDAPGHRDFIKN
+                     MITGTSQADCAILIIAAGTGEFEAGISKDGQTREHALLAYTLGVKNLIVAINKMDTTK
+                     WSEARYQEIIKETSSFIKKVGYNPKAVAFVPISGFNGDNMLTPSTNCPWYKGWEREIK
+                     SGKLSGKTLLEAIDSIEPPKRPVDKPLRLPLQDVYKIGGIGTVPVGRIETGVIKPGMV
+                     VTFAPSNVTTEVKSVEMHHEQLSEGQPGDNVGFNVKNVSVKDIRRGNVAGDSKNDPPQ
+                     GAASFTAQVIVLNHPGQVGAGYAPVLDCHTAHIACKFAEIQEKIDRRTGKATEAAPKF
+                     IKSGDSAIVKMVPSKPMCVEAFTDYPPLGRFAVRDMRQTVAVGVIKAVEKSTGAAGKV
+                     TKSAAKAAKK"
+ORIGIN      
+        1 atgggtaagg aggacaagac tcaccttaac gtcgtcgtca tcggccacgt cgactctggc
+       61 aagtcgacca ctaccggtca cttgatctac cagtgcggtg gtatcgacaa gcgaaccatc
+      121 gagaagttcg agaaggaagc cgctgagctc ggtaagggtt ccttcaagta cgcctgggtt
+      181 cttgacaagc tcaaggccga gcgtgagcgt ggtatcacca tcgatattgc tctctggaag
+      241 ttcgagactc ctcgctacta tgtcaccgtc attgacgctc ccggtcaccg tgatttcatc
+      301 aagaacatga tcactggtac ttcccaggcc gattgcgcca ttctcatcat tgccgccggt
+      361 actggtgagt tcgaggctgg tatctccaag gatggccaga cccgtgagca cgctcttctt
+      421 gcctacaccc ttggtgtcaa gaacctcatc gtcgccatca acaagatgga caccaccaag
+      481 tggtctgagg cccgttacca ggagatcatc aaggagacct cctctttcat caagaaggtc
+      541 ggctacaacc ccaaggctgt cgctttcgtc cccatctccg gtttcaacgg tgacaacatg
+      601 cttaccccct ccaccaactg cccctggtac aagggttggg agcgtgagat caagtccggc
+      661 aagctctccg gcaagaccct cctcgaggcc attgactcca tcgagcctcc caagcgtccc
+      721 gttgacaagc ccctccgtct tcccctccag gatgtctaca agatcggtgg tattggaacg
+      781 gttcccgtcg gccgtattga gactggtgtc atcaagcccg gtatggtcgt taccttcgct
+      841 ccctccaacg tcaccactga agtcaagtcc gtcgagatgc accacgagca gctcagtgag
+      901 ggccagcccg gtgacaacgt tggtttcaac gtgaagaacg tctccgtcaa ggacatccga
+      961 cgtggtaacg tcgctggtga ctccaagaac gacccccccc agggtgccgc ttctttcacc
+     1021 gcccaggtca tcgtcctcaa ccaccccggc caggtcggtg ctggttacgc tcctgtcctc
+     1081 gattgccaca ctgcccacat tgcctgcaag ttcgccgaga tccaggagaa gatcgaccgc
+     1141 cgaaccggta aggctactga ggccgctccc aagttcatca agtctggtga ctccgccatc
+     1201 gtcaagatgg ttccctccaa gcccatgtgt gtcgaggctt tcactgacta ccctcctctg
+     1261 ggtcgtttcg ccgtccgtga catgcgacag actgtcgccg tcggtgtcat caaggccgtc
+     1321 gagaagtcca ccggtgctgc cggcaaggtc accaagtccg ctgccaaggc cgccaagaaa
+     1381 taa
+//
+

@@ -1,0 +1,55 @@
+LOCUS       PV058544                 430 bp    DNA     linear   PLN 30-NOV-2025
+DEFINITION  Penicillium psychrotrophicum strain CBS 113241 beta-tubulin (BenA)
+            gene, partial cds.
+ACCESSION   PV058544
+VERSION     PV058544.1
+KEYWORDS    .
+SOURCE      Penicillium psychrotrophicum
+  ORGANISM  Penicillium psychrotrophicum
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Eurotiomycetes; Eurotiomycetidae; Eurotiales; Aspergillaceae;
+            Penicillium.
+REFERENCE   1  (bases 1 to 430)
+  AUTHORS   Zhou,Y.B., Meijer,M., Kraak,B. and Houbraken,J.
+  TITLE     Barcoding Aspergillus, Penicillium and Talaromyces strains from the
+            CBS biobank
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 430)
+  AUTHORS   Zhou,Y.B., Meijer,M., Kraak,B. and Houbraken,J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (03-FEB-2025) Department of Food and Indoor Mycology,
+            Westerdijk Fungal Biodiversity Institute, Uppsalalaan 8, Utrecht
+            3584CT, Netherlands
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..430
+                     /organism="Penicillium psychrotrophicum"
+                     /mol_type="genomic DNA"
+                     /strain="CBS 113241"
+                     /culture_collection="CBS:113241"
+                     /db_xref="taxon:2607995"
+     gene            <1..>430
+                     /gene="BenA"
+     mRNA            join(<1..11,80..121,179..233,303..>430)
+                     /gene="BenA"
+                     /product="beta-tubulin"
+     CDS             join(<1..11,80..121,179..233,303..>430)
+                     /gene="BenA"
+                     /codon_start=1
+                     /product="beta-tubulin"
+                     /protein_id="XQM65537.1"
+                     /translation="AAFWQTISGEHGLDGDGQYNGTSDLQLERMNVYFNHASGDKYVP
+                     RAVLVDLEPGTMDAVRSGPFGKLFRPDNFVFGQSG"
+ORIGIN      
+        1 gctgcttttt ggtaagtgcc gagctttttt ttttctttcg cgttgggtat caattgacag
+       61 gttactaact ggattacagg caaaccatct ctggcgagca cggtctcgat ggcgatggac
+      121 agtaagtttt aactgtgatg ggggtttccg gtggatcaca cgtctgatat cttgctaggt
+      181 acaatggtac ctccgacctc cagctcgagc gtatgaacgt ctacttcaac catgtgagtc
+      241 caacgactgg aaaccgaata atcgtgcatc atctgatcgg aagtttttct ttgataatct
+      301 aggccagcgg tgacaagtac gttccccgtg ccgttctcgt cgatttggag cccggtacca
+      361 tggacgctgt ccgctccggt cccttcggca agcttttccg ccccgacaac ttcgtcttcg
+      421 gtcagtccgg
+//
+

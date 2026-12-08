@@ -1,0 +1,56 @@
+LOCUS       PX511740                 455 bp    DNA     linear   PLN 31-DEC-2025
+DEFINITION  Alternaria longiformis isolate NB1132 glyceraldehyde 3-phosphate
+            deshydrogenase (gapdh) gene, partial cds.
+ACCESSION   PX511740
+VERSION     PX511740.1
+KEYWORDS    .
+SOURCE      Alternaria longiformis
+  ORGANISM  Alternaria longiformis
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Dothideomycetes; Pleosporomycetidae; Pleosporales; Pleosporineae;
+            Pleosporaceae; Alternaria.
+REFERENCE   1  (bases 1 to 455)
+  AUTHORS   Barkat,R. and Philippe,S.
+  TITLE     Alternaria kulindrikospora sp. nov. (Pleosporales, Pleosporaceae),
+            a new species isolated from Brassicaceae in Algeria
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 455)
+  AUTHORS   Barkat,R. and Philippe,S.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (09-OCT-2025) Biology, Universite Angers, 2 Bd Lavoisier,
+            Angers 49045, France
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..455
+                     /organism="Alternaria longiformis"
+                     /mol_type="genomic DNA"
+                     /isolate="NB1132"
+                     /host="Brassicaceae"
+                     /db_xref="taxon:3471278"
+                     /geo_loc_name="Algeria"
+     gene            <1..>455
+                     /gene="gapdh"
+     mRNA            join(<1..36,150..>455)
+                     /gene="gapdh"
+                     /product="glyceraldehyde 3-phosphate deshydrogenase"
+     CDS             join(<1..36,150..>455)
+                     /gene="gapdh"
+                     /codon_start=1
+                     /product="glyceraldehyde 3-phosphate deshydrogenase"
+                     /protein_id="YCJ06887.1"
+                     /translation="AVNDPFIEPHYAAYMLKYDSTHGQFKGEIKVDGNNLTVNGKTIR
+                     FHMEKDPANIPWSETGAYYVVESTGVFTTTEKAKAHLKGGAKKVVISAPSADAPMFVM
+                     GVNHETYKSDIE"
+ORIGIN      
+        1 gccgtaaacg accccttcat tgagccccac tacgctgtaa gcttccccga gtacacacaa
+       61 tacaactata gccatccgcc tcgcgatacc agtcttcgcg acgcgaggga gctattgcat
+      121 catcgcagaa tgcaggctaa cacacacagg cctacatgct caagtatgac agcacacacg
+      181 gccagttcaa gggcgagatc aaggttgacg gcaacaacct gactgtcaac ggcaagacca
+      241 tccgtttcca catggagaag gaccccgcca acatcccatg gagcgagacc ggcgcttact
+      301 acgtcgtcga gtccactggt gtcttcacca ccaccgagaa ggccaaggct cacttgaagg
+      361 gtggagccaa gaaggttgtc atctctgctc cctccgctga tgcccccatg ttcgtcatgg
+      421 gcgtcaacca cgagacttac aagtccgaca ttgag
+//
+

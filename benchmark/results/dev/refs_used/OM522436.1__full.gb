@@ -1,0 +1,65 @@
+LOCUS       OM522436                 742 bp    DNA     linear   PLN 12-DEC-2022
+DEFINITION  Alternaria lolii strain ICMP 16312 glyceraldehyde-3-phosphate
+            dehydrogenase (GAPDH) gene, partial cds.
+ACCESSION   OM522436
+VERSION     OM522436.1
+KEYWORDS    .
+SOURCE      Alternaria lolii
+  ORGANISM  Alternaria lolii
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Dothideomycetes; Pleosporomycetidae; Pleosporales; Pleosporineae;
+            Pleosporaceae; Alternaria; Alternaria sect. Embellisioides.
+REFERENCE   1  (bases 1 to 742)
+  AUTHORS   Alexander,B.J.R., Weir,B.S. and Park,D.
+  TITLE     DNA sequence barcoding of the ICMP culture collection
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 742)
+  AUTHORS   Alexander,B.J.R., Weir,B.S. and Park,D.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (31-JAN-2022) Mycology and Bacteriology, Plant Health and
+            Environment Laboratory, Ministry for Primary Industries, 231 Morrin
+            Rd. St. Johnes, Auckland 1072, New Zealand
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..742
+                     /organism="Alternaria lolii"
+                     /mol_type="genomic DNA"
+                     /strain="ICMP 16312"
+                     /isolation_source="leaf spots"
+                     /host="Diplotaxis muralis"
+                     /culture_collection="ICMP:16312"
+                     /db_xref="taxon:570712"
+                     /geo_loc_name="New Zealand"
+                     /identified_by="P.R. Johnston"
+     gene            <1..>742
+                     /gene="GAPDH"
+     mRNA            join(<1..22,79..142,256..>742)
+                     /gene="GAPDH"
+                     /product="glyceraldehyde-3-phosphate dehydrogenase"
+     CDS             join(<1..22,79..142,256..>742)
+                     /gene="GAPDH"
+                     /codon_start=3
+                     /product="glyceraldehyde-3-phosphate dehydrogenase"
+                     /protein_id="WAJ62834.1"
+                     /translation="RIVFRNAIEHNDVDIVAVNDPFIEPHYAAYMLKYDSTHGQFKGE
+                     IKVDGNNLTVNGKTIRFHMEKDPANIPWSETGAYYVVESTGVFTTTEKAKAHLKGGAK
+                     KVVISAPSADAPMFVMGVNHETYKSDIEVLSNASCTTNCLAPLAKVVHDKFTIIEGLM
+                     TTIHSYTATQKVVDGPSAKDWRGGRTAAQN"
+ORIGIN      
+        1 gccgtatcgt cttccgcaat gcgtgggttc tacctgttcc attgatgtag tgcattgaaa
+       61 gctaaccgca tgtcacagca tcgagcacaa cgacgttgac attgtcgccg taaacgaccc
+      121 cttcattgag ccccactacg ctgtaagctt ccccgagtac acacaataca actatagcca
+      181 tccgcctcgc gatatcagtc ttcgcgatgc gagggagcta ttgcatcatc gcagaatgca
+      241 ggctaacaca cacaggccta catgctcaag tatgacagca cacacggcca gttcaagggc
+      301 gagatcaagg ttgacggcaa caacctgact gtcaacggca agaccatccg tttccacatg
+      361 gagaaggacc ccgccaacat cccatggagc gagaccggcg cttactacgt cgttgagtcc
+      421 actggtgtct tcaccaccac cgagaaggcc aaggctcact tgaagggtgg agccaagaag
+      481 gttgtcatct ctgctccctc cgctgatgcc cccatgttcg ttatgggcgt caaccacgag
+      541 acttacaagt ccgacattga ggttctctcc aacgcctctt gcacaaccaa ctgccttgct
+      601 cccctcgcca aggttgttca cgacaagttc accatcattg agggtctcat gaccaccatc
+      661 cactcctaca ctgccaccca gaaggtcgtc gatggcccct ccgccaagga ctggcgtggt
+      721 ggccgtaccg ctgctcagaa ca
+//
+

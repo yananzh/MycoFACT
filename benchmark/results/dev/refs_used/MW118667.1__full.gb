@@ -1,0 +1,54 @@
+LOCUS       MW118667                 453 bp    DNA     linear   PLN 17-NOV-2020
+DEFINITION  Calonectria montana isolate A7 histone H3 (his3) gene, partial cds.
+ACCESSION   MW118667
+VERSION     MW118667.1
+KEYWORDS    .
+SOURCE      Calonectria montana
+  ORGANISM  Calonectria montana
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Hypocreomycetidae; Hypocreales; Nectriaceae;
+            Calonectria; Calonectria kyotensis species complex.
+REFERENCE   1  (bases 1 to 453)
+  AUTHORS   Shao,H.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (16-OCT-2020) School of Life Sciences, College of
+            Agricultural Resource and Environment, Heilongjiang University,
+            Xuefu Road 74, Harbin, Heilongjiang 150080, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..453
+                     /organism="Calonectria montana"
+                     /mol_type="genomic DNA"
+                     /isolate="A7"
+                     /isolation_source="sugar beet"
+                     /db_xref="taxon:2064830"
+                     /geo_loc_name="China"
+                     /lat_lon="46.00 N 126.64 E"
+                     /collection_date="02-Oct-2019"
+                     /collected_by="HT. Shao"
+     gene            <1..>453
+                     /gene="his3"
+     mRNA            join(<1..45,100..236,287..>453)
+                     /gene="his3"
+                     /product="histone H3"
+     CDS             join(<1..45,100..236,287..>453)
+                     /gene="his3"
+                     /codon_start=3
+                     /product="histone H3"
+                     /protein_id="QPB41094.1"
+                     /translation="TGGKAPRKQLASKAARKSAPSTGGVKKPHRYKPGTVALREIRRY
+                     QKSTELLIRKLPFQRLVREIAQDFKSDLRFQSSAIGALQESVESYLVSLFEDTNLCAI
+                     HAKRATIQSKAIQL"
+ORIGIN      
+        1 ccactggtgg caaggcccct cgcaagcagc tcgcttccaa ggctggtgag tagaccgcca
+       61 cagcagtcac ccggtatctt ctgttgaccg aaacaacagc ccgcaagagc gccccatcta
+      121 ccggaggtgt caagaagccc caccgctaca agcccggtac cgtcgctctc cgtgagattc
+      181 gacgatacca gaagtcgact gagctcctca tccgcaagct ccccttccag cgtctcgtaa
+      241 gcacacaatg attaaattta catcatcaca cactaataag ccacaggttc gtgagattgc
+      301 ccaggacttc aagagcgacc tccgcttcca gtcctctgct atcggtgctc ttcaggagtc
+      361 tgtcgagtcc tacctggtct ctctcttcga ggacaccaac ctctgcgcca tccacgccaa
+      421 gcgtgccacc atccagtcca aggccatcca gct
+//
+

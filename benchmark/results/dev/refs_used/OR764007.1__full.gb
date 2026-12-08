@@ -1,0 +1,94 @@
+LOCUS       OR764007                1583 bp    DNA     linear   PLN 13-MAY-2025
+DEFINITION  Pseudopithomyces sacchari culture ICMP:11755 actin (ACT) gene,
+            complete cds.
+ACCESSION   OR764007
+VERSION     OR764007.1
+KEYWORDS    .
+SOURCE      Pseudopithomyces sacchari
+  ORGANISM  Pseudopithomyces sacchari
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Dothideomycetes; Pleosporomycetidae; Pleosporales; Massarineae;
+            Didymosphaeriaceae; Pseudopithomyces.
+REFERENCE   1  (bases 1 to 1583)
+  AUTHORS   Weir,B., Sidhu,J., Brosnahan,C., Lee,D., Maclean,P., Park,D.,
+            Jauregui,R., Johnson,R., Petterson,M., Williams,A., Morse,N.,
+            Sprosen,J., Lim,Y.-W., Bridgeman,B., Walker,T., Kumar,S., Mace,W.,
+            Prakash,S., Liu,X., Hume,D., Couldrey,C., Beever,R. and Voisey,C.
+  TITLE     Global diversity analysis of plant-associated Pseudopithomyces
+            fungi reveals a new species producing the toxin associated with
+            facial eczema in livestock: Pseudopithomyces toxicarius sp. nov
+  JOURNAL   Stud Mycol 112, 39-73 (2025)
+  REMARK    DOI: 10.3114/sim.2025.112.02
+REFERENCE   2  (bases 1 to 1583)
+  AUTHORS   Weir,B.S., Park,D., Voisey,C.R. and Maclean,P.H.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (31-OCT-2023) Mycology & Bacteriology, Manaaki Whenua
+            Landcare Research, 231 Morrin Rd. St. Johns, Auckland 1072, New
+            Zealand
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: Unicycler v. 0.4.8
+            Sequencing Technology :: Illumina
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..1583
+                     /organism="Pseudopithomyces sacchari"
+                     /mol_type="genomic DNA"
+                     /isolation_source="seed"
+                     /host="Medicago sativa"
+                     /specimen_voucher="PDD:62117"
+                     /culture_collection="ICMP:11755"
+                     /db_xref="taxon:2777658"
+                     /geo_loc_name="South Africa: Cape Province"
+                     /lat_lon="31.000 S 22.000 E"
+                     /collection_date="1970"
+                     /collected_by="W.F.O. Marasas"
+                     /identified_by="B.S. Weir"
+     gene            <1..>1583
+                     /gene="ACT"
+     mRNA            join(<1..13,115..139,287..342,449..479,532..1303,
+                     1353..>1583)
+                     /gene="ACT"
+                     /product="actin"
+     CDS             join(1..13,115..139,287..342,449..479,532..1303,
+                     1353..1583)
+                     /gene="ACT"
+                     /codon_start=1
+                     /product="actin"
+                     /protein_id="WVD92772.1"
+                     /translation="MEEEVAALVIDNGSGMCKAGFAGDDAPRAVFPSIVGRPRHHGIM
+                     IGMGQKDSYVGDEAQSKRGILTLRYPIEHGVVTNWDDMEKIWHHTFYNELRVAPEEHP
+                     VLLTEAPINPKSNREKMTQIVFETFNAPAFYVSIQAVLSLYASGRTTGIVLDSGDGVT
+                     HVVPIYEGFALPHAISRVDMAGRDLTDYLMKILAERGYTFSTTAEREIVRDIKEKLCY
+                     VALDFEQEIQTASQSSSLEKSYELPDGQVITIGNERFRAPEALFQPSVLGLESGGIHV
+                     TTFNSIMKCDVDVRKDLYGNIVMSGGTTMYPGISDRMQKEITALAPSSMKVKIIAPPE
+                     RKYSVWIGGSILASLSTFQQMWISKQEYDESGPSIVHRKCF"
+ORIGIN      
+        1 atggaagagg aaggtaagtc ggccaacttc cagcacgagc tcctgtcgca ccatggagct
+       61 cctgctgcgc gccctccatc tcaatgagct ccgctgacat ccattctcca acagtcgcag
+      121 ctctcgtcat cgacaatggg tgagctcccc gaatttgaac caccgtcatc cctgttgtgg
+      181 ggttatcagc cacggcgacc ccgccccccc gaccaccgca gacaacacca caacagggaa
+      241 cggcgggaga acataatgaa acggactcag actgatcatt ttccagttcg ggtatgtgca
+      301 aggccggttt cgccggtgac gatgcgcccc gagcagtctt ccgtgagtcc cagtcccctg
+      361 aacctgggtg ccagtgtctc gagctagcga aatcgctggc cacgggcacc cgcagctctt
+      421 gaccagcagc cgctgacagc tcttgcagcc tccattgtcg gccgaccgcg ccaccatggg
+      481 tacgaaccac atctgcactc tcggatgatc cgccagctaa tacccacgca gtatcatgat
+      541 tggtatgggc cagaaggact cctacgtcgg tgatgaggca cagtcaaagc gtggtatcct
+      601 cacgctccga taccccattg agcacggtgt cgtcaccaac tgggacgaca tggagaagat
+      661 ttggcaccac accttctaca acgagctgcg tgtggcaccc gaggagcacc ccgtgctgct
+      721 caccgaggct cccatcaacc ccaagtccaa ccgtgagaag atgacccaga tcgttttcga
+      781 gacgttcaac gctcctgcct tctacgtctc catccaggcc gtcctgtctc tgtacgcctc
+      841 cggtcgtacc accggtatcg tgctcgactc cggtgacggt gtcactcacg ttgtccccat
+      901 ctacgagggt ttcgctcttc cccacgccat ctcgcgtgtc gacatggctg gtcgtgactt
+      961 gaccgactac ctcatgaaga tccttgccga gcgcggttac accttctcca ccaccgccga
+     1021 gcgtgaaatc gtccgtgaca tcaaggagaa gctctgctac gttgcgctcg acttcgagca
+     1081 ggagatccag actgccagcc agagctccag cttggagaag tcgtacgagc ttcctgacgg
+     1141 ccaggtcatc accattggca acgagcgttt ccgtgctcct gaggctctct tccagccttc
+     1201 cgtcctcggt ctcgagagcg gaggtatcca cgtcaccacc ttcaactcca tcatgaagtg
+     1261 cgatgtcgac gtcaggaaag acctgtacgg caacattgtc atggtaggtt cttcagtggc
+     1321 acacgtctat ggaaccagct aacagtatcc agtctggtgg tactaccatg tacccgggta
+     1381 tctcggaccg tatgcagaag gaaatcaccg cgcttgcccc gtcgtccatg aaggtcaaga
+     1441 tcattgctcc cccggagcgc aagtactccg tctggatcgg tggttccatt ctcgcctcgc
+     1501 tctctacctt ccagcagatg tggatctcga agcaggagta cgacgagagc ggtccctcga
+     1561 tcgttcaccg caagtgcttc taa
+//
+

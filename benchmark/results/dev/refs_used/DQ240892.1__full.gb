@@ -1,0 +1,55 @@
+LOCUS       DQ240892                 516 bp    DNA     linear   PLN 26-JUL-2016
+DEFINITION  Magnaporthe grisea strain JP23 calmodulin (cmdA) gene, partial cds.
+ACCESSION   DQ240892
+VERSION     DQ240892.1
+KEYWORDS    .
+SOURCE      Pyricularia grisea (Magnaporthe grisea)
+  ORGANISM  Pyricularia grisea
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Sordariomycetidae; Magnaporthales;
+            Pyriculariaceae; Pyricularia.
+REFERENCE   1  (bases 1 to 516)
+  AUTHORS   Zellerhoff,N., Jarosch,B., Groenewald,J.Z., Crous,P.W. and
+            Schaffrath,U.
+  TITLE     Nonhost resistance of barley is successfully manifested against
+            Magnaporthe grisea and a closely related Pennisetum-infecting
+            lineage but is overcome by Magnaporthe oryzae
+  JOURNAL   Mol. Plant Microbe Interact. 19 (9), 1014-1022 (2006)
+   PUBMED   16941905
+REFERENCE   2  (bases 1 to 516)
+  AUTHORS   Zellerhoff,N., Schaffrath,U., Crous,P.W. and Groenewald,J.Z.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (11-OCT-2005) Plant Physiology (Biologie III), RWTH
+            Aachen, Worringer Weg 1, Aachen 52056, Germany
+FEATURES             Location/Qualifiers
+     source          1..516
+                     /organism="Pyricularia grisea"
+                     /mol_type="genomic DNA"
+                     /strain="JP23"
+                     /host="Digitaria sanguinalis"
+                     /db_xref="taxon:148305"
+                     /geo_loc_name="Japan"
+     gene            <125..>516
+                     /gene="cmdA"
+     mRNA            join(<125..140,295..420,497..>516)
+                     /gene="cmdA"
+                     /product="calmodulin"
+     CDS             join(<125..140,295..420,497..>516)
+                     /gene="cmdA"
+                     /codon_start=1
+                     /product="calmodulin"
+                     /protein_id="ABC88699.1"
+                     /translation="DKDGDGQITTKELGTVMRSLGQNPSESELQDMINEVDADNNGTI
+                     DFPEFLTMMA"
+ORIGIN      
+        1 aaggaggcct tctccctgtt tgtaagttcc atggccttac ttctctctgt ctactattcg
+       61 attggctaga catcgactgc atgcacgctg tcaagatact gatgaaggat ctccatatca
+      121 acaggacaag gacggcgatg gttagtctac accccagccc ataacactgc agtataccga
+      181 ttgcgcgcta tcggcgaccg ccctctccga gaatcagagg tttgcgatcg ctacgacgtc
+      241 gcttgaattc ctgccttgcg gaatgcagaa actaaaataa tcgtattcga tcaggacaaa
+      301 tcaccaccaa ggagctcggc actgtcatgc gctcgctcgg ccagaaccct tctgagtcgg
+      361 agctgcagga tatgatcaac gaggtcgatg ctgacaacaa cggcaccatc gactttcccg
+      421 gtaggaaaat agcccacgcg aacccgagac tggattaaga ctcgagcagt tgggacttgc
+      481 tgacagcttc caacagagtt cctcaccatg atggcc
+//
+

@@ -1,0 +1,54 @@
+LOCUS       OQ053272                 519 bp    DNA     linear   PLN 16-MAY-2023
+DEFINITION  Fusarium fujikuroi strain SGF36 histone H3 (H3) gene, partial cds.
+ACCESSION   OQ053272
+VERSION     OQ053272.1
+KEYWORDS    .
+SOURCE      Fusarium fujikuroi (Gibberella fujikuroi)
+  ORGANISM  Fusarium fujikuroi
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Hypocreomycetidae; Hypocreales; Nectriaceae;
+            Fusarium; Fusarium fujikuroi species complex.
+REFERENCE   1  (bases 1 to 519)
+  AUTHORS   Shen,H. and Lin,B.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (14-DEC-2022) Institute of Plant Protection, Guangdong
+            Academy of Agricultural Sciences, Key Laboratory of New Techniques
+            for Plant Protection in Guangdong, Wushan, Guangzhou, Guangdong
+            510640, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..519
+                     /organism="Fusarium fujikuroi"
+                     /mol_type="genomic DNA"
+                     /strain="SGF36"
+                     /isolation_source="root"
+                     /host="tobacco"
+                     /db_xref="taxon:5127"
+                     /geo_loc_name="China"
+     gene            <1..>519
+                     /gene="H3"
+     mRNA            join(<1..67,149..285,344..>519)
+                     /gene="H3"
+                     /product="histone H3"
+     CDS             join(<1..67,149..285,344..>519)
+                     /gene="H3"
+                     /codon_start=1
+                     /product="histone H3"
+                     /protein_id="WHB18092.1"
+                     /translation="TKQTARRSTGGKAPRKQLASKAARKSAPSTGGVKKPHRYKPGTV
+                     ALREIRRYQKSTELLIRKLPFQRLVREIAQDFKSDLRFQSSAIGALQESVESYLVSLF
+                     EDTNLCAIHAKRVTIQSKDIQLAR"
+ORIGIN      
+        1 actaagcaga ccgcccgcag gtccaccggt ggcaaggccc ctcgcaagca gctcgcctct
+       61 aaggctggta agtctccacc ccgacttcaa ctcgacgcga cacgcgtcgg gtaaccaaaa
+      121 acatgaccac taacttcatc accaacagcc cgcaagtccg ccccctctac cggaggtgtc
+      181 aagaagcctc accgctacaa gcccggtacc gtcgctctcc gtgagattcg acgataccag
+      241 aagtcgaccg agctcctcat ccgaaagctc cccttccagc gtctggtaag catcacctgc
+      301 tacattcgtc accgcttgac tcatactaac attcgacgaa caggtccgtg agattgccca
+      361 ggacttcaag tctgatctcc gcttccagtc ttccgccatc ggtgctctcc aggagtccgt
+      421 cgagtcctac ctcgtctccc tctttgagga caccaacctc tgtgccatcc atgccaagcg
+      481 tgtcaccatc caatccaagg acatccagct cgcccgcaa
+//
+

@@ -1,0 +1,48 @@
+LOCUS       AF291059                 517 bp    DNA     linear   PLN 26-JUL-2016
+DEFINITION  Fusarium proliferatum NRRL 31071 histone H3 gene, partial cds.
+ACCESSION   AF291059
+VERSION     AF291059.1
+KEYWORDS    .
+SOURCE      Fusarium proliferatum (Gibberella intermedia)
+  ORGANISM  Fusarium proliferatum
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Hypocreomycetidae; Hypocreales; Nectriaceae;
+            Fusarium; Fusarium fujikuroi species complex.
+REFERENCE   1  (bases 1 to 517)
+  AUTHORS   Kwon,S.-I., van Dohlon,C.D. and Anderson,A.J.
+  TITLE     Gene sequence analysis of an opportunistic wheat pathogen, an
+            isolate of Fusarium proliferatum
+  JOURNAL   Can. J. Bot. 79 (9), 1115-1121 (2001)
+REFERENCE   2  (bases 1 to 517)
+  AUTHORS   Kwon,S.-I. and Anderson,A.J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (31-JUL-2000) Biology, Utah State University, Logan, UT
+            84322-5305, USA
+FEATURES             Location/Qualifiers
+     source          1..517
+                     /organism="Fusarium proliferatum"
+                     /mol_type="genomic DNA"
+                     /strain="NRRL 31071"
+                     /host="Triticum aestivum cv. Super Dwarf"
+                     /db_xref="taxon:948311"
+     mRNA            join(<1..67,149..285,344..>517)
+                     /product="histone H3"
+     CDS             join(<1..67,149..285,344..>517)
+                     /codon_start=1
+                     /product="histone H3"
+                     /protein_id="AAL04430.1"
+                     /translation="TKQTARRSTGGKAPRKQLASKAARKSAPSTGGVKKPHRYKPGTV
+                     ALREIRRYQKSTELLIRKLPFQRLVREIAQDFKSDLRFQSSAIGALQESVESYLVSLF
+                     EDTNLCAIHAKRVTIQSKDIQLAR"
+ORIGIN      
+        1 actaagcaga ccgcccgcag gtccaccggt ggcaaggccc ctcgcaagca gctcgcctct
+       61 aaggctggta agtcttcacc gcgacttcaa ctcgacgcga cacgcgtcgg gtaaccaaaa
+      121 acatgaccac taacttcatc accaacagcc cgcaagtccg ccccctctac cggaggtgtc
+      181 aagaagcctc accgctacaa gcccggtacc gtcgctctcc gtgagattcg acgataccag
+      241 aagtcgaccg agctcctcat ccgaaagctc cccttccagc gtctggtaag catcacctgc
+      301 tacattcgtc accgcttgac gcatactaac attcgacgaa caggttcgtg agattgccca
+      361 ggacttcaag tctgatctcc gcttccagtc ttccgccatc ggtgctctcc aggagtctgt
+      421 cgagtcctac ctcgtctccc tctttgaaga caccaacctc tgtgccatcc acgccaagcg
+      481 tgtcaccatc caatccaagg acatccagct cgcccgc
+//
+

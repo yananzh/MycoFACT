@@ -1,0 +1,90 @@
+LOCUS       KF042062                1797 bp    DNA     linear   PLN 17-JUN-2013
+DEFINITION  Epichloe baconii strain ATCC 200745 beta-tubulin (tubB) gene,
+            complete cds.
+ACCESSION   KF042062
+VERSION     KF042062.1
+KEYWORDS    .
+SOURCE      Epichloe baconii
+  ORGANISM  Epichloe baconii
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Hypocreomycetidae; Hypocreales; Clavicipitaceae;
+            Epichloe.
+REFERENCE   1  (bases 1 to 1797)
+  AUTHORS   Schardl,C.L., Young,C.A., Pan,J., Florea,S., Takach,J.E.,
+            Panaccione,D.G., Farman,M.L., Webb,J.S., Jaromczyk,J.,
+            Charlton,N.D., Nagabhyru,P., Chen,L., Shi,C. and Leuchtmann,A.
+  TITLE     Currencies of mutualisms: sources of alkaloid genes in vertically
+            transmitted epichloae
+  JOURNAL   Toxins (Basel) 5 (6), 1064-1088 (2013)
+   PUBMED   23744053
+REFERENCE   2  (bases 1 to 1797)
+  AUTHORS   Schardl,C.L. and Chen,L.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (15-MAY-2013) Plant Pathology, University of Kentucky,
+            201F Plant Sciences Building, 1405 Veterans Drive, Lexington, KY
+            40546-0312, USA
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: Newbler v. 2.8
+            Assembly Name         :: Several
+            Coverage              :: Various
+            Sequencing Technology :: 454
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..1797
+                     /organism="Epichloe baconii"
+                     /mol_type="genomic DNA"
+                     /strain="ATCC 200745"
+                     /host="Calamagrostis villosa"
+                     /culture_collection="ATCC:200745"
+                     /db_xref="taxon:47801"
+     gene            <1..>1797
+                     /gene="tubB"
+     mRNA            join(<1..12,218..241,313..435,545..1335,1401..>1797)
+                     /gene="tubB"
+                     /product="beta-tubulin"
+     CDS             join(1..12,218..241,313..435,545..1335,1401..1797)
+                     /gene="tubB"
+                     /codon_start=1
+                     /product="beta-tubulin"
+                     /protein_id="AGN90655.1"
+                     /translation="MREIVHLQTGQCGNQIGAAFWQTISGEHGLDSNGVYNGTSELQL
+                     ERMSVYFNEASGNKYVPRAVLVDLEPGTMDAVRAGPFGQLFRPDNFVFGQSGAGNNWA
+                     KGHYTEGAELVDQVLDVVRREAEGCDCLQGFQITHSLGGGTGAGMGTLLISKIREEFP
+                     DRMMATFSVVPSPKVSDTVVEPYNATLSVHQLVENSDETFCIDNEALYDICMRTLKLS
+                     NPSYGDLNYLVSAVMSGVTTCLRFPGQLNSDLRKLAVNMVPFPRLHFFMVGFAPLTSR
+                     GAHSFRAVSVPELTQQMFDPKNMMAASDFRNGRYLTCSAIFRGKVAMKEVEDQMRNVQ
+                     NKNSSYFVEWIPNNIQTALCAIPPRGLKMSSTFIGNSTSIQELFKRVGEQFTAMFRRK
+                     AFLHWYTGEGMDEMEFTEAESNMNDLVSEYQQYQDAGIDEEEEEYEEEAPVDEPLE"
+ORIGIN      
+        1 atgcgtgaga ttgtaagttc aacctctctg tttgtcttgg ggaccccctc ctcgacgcgt
+       61 tccggtgttg agcccctgat ttcgtacccc gccgagcccg gccacgacgt gcacgcccaa
+      121 cgaacagtcg tgatgagagg cggaccgaga caaaattaat gaatgcggta ttcgagaact
+      181 gtagctgacc tgtttctttc cctcttttcc cctctaggtt catcttcaaa ccggtcagtg
+      241 cgtaagtgac aaatccgccg acctcaaacg acgggcacaa acagcatgaa aaactcacat
+      301 tcatttgggc agggtaacca aattggtgct gctttctggc agaccatctc tggcgagcac
+      361 ggcctcgaca gcaatggtgt gtacaatggt acctccgagc tccagctcga gcgtatgagt
+      421 gtctacttca acgaggtaag tcttcataat ctaaagtctc cattgagcta catacatacc
+      481 gccccggaga tgagacggga agagaacgaa agaaaaagtg ttatcatgct catccatgtg
+      541 acaggcttct ggcaacaagt atgttcctcg cgctgtcctc gtcgatctcg agcctggtac
+      601 catggatgca gtccgtgccg gtccctttgg tcagcttttc cgtcctgaca acttcgtctt
+      661 cggtcagtct ggtgctggca acaactgggc caagggccac tacactgagg gtgctgagct
+      721 ggttgaccag gtcctcgacg ttgtgcgtcg cgaggccgaa ggctgtgact gcctccaggg
+      781 tttccagatc acccactcgc ttggtggtgg taccggtgcc ggtatgggta cattgttgat
+      841 ctccaagatc cgtgaggagt tccccgaccg gatgatggcc actttctccg tcgtcccctc
+      901 tcccaaggtc tctgacaccg ttgtcgagcc ctacaacgcc actctctccg tccaccagct
+      961 tgtcgagaac tcggacgaaa cgttctgtat cgataatgag gccttgtacg atatctgcat
+     1021 gcgtactctt aagctgtcca acccctcgta cggtgatctg aactacctgg tctccgctgt
+     1081 catgtctggc gtcaccacct gcctgcgttt ccctggtcag ctgaactctg acctgcgtaa
+     1141 gctggccgtc aacatggttc ctttccctcg tctgcacttc ttcatggtcg gcttcgctcc
+     1201 cctgaccagc cgtggcgccc actctttccg cgctgttagc gttcctgagc ttactcagca
+     1261 aatgttcgac cccaagaaca tgatggctgc ttctgatttc agaaatggtc gttacctgac
+     1321 ctgctctgcc attttgtgag tgaaattgac aaccctaact tgagagtcgt gtgtcgcagt
+     1381 aactaactgg gaacaaacag ccgtggcaag gtcgctatga aggaggtcga ggaccagatg
+     1441 cgtaacgtgc agaacaagaa ctcttcctac ttcgtcgagt ggatccccaa caacatccag
+     1501 actgctctct gcgccatccc tccccgtggc ctcaagatgt cttctacctt catcggtaac
+     1561 tccacctcca tccaggagct cttcaagcgg gttggcgagc agttcacggc catgttccgt
+     1621 cgcaaggctt tcttgcattg gtatactggc gagggtatgg acgagatgga gttcactgag
+     1681 gctgagtcta acatgaacga ccttgtttcc gaataccagc agtaccagga tgctggtatt
+     1741 gatgaggaag aagaggagta tgaggaggag gcacctgttg acgagcctct ggagtaa
+//
+

@@ -1,0 +1,69 @@
+LOCUS       OR371872                 981 bp    DNA     linear   PLN 31-JAN-2024
+DEFINITION  Fusarium solani isolate F167 RNA polymerase II beta subunit (RPB2)
+            gene, partial cds.
+ACCESSION   OR371872
+VERSION     OR371872.1
+KEYWORDS    .
+SOURCE      Fusarium solani (Neocosmospora solani)
+  ORGANISM  Fusarium solani
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Hypocreomycetidae; Hypocreales; Nectriaceae;
+            Fusarium; Fusarium solani species complex.
+REFERENCE   1  (bases 1 to 981)
+  AUTHORS   Weerasooriya,D.K.
+  TITLE     Genetic diversity, pathogenicity and geographical distribution of
+            Fusarium spp. from soybean fields across Pennsylvania
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 981)
+  AUTHORS   Weerasooriya,D.K.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (28-JUL-2023) Plant Pathology and Environmental
+            Microbiology, The Pennsylvania State University, 206A Buckhout Lab,
+            University Park, PA 16802, USA
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..981
+                     /organism="Fusarium solani"
+                     /mol_type="genomic DNA"
+                     /isolate="F167"
+                     /isolation_source="soil"
+                     /db_xref="taxon:169388"
+                     /geo_loc_name="USA: Pennsylvania"
+     gene            <1..>981
+                     /gene="RPB2"
+     mRNA            join(<1..905,955..>981)
+                     /gene="RPB2"
+                     /product="RNA polymerase II beta subunit"
+     CDS             join(<1..905,955..>981)
+                     /gene="RPB2"
+                     /codon_start=3
+                     /product="RNA polymerase II beta subunit"
+                     /protein_id="WMM65377.1"
+                     /translation="KAASSTAGVSQVLNRYTFASTLSHLRRTNTPIGRDGKLAKPRQL
+                     HNTHWGLVCPAETPEGQACGLVKNLSLMCYVSVGSPSEPLIEFMINRGMEVVEEYEPL
+                     RYPHATKIFVNGVWCGVHSDPKHLVSQVLDTRRKSYLQYEVSLVRDIRDREFKVFSDA
+                     GRVMRPVFTVQQEDDHESGIAKGALVLTKDLVNKLAKEQAEPPEDPSMKIGWEGLIRA
+                     GTIEYLDAEEEETAMICMTPEDLDLYRMQKAGYVVDDDNTDDPNRRLKTKTNPTTHMY
+                     THCEIHPSMILGICASIIPFPDHNQSPRNTYQSA"
+ORIGIN      
+        1 agaaggctgc aagctccact gctggtgtct ctcaggtgtt gaacagatac acctttgcat
+       61 ccactctttc gcatttgcga cgaaccaaca cccctattgg acgagatgga aagctcgcca
+      121 agcctcgtca gctacacaac acccattggg gtctggtctg tccagccgag acgcctgagg
+      181 gtcaggcttg tggtctggtc aagaacttgt ccctgatgtg ctacgtcagt gtcggctctc
+      241 cctccgaacc tctgattgag ttcatgatca accgaggtat ggaagtcgta gaagagtacg
+      301 agcccctgag atacccccat gctaccaaga tctttgtcaa tggtgtctgg tgcggtgttc
+      361 attcagaccc caagcatctc gtcagccagg tcctggacac acgacgaaag tcgtacctgc
+      421 agtatgaggt gtcgcttgtt cgtgacattc gagatcgaga gttcaaggtc ttctccgacg
+      481 ctggccgagt catgagaccg gtcttcacgg ttcagcagga ggatgaccac gagtctggta
+      541 ttgccaaggg agctttggtt ctgaccaagg accttgtcaa caagcttgct aaggagcagg
+      601 cggagccacc agaggaccca tcaatgaaga ttggatggga gggtctgatc cgagccggaa
+      661 ccattgagta cctcgatgcc gaggaagagg agacggctat gatttgcatg actcctgagg
+      721 atcttgatct ctatcgcatg caaaaggctg gttacgtcgt agatgacgat aacacggacg
+      781 accccaacag gagattgaag accaagacga accccacaac tcacatgtac actcattgtg
+      841 agattcaccc tagtatgatt cttggcattt gtgccagtat cattcccttc cccgatcaca
+      901 accaggtatg tgcccatgat tcaacgtgat gccagcgaaa ctaacaatat gtagtcaccc
+      961 cgtaacacct accaatctgc c
+//
+

@@ -1,0 +1,65 @@
+LOCUS       EF685142                1030 bp    DNA     linear   PLN 30-JAN-2026
+DEFINITION  Lactarius aurantiosordidus isolate SLM21603 glyceraldehyde
+            3-phosphate dehydrogenase (gpd) gene, partial cds.
+ACCESSION   EF685142
+VERSION     EF685142.1
+KEYWORDS    .
+SOURCE      Lactarius aurantiosordidus
+  ORGANISM  Lactarius aurantiosordidus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Russulales; Russulaceae; Lactarius.
+REFERENCE   1  (bases 1 to 1030)
+  AUTHORS   Nuytinck,J., Verbeken,A. and Miller,S.L.
+  TITLE     Worldwide phylogeny of Lactarius section Deliciosi inferred from
+            ITS and glyceraldehyde-3-phosphate dehydrogenase gene sequences
+  JOURNAL   Mycologia 99 (6), 820-832 (2007)
+   PUBMED   18333506
+REFERENCE   2  (bases 1 to 1030)
+  AUTHORS   Nuytinck,J., Verbeken,A. and Miller,S.L.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (14-JUN-2007) Department of Biology, Ghent University,
+            K.L. Ledeganckstraat 35, Ghent 9000, Belgium
+FEATURES             Location/Qualifiers
+     source          1..1030
+                     /organism="Lactarius aurantiosordidus"
+                     /mol_type="genomic DNA"
+                     /isolate="SLM21603"
+                     /specimen_voucher="S.L. Miller 216-03 (RMS)"
+                     /db_xref="taxon:457095"
+                     /tissue_type="sporocarp"
+     gene            <1..>1030
+                     /gene="gpd"
+     mRNA            join(<1..34,91..115,180..370,430..547,603..850,906..>1030)
+                     /gene="gpd"
+                     /product="glyceraldehyde 3-phosphate dehydrogenase"
+     CDS             join(<1..34,91..115,180..370,430..547,603..850,906..>1030)
+                     /gene="gpd"
+                     /codon_start=3
+                     /product="glyceraldehyde 3-phosphate dehydrogenase"
+                     /protein_id="ABT17349.1"
+                     /translation="DPRVKVLAVNDPFIDLQYMVYMFKYDSVHGRFKGTIEIKDGKLV
+                     IDGHPITVFQERDPANIQWGSVGADYVVESSGVFTTVDKASAHLKGGAKKVIISAPSA
+                     DAPMFVVGVNLDAYDSKYTVISNASCTTNCLAPLAKVINDKFGIVEGLMSTIHATTAT
+                     QKTVDGPSNKDWRGGRAVNGNIIPSSTGAAKAVGKVIPALNGKLTGLAFRVPTNDVSV
+                     VDLVVRLEKEATYDEIKHAVKEAADGPL"
+ORIGIN      
+        1 tagaccctcg tgtcaaggtc ttggcagtta acgagtaagg gttttaatcc ggagtagntg
+       61 tactcggtct catcctgant tcttcaccag ccccttcatt gacttgcaat acatggtgcg
+      121 cntttcctac ttcgctagtt gcacgtagng gcgccaactn gcatatnaaa nnnnncnagg
+      181 tctacatgtt caagtacgac tcggtccacg gccgcttcaa gggtacaatc gagatcaagg
+      241 acggcaagct cgtcattgac ggtcacccca tcaccgtctt ccaagagcgt gatcctgcca
+      301 acatccagtg gggttctgtc ggcgccgatt acgtcgtcga gtcatctggt gttttcacca
+      361 cggttgacaa gtgagtgctt gccngggccc atccgtgaaa cacgctgaag agnnnntcct
+      421 ctccatcaga gcatcggccc atttgaaagg tggtgctaag aaggtcatca tctccgcgcc
+      481 gtcggcggat gcccctatgt tcgtcgttgg cgttaacctt gacgcatacg actccaaata
+      541 cactgtggta agtatgtttc ncaacgcata tatatnngag tctcacgntt atcgcttgtt
+      601 agatctccaa tgcgtcctgc acgaccaact gcttggcacc tcttgcaaag gtcattaacg
+      661 acaagtttgg catcgtcgag ggcttgatga gcacaatcca cgcgacgact gccacacaaa
+      721 agaccgtcga tggtccctcg aacaaggact ggcgtggtgg acgtgccgtc aacggcaaca
+      781 ttatcccttc ctcaaccggt gctgccaagg ctgttggcaa ggtcattcct gccctgaacg
+      841 gcaaactcac gtacgcagnt cgattattnc ctcttgatct ttctcggcta acattccgcc
+      901 tgtagtggtc ttgccttccg tgtaccgacg aacgatgttt cagttgttga tctcgtggtg
+      961 cgcctcgaga aagaagccac gtacgatgag atcaagcacg cagtcaagga ggccgccgat
+     1021 ggccctctca
+//
+

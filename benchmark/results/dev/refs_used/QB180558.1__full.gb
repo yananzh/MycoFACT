@@ -1,0 +1,61 @@
+LOCUS       QB180558                 574 bp    DNA     linear   PLN 28-OCT-2026
+DEFINITION  Flammulina finlandica isolate PATKA4111 translation elongation
+            factor 1-alpha (tef1) gene, partial cds.
+ACCESSION   QB180558
+VERSION     QB180558.1
+KEYWORDS    .
+SOURCE      Flammulina finlandica
+  ORGANISM  Flammulina finlandica
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Marasmiineae;
+            Physalacriaceae; Flammulina.
+REFERENCE   1  (bases 1 to 574)
+  AUTHORS   Adamson,K., Vester,M. and Kutt,K.
+  TITLE     From Forest to Cultivation: Unravelling Flammulina Species
+            Diversity and Cultivation Potential of Wild Strains from Estonia
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 574)
+  AUTHORS   Adamson,K., Vester,M. and Kutt,K.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (15-OCT-2026) Institute of Forestry and Engineering,
+            Estonian University of Life Sciences, F. R. Kreutzwaldi 5, Tartu
+            51006, Estonia
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..574
+                     /organism="Flammulina finlandica"
+                     /mol_type="genomic DNA"
+                     /isolate="PATKA4111"
+                     /host="Salix sp."
+                     /db_xref="taxon:2060914"
+                     /geo_loc_name="Estonia"
+                     /collection_date="20-Oct-2022"
+                     /collected_by="K. Adamson"
+     gene            <1..>574
+                     /gene="tef1"
+     mRNA            join(<1..192,242..378,428..>574)
+                     /gene="tef1"
+                     /product="translation elongation factor 1-alpha"
+     CDS             join(<1..192,242..378,428..>574)
+                     /gene="tef1"
+                     /codon_start=1
+                     /product="translation elongation factor 1-alpha"
+                     /protein_id="YHC43282.1"
+                     /translation="RDFIKNMITGTSQADCAILIIAGGTGEFEAGISKDGQTREHALL
+                     AFTLGVRQLIVAVNKMDTTKWSEDRFNEIIKETSTFIKKVGYNPKNVAFVPISGWHGD
+                     NMLEESANMPWYKGWTKETKSGVTKGKTLLDAIDAIEPPVRPHDKPLRLPLQDVYK"
+ORIGIN      
+        1 cgtgatttta tcaaaaacat gatcactgga acctcccagg ctgattgtgc tatcctcatc
+       61 atcgccggtg gtactggtga gttcgaggct ggtatctcca aggatggtca gactcgcgag
+      121 cacgctctcc ttgccttcac tctcggtgtc aggcagctaa tcgtcgctgt caacaagatg
+      181 gacaccacca aggttcgttt tcttcccacc ataggaaaat ttcgtctgac aaattgcgca
+      241 gtggagcgaa gatcgtttca acgaaattat caaggagacc tctacgttca tcaagaaggt
+      301 cggctacaac cccaagaacg ttgccttcgt ccccatctca ggatggcacg gagacaacat
+      361 gttggaggag tccgccaagt acgtataaac ccagcgccac agttactccg gtctcattat
+      421 tttttagcat gccctggtac aagggttgga ccaaggagac caagtctggt gtcaccaagg
+      481 gcaagaccct cctcgatgcc attgatgcca ttgagccccc cgtccgtccc catgacaagc
+      541 ccctgcgtct tcctctccag gatgtctaca agat
+//
+

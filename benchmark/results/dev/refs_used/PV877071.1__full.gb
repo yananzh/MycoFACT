@@ -1,0 +1,56 @@
+LOCUS       PV877071                 537 bp    DNA     linear   PLN 04-FEB-2026
+DEFINITION  Aspergillus hebeiensis strain JJJ40-12 calmodulin (CaM) gene,
+            partial cds.
+ACCESSION   PV877071
+VERSION     PV877071.1
+KEYWORDS    .
+SOURCE      Aspergillus hebeiensis
+  ORGANISM  Aspergillus hebeiensis
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Eurotiomycetes; Eurotiomycetidae; Eurotiales; Aspergillaceae;
+            Aspergillus.
+REFERENCE   1  (bases 1 to 537)
+  AUTHORS   Peng,L.-Y., Zhuang,W.-Y. and Wang,X.-C.
+  TITLE     New species of Aspergillus in sections Cavernicolarum and Nigri
+            from terrestrial ecosystems of China (Eurotiales, Aspergillaceae)
+  JOURNAL   MycoKeys 124, 275-290 (2025)
+   PUBMED   41230498
+REFERENCE   2  (bases 1 to 537)
+  AUTHORS   Wang,X.-C.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (04-JUL-2025) State Key Laboratory of Mycology, Institute
+            of Microbiology, Chinese Academy of Sciences, No. 1 Beichen West
+            Road, Beijing, Beijing 100101, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..537
+                     /organism="Aspergillus hebeiensis"
+                     /mol_type="genomic DNA"
+                     /strain="JJJ40-12"
+                     /db_xref="taxon:3447739"
+     gene            <1..>537
+                     /gene="CaM"
+     mRNA            join(<1..15,102..117,222..347,414..>537)
+                     /gene="CaM"
+                     /product="calmodulin"
+     CDS             join(<1..15,102..117,222..347,414..>537)
+                     /gene="CaM"
+                     /codon_start=1
+                     /product="calmodulin"
+                     /protein_id="YCR05656.1"
+                     /translation="AFSLFDKDGDGQITTKELGTVMRSLGQNPSESELQDMINEVDAD
+                     NNGTIDFPEFLTMMARKMKDTDSEEEIREAFKVFDRDNNGFISAAELRHV"
+ORIGIN      
+        1 gccttctccc tgtttgtaag tagcgcttgg tttccatcaa tgtccgatac gagtcgcttt
+       61 ttgggaactc cttatttacc tatattttcc gctcccaaca ggacaaggat ggtgatggtt
+      121 agtgcagcct cttttccacg accggatcgc atacgtctgg ccttgattgc cttatgctct
+      181 ctggtcttac tcaataaccc gatattaacg tgcgcgtcta ggccagatta ccaccaagga
+      241 actcggcact gtgatgcgct cgctcggtca gaacccctcc gagtctgaac ttcaggatat
+      301 gatcaatgaa gtcgacgccg acaacaatgg cacgatcgat ttcccaggta tgcgatatac
+      361 ccaccacttt cagaaggaca atggtattga aacgattgtt gacttctgaa tagagttcct
+      421 cacaatgatg gcgagaaaga tgaaggacac cgattcggag gaggaaatcc gggaggcttt
+      481 caaggttttc gaccgtgaca acaatggctt catctcggct gccgaactac gccacgt
+//
+

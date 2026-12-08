@@ -1,0 +1,69 @@
+LOCUS       OQ944698                 808 bp    DNA     linear   PLN 29-JUL-2023
+DEFINITION  Clonostachys rhizophaga culture CBS:100494 translation elongation
+            factor 1-alpha (tef1) gene, partial cds.
+ACCESSION   OQ944698
+VERSION     OQ944698.1
+KEYWORDS    .
+SOURCE      Clonostachys rhizophaga
+  ORGANISM  Clonostachys rhizophaga
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Hypocreomycetidae; Hypocreales; Bionectriaceae;
+            Clonostachys.
+REFERENCE   1  (bases 1 to 808)
+  AUTHORS   Zhao,L., Groenewald,J.Z., Hernandez-Restrepo,M., Schroers,H.-J. and
+            Crous,P.W.
+  TITLE     Revising Clonostachys and allied genera in Bionectriaceae
+  JOURNAL   Stud Mycol 105 (1), 204-265 (2023)
+  REMARK    DOI: 10.3114/sim.2023.105.03
+REFERENCE   2  (bases 1 to 808)
+  AUTHORS   Zhao,L., Groenewald,J.Z., Hernandez Restrepo,M., Schroers,H.-J. and
+            Crous,P.W.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (08-MAY-2023) Evolutionary Phytopathology, Westerdijk
+            Fungal Biodiversity Institute, Uppsalalaan 8, Utrecht 3584 CT,
+            Netherlands
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..808
+                     /organism="Clonostachys rhizophaga"
+                     /mol_type="genomic DNA"
+                     /isolation_source="wheat"
+                     /culture_collection="CBS:100494"
+                     /db_xref="taxon:160324"
+                     /geo_loc_name="Australia"
+                     /collected_by="S.-L. Leong"
+     gene            <1..>808
+                     /gene="tef1"
+     mRNA            <1..>808
+                     /gene="tef1"
+                     /product="translation elongation factor 1-alpha"
+     CDS             <1..>808
+                     /gene="tef1"
+                     /note="TEF1"
+                     /codon_start=1
+                     /product="translation elongation factor 1-alpha"
+                     /protein_id="WKU85049.1"
+                     /translation="SKDGQTREHALLAYTLGVKQLIVAINKMDTTQWSEARFQEIIKE
+                     TSSFIKKVGYNPKTVAFVPISGFHGDNMLSPSTNAPWYKGWEKETKAGKSSGKTLLEA
+                     IDSIEPPKRPLDKPLRLPLQDVYKIGGIGTVPVGRIETGVLKPGMVVTFAPSNVTTEV
+                     KSVEMHHEQLTEGVPGDNVGFNVKNVSVKDIRRGNVASDSKNDPAQGAASFNAQVIVL
+                     NHPGQVGAGYAPVLDCHTAHIACKFSELLEKIDRRTGKATEANPKFIKSGD"
+ORIGIN      
+        1 tccaaggatg gccagacccg tgagcacgct cttctcgcct acaccctggg tgtcaagcag
+       61 ctcattgttg ccatcaacaa gatggacacc acccagtggt ctgaggctcg tttccaggaa
+      121 atcatcaagg agacttcctc tttcatcaag aaggttggct acaaccccaa gaccgttgcc
+      181 ttcgtcccca tctccggttt ccacggtgac aacatgctgt ccccctccac caacgccccc
+      241 tggtacaagg gttgggagaa ggagaccaag gctggcaagt cctccggcaa gaccctcctc
+      301 gaggccattg actccattga gccccccaag cgtcctcttg acaagcccct ccgtcttccc
+      361 ctccaggatg tctacaagat cggtggtatt ggcacagtac ccgtcggccg tatcgagact
+      421 ggtgtcctca agcccggtat ggtcgttacc ttcgctcctt ccaacgtcac cactgaagtc
+      481 aagtccgttg agatgcacca cgagcagctc accgagggtg tccccggtga caacgttggt
+      541 ttcaacgtga agaacgtttc cgtcaaggat atccgccgtg gtaacgtcgc ttccgactcc
+      601 aagaacgacc ctgcccaggg tgccgcttct ttcaacgccc aggtcattgt cctcaaccac
+      661 cctggacagg tcggtgctgg ttacgctccc gtccttgatt gccacactgc ccacattgct
+      721 tgcaagttct ccgagcttct cgagaagatc gaccgccgaa ctggtaaggc tactgaggcc
+      781 aaccccaagt tcatcaagtc tggtgact
+//
+

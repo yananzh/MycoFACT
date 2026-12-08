@@ -1,0 +1,61 @@
+LOCUS       PQ634984                 655 bp    DNA     linear   PLN 09-MAR-2025
+DEFINITION  Leucoagaricus subnivalis voucher ZRL20232605 RNA polymerase second
+            largest subunit (rpb2) gene, partial cds.
+ACCESSION   PQ634984
+VERSION     PQ634984.1
+KEYWORDS    .
+SOURCE      Leucoagaricus subnivalis
+  ORGANISM  Leucoagaricus subnivalis
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Leucoagaricus.
+REFERENCE   1  (bases 1 to 655)
+  AUTHORS   Li,J.-X., Cao,B., He,M.-Q., Zhu,X.-Y., Liu,D.-M. and Zhao,R.-L.
+  TITLE     Ten new species of Leucoagaricus and Leucocoprinus from Beijing:
+            Revealing rich diversity in temperate regions
+  JOURNAL   Mycology, 1-31 (2025)
+  REMARK    DOI: 10.1080/21501203.2025.2457330
+REFERENCE   2  (bases 1 to 655)
+  AUTHORS   Li,J.-X.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (19-NOV-2024) Chinese Academy of Sciences, State Key
+            Laboratory of Mycology, Institute of Microbiology, 13, Beijing,
+            Beijing 100020, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..655
+                     /organism="Leucoagaricus subnivalis"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="ZRL20232605"
+                     /db_xref="taxon:3381476"
+                     /geo_loc_name="China"
+     gene            <1..>655
+                     /gene="rpb2"
+     mRNA            <1..>655
+                     /gene="rpb2"
+                     /product="RNA polymerase second largest subunit"
+     CDS             <1..>655
+                     /gene="rpb2"
+                     /codon_start=3
+                     /product="RNA polymerase second largest subunit"
+                     /protein_id="XPK61016.1"
+                     /translation="ALMSCISVGSYSAPVIEFLEEWGLESLEENAHSTSPCTKVFVNG
+                     VWMGVHRDPANLVKTIKKLRRKDDISPEVSVVRDIREKELRIYTDAGRVCRPLFIVEN
+                     QQLLLQKKHIRWLNSGSDDEGNEYKWEQMIKGGVIELLDAEEEETVMISMTPEDLENS
+                     RLQAAGVDPHANDGDFDPAARLKAGTHAHTWTHCEIHPSMILGICASIIPFPDHNQV"
+ORIGIN      
+        1 tagcgctcat gtcatgtata tctgttggct catactctgc cccagttatc gagttcctgg
+       61 aggagtgggg tctcgaatcg cttgaagaga atgcgcactc aacgtcaccg tgcaccaagg
+      121 ttttcgtcaa tggtgtctgg atgggtgtcc accgcgaccc agctaacctt gtcaagacga
+      181 ttaaaaagct gagacgaaag gacgatatta gtccagaagt ttcagttgtt cgtgacattc
+      241 gagaaaaaga gctgaggata tatacggatg caggccgcgt gtgtcgccca ctctttattg
+      301 tcgaaaacca acagttgctt cttcagaaga agcacattcg ttggttgaac agcggctctg
+      361 acgacgaagg gaacgagtac aaatgggagc agatgatcaa gggtggtgta atcgagctgt
+      421 tagatgctga ggaagaggag accgtcatga tatctatgac acctgaggat ttggagaact
+      481 cacgactgca agcggctgga gttgatccac acgcaaacga tggtgacttt gatcctgcag
+      541 cacgcctcaa agccggcacg cacgctcata cctggacaca ttgtgagatt catcccagta
+      601 tgattctcgg catttgtgca agtattattc ctttccctga ccataatcaa gtgag
+//
+

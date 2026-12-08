@@ -1,0 +1,10 @@
+Truth (CDS): +(cs=1):<1..>636
+Tool  (CDS): +(cs=1):<1..>639
+
+Truth boundaries:
+  part 1 start 1: |TGTATATCCGTTGGCTCATA
+  part 1 end   636: CCTTTCCCTGACCATAATCA|AGTG
+
+Tool boundaries:
+  part 1 start 1: |TGTATATCCGTTGGCTCATA
+  part 1 end   639: TTCCCTGACCATAATCAAGT|G

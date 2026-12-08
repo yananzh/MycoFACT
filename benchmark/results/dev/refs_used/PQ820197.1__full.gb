@@ -1,0 +1,52 @@
+LOCUS       PQ820197                 435 bp    DNA     linear   PLN 01-DEC-2026
+DEFINITION  Calocera tibetica voucher Dai 20171 translation elongation factor
+            1-alpha (tef1) gene, partial cds.
+ACCESSION   PQ820197
+VERSION     PQ820197.1
+KEYWORDS    .
+SOURCE      Calocera tibetica
+  ORGANISM  Calocera tibetica
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Dacrymycetes; Dacrymycetales; Dacrymycetaceae; Calocera.
+REFERENCE   1  (bases 1 to 435)
+  AUTHORS   Guan,Q.-x., Wu,F. and Dai,Y.-C.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (29-DEC-2024) Beijing Forestry University, School of
+            Ecology and Nature Conservation, Haidian District, Beijing 100083,
+            China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..435
+                     /organism="Calocera tibetica"
+                     /mol_type="genomic DNA"
+                     /isolation_source="fruitbody"
+                     /specimen_voucher="Dai 20171"
+                     /type_material="holotype of Calocera tibetica"
+                     /db_xref="taxon:2806640"
+                     /geo_loc_name="China"
+     gene            <1..>435
+                     /gene="tef1"
+     mRNA            <1..>435
+                     /gene="tef1"
+                     /product="translation elongation factor 1-alpha"
+     CDS             <1..>435
+                     /gene="tef1"
+                     /codon_start=3
+                     /product="translation elongation factor 1-alpha"
+                     /protein_id="XLZ14662.1"
+                     /translation="AILIIAAGTGEFEAGISKDGQTREHALLAFTLGVRQLIVAVNKM
+                     DTTKWSESRFEEIIKETSTFIKKVGYNPKSVPFVPISGWHGDNMLEESPNMPWFKGWT
+                     KETKAGVTKGKTLLDAIDAIDPPSRPSDKPLRLPLQDVYKIG"
+ORIGIN      
+        1 gcgctattct catcatcgct gccggtactg gtgagttcga ggccggtatc tccaaggatg
+       61 gccagactcg cgagcacgcc ctcctcgcct tcaccctcgg tgtccgtcag ctcatcgtcg
+      121 ccgtcaacaa gatggatacc accaagtggt ccgagtcccg tttcgaggaa atcatcaagg
+      181 agacctccac cttcatcaag aaggtcggct acaaccccaa gtccgttccc ttcgttccca
+      241 tctccggctg gcacggcgac aacatgcttg aggagtcccc caacatgccg tggttcaagg
+      301 gctggaccaa ggagaccaag gccggtgtca ctaagggcaa gaccctgctc gatgccattg
+      361 atgccattga ccccccttcc cgtccttccg acaagcccct ccgtctcccc ctccaggatg
+      421 tctacaagat cggtg
+//
+

@@ -1,0 +1,60 @@
+LOCUS       OM650255                1346 bp    DNA     linear   PLN 08-NOV-2022
+DEFINITION  Micropsalliota globocystis voucher HFJAU1518 large subunit
+            ribosomal RNA gene, partial sequence.
+ACCESSION   OM650255
+VERSION     OM650255.1
+KEYWORDS    .
+SOURCE      Micropsalliota globocystis
+  ORGANISM  Micropsalliota globocystis
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Micropsalliota.
+REFERENCE   1  (bases 1 to 1346)
+  AUTHORS   Yan,J.-Q., Zeng,Z.-H., Hu,Y.-P., Ke,B.-R., Zeng,H. and Wang,S.-N.
+  TITLE     Taxonomy and multi-gene phylogeny of Micropsalliota (Agaricales,
+            Agaricaceae) with description of six new species from China
+  JOURNAL   Front Microbiol 13, 1011794 (2022)
+REFERENCE   2  (bases 1 to 1346)
+  AUTHORS   Yan,J.-Q.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (09-FEB-2022) Jiangxi Agricultural University, Jiangxi
+            Key Laboratory for Conservation and Utilization of Fungal
+            Resources, Zhimindadao 1101, Nanchang, Jiangxi 330045, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..1346
+                     /organism="Micropsalliota globocystis"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="HFJAU1518"
+                     /db_xref="taxon:879640"
+                     /geo_loc_name="China"
+     rRNA            <1..>1346
+                     /product="large subunit ribosomal RNA"
+ORIGIN      
+        1 cccctagtaa ctgcgagtga agcgggaaaa gctcaaattt aaaatctggc ggtctttggc
+       61 cgtccgagtt gtaatctaga gaagtaatgc ccgtgctgga ccgtatacaa gtctcctggg
+      121 atggagcatc atagagggtg agaatcccgt ctctgatacg gactaccagt gcattgtggt
+      181 atgctctcaa cgagtcgagt tgtttgggaa tgcagctcaa aatgggtggt aaattccatc
+      241 taaagctaaa tattggcgag agaccgatag cgaacaagta ccgtgaggga aagatgaaaa
+      301 gaactttgga aagagagtta aacagtacgt gaaattgctg aaagggaaac gcttgaagtc
+      361 agtcgcgtct gctgggaatc agccttgctt ttgcgtggtg tacttcctag tttgacgggt
+      421 cagcatcaat tttgaccgct ggaaaaaggt gagaggaatg tggcagctcc ggctgtgtta
+      481 tagcctctta ttgtatacag cggttgggat tgaggaacgc agcacgccga aaggccgggt
+      541 cttcggacta cgttcgtgct taggatgctg gcataatggc tttaagcgac ccgtcttgaa
+      601 acacggacca aggagtctaa catgcctgcg agtgtttggg tggaaaactc gagcgcgtaa
+      661 tgaaagtgaa agttgagatc cctgtcgtgg ggagcatcga cgcccggacc agaacttttg
+      721 ggacggatcc gcggtagagc atgtatgttg ggacccgaaa gatggtgaac tatgcctgaa
+      781 tagggtgaag ccagaggaaa ctctggtgga ggctcgtagc ggttctgacg tgcaaatcga
+      841 tcgtcaaatt tgggtatagg ggcgaaagac taatcgaacc atctagtagc tggttcctgc
+      901 cgaagtttcc ctcaggatag cagaaactca tatcagattt atgtggtaaa gcgaatgatt
+      961 agaggccttg gggttgaaac aaccttaacc tattctcaaa ctttaaatat gtaagaacga
+     1021 gccgtttctt gattgaaccg ctcggtgaat gagagtttct agtgggccat ttttggtaag
+     1081 cagaactggc gatgcgggat gaaccgaacg cgaggttaag gtgccggaat tcacgctcat
+     1141 cagacaccac aaaaggtgtt agttcatcta gacagcagga cggtggccat ggaagtcgga
+     1201 acccgctaag gagtgtgtaa caactcacct gccgaatgaa ctagccctga aaatggatgg
+     1261 cgcttaagcg tgatacccat acctcgccgt cagcgttgaa gtgacgcgtt gacgagtagg
+     1321 caggcgtgga ggtcagtgaa gaagcc
+//
+

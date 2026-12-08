@@ -1,0 +1,56 @@
+LOCUS       KU978065                 682 bp    DNA     linear   PLN 10-MAR-2017
+DEFINITION  Fungal sp. voucher ARIZ:PS1080 internal transcribed spacer 2 and
+            28S ribosomal RNA gene, partial sequence.
+ACCESSION   KU978065
+VERSION     KU978065.1
+KEYWORDS    .
+SOURCE      fungal sp.
+  ORGANISM  fungal sp.
+            Eukaryota; Fungi.
+REFERENCE   1  (bases 1 to 682)
+  AUTHORS   Shaffer,J.P., Sarmiento,C., Zalamea,P.-C., Gallery,R.E.,
+            Davis,A.S., Baltrus,D.A. and Arnold,A.E.
+  TITLE     Diversity, specificity, and phylogenetic relationships of
+            endohyphal bacteria in fungi that inhabit tropical seeds and leaves
+  JOURNAL   Front Ecol Evol 4, 116 (2016)
+REFERENCE   2  (bases 1 to 682)
+  AUTHORS   Sarmiento,C., Zalamea,P.-C., Dalling,J.W., Davis,A.S., Stump,S.M.
+            and Arnold,A.E.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (17-MAR-2016) Plant Sciences, University of Arizona, 1140
+            E. South Campus Drive, Forbes 303, Tucson, AZ 85721, USA
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: Sequencher v. 5.1
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..682
+                     /organism="fungal sp."
+                     /mol_type="genomic DNA"
+                     /isolation_source="surface-sterilized, ungerminated,
+                     asymptomatic seed of a neotropical pioneer tree following
+                     seed incubation in forest soil"
+                     /host="Annona spraguei"
+                     /specimen_voucher="ARIZ:PS1080"
+                     /db_xref="taxon:1709941"
+                     /geo_loc_name="Panama: Barro Colorado Island"
+                     /lat_lon="9.16667 N 79.85 W"
+                     /note="host seed viable:no"
+     misc_RNA        <1..>682
+                     /note="contains internal transcribed spacer 2 and 28S
+                     ribosomal RNA"
+ORIGIN      
+        1 tacagtggcg gtcccgccgc agcttccatt gcgtagtagc taacacctcg caactggaga
+       61 gcggcgcggc cacgccgtaa aacacccaac ttctgaatgt tgacctcgaa tcaggtagga
+      121 atacccgctg aacttaagca tatcaataag cggaggaaaa gaaaccaaca gggattgccc
+      181 cagtaacggc gagtgaagcg gcaacagctc aaatttgaaa tctggctctc gggcccgagt
+      241 tgtaatttgt agaggatgct tttggtgagg tgccttccga gttccctgga acgggacgcc
+      301 atagagggtg agagccccgt ctggttggac accgatcctc tgtaaagctc cttcgacgag
+      361 tcgagtagtt tgggaatgct gctctaaatg ggaggtatat gtcttctaaa gctaaatacc
+      421 ggccagagac cgatagcgca caagtagagt gatcgaaaga tgaaaagaac tttgaaaaga
+      481 gagttaaaca gtacgtgaaa ttgttgaaag ggaagcgctt gtgaccagac ttgggcttgg
+      541 ttgatcatcc ggggttctcc ccggtgcact cttccggcyc aggccagcat cagttcgccc
+      601 tgggggayaa aggcttcggg aatgtggctc tctccgggga gtgttatagc ccgttgcgta
+      661 ataccctgtg gcggactgag gt
+//
+

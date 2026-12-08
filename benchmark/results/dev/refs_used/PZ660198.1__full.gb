@@ -1,0 +1,44 @@
+LOCUS       PZ660198                 401 bp    DNA     linear   PLN 06-OCT-2026
+DEFINITION  Cytospora translucens isolate 2_15 TUB2 gene, partial cds.
+ACCESSION   PZ660198
+VERSION     PZ660198.1
+KEYWORDS    .
+SOURCE      Cytospora translucens (Valsa translucens)
+  ORGANISM  Cytospora translucens
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Sordariomycetidae; Diaporthales; Cytosporaceae;
+            Cytospora.
+REFERENCE   1  (bases 1 to 401)
+  AUTHORS   Jiao,N. and Wang,J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (07-JUL-2026) Institute of Microbiology, Institute of
+            Microbiology, Qinghuadonglu, Beijing 100083, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..401
+                     /organism="Cytospora translucens"
+                     /mol_type="genomic DNA"
+                     /isolate="2_15"
+                     /db_xref="taxon:448053"
+                     /geo_loc_name="China"
+                     /collection_date="2023"
+     mRNA            join(<98..139,208..262,344..>401)
+                     /product="TUB2"
+     CDS             join(<98..139,208..262,344..>401)
+                     /codon_start=2
+                     /product="TUB2"
+                     /protein_id="YGY25257.1"
+                     /translation="QTISGEHGLDSNGVYNGTSELQLERMNVYFNEASGNKYVPRAVL
+                     IDLEPGT"
+ORIGIN      
+        1 ggtgctgctt tctggtgcgt accagccttc gaccacggca gcaaacgatg aacgacaatg
+       61 ataatgtcga aggattcaaa ctgacctcga tcaacaggca aaccatctct ggcgagcacg
+      121 gtctcgacag caatggagtg tacgtatatg cttctgacct cgtctttcgc cctggcccaa
+      181 aatctgtact gaccgaccat cgcgcagtta caacggtact tctgagctcc agctggagcg
+      241 catgaacgtc tacttcaacg aggttcgtca atccgacaca agccaatatc cgagctgtca
+      301 ccgccaccgt cttcttcggg tttattgacg cgctttcttc caggcttccg gcaacaagta
+      361 tgttcctcgc gctgtcctca tcgatctcga gcccggtacc a
+//
+

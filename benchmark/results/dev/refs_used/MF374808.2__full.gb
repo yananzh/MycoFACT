@@ -1,0 +1,83 @@
+LOCUS       MF374808                1072 bp    DNA     linear   PLN 17-APR-2018
+DEFINITION  Trichoderma fujianense RNA polymerase subunit II (rpb2) gene,
+            partial cds.
+ACCESSION   MF374808
+VERSION     MF374808.2
+KEYWORDS    .
+SOURCE      Trichoderma fujianense
+  ORGANISM  Trichoderma fujianense
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Hypocreomycetidae; Hypocreales; Hypocreaceae;
+            Trichoderma.
+REFERENCE   1  (bases 1 to 1072)
+  AUTHORS   Zhu,Z.-X., Xu,H.-X., Zhuang,W.-Y. and Li,Y.
+  TITLE     Two new green-spored species of Trichoderma (Sordariomycetes,
+            Ascomycota) and their phylogenetic positions
+  JOURNAL   MycoKeys 26, 61-75 (2017)
+REFERENCE   2  (bases 1 to 1072)
+  AUTHORS   Zhu,Z.X. and Li,Y.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (21-JUN-2017) Engineering Research Center of Chinese
+            Ministry of Education for Edible and Medicinal Fungi, Jilin
+            Agricultural University, No. 2888 Xincheng Street, Changchun, Jilin
+            130118, China
+REFERENCE   3  (bases 1 to 1072)
+  AUTHORS   Zhu,Z.X. and Li,Y.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (17-APR-2018) Engineering Research Center of Chinese
+            Ministry of Education for Edible and Medicinal Fungi, Jilin
+            Agricultural University, No. 2888 Xincheng Street, Changchun, Jilin
+            130118, China
+  REMARK    Sequence update by submitter
+COMMENT     On Apr 17, 2018 this sequence version replaced MF374808.1.
+            
+            ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..1072
+                     /organism="Trichoderma fujianense"
+                     /mol_type="genomic DNA"
+                     /strain="230"
+                     /culture_collection="HMJAU:34830"
+                     /type_material="holotype of Trichoderma fujianense"
+                     /db_xref="taxon:2056693"
+                     /geo_loc_name="China"
+     gene            <1..>1072
+                     /gene="rpb2"
+     mRNA            <1..>1072
+                     /gene="rpb2"
+                     /product="RNA polymerase subunit II"
+     CDS             <1..>1072
+                     /gene="rpb2"
+                     /codon_start=1
+                     /product="RNA polymerase subunit II"
+                     /protein_id="ATY70162.1"
+                     /translation="LFRGIMRRMNTELANYLRRCVEGNRHFNLAVGIKPGTLSNGLKY
+                     SLATGNWGDQKKAMSSTAGVSQVLNRYTFASTLSHLRRTNTPIGRDGKLAKPRQLHNT
+                     HWGLVCPAETPEGQACGLVKNLSLMCYVSVGSPSEPLIEFMINRGMEVVEEYEPLRYP
+                     HATKIFVNGVWVGVHQDPKHLVNQVLDTRRKSYLQYEVSLVREIRDQEFKIFSDAGRV
+                     MRPVFTVQQEDDPETGINKGHLVLTKELVNRLAKEQAEPPEDPSMKIGWEGLIRAGAV
+                     EYLDAEEEETSMICMTPEDLELYRLQKAGISTEEDMGDDPNKRLKTKTNPTTHMYTHC
+                     EIHPSMILGICASIIPFPDHNQV"
+ORIGIN      
+        1 ctgttccgtg gcatcatgcg aaggatgaac accgagctgg ccaactatct gagacgatgc
+       61 gttgaaggca accgacactt caaccttgct gttggtatca agcctggcac gctttcaaac
+      121 ggactgaagt actcgcttgc caccggaaac tggggtgatc agaagaaagc catgagttca
+      181 actgccggtg tgtcccaggt gcttaaccgt tacacatttg cttcgaccct ttcacatttg
+      241 cgtcgtacca acacacccat tggaagagat ggtaagctgg cgaagcctcg gcagcttcac
+      301 aacacgcatt ggggcttggt ctgcccagcc gagacacccg aaggacaagc ttgtggtctg
+      361 gtcaaaaatc tgtcgttgat gtgttacgtc agtgtcggtt ccccctccga acctctgatc
+      421 gagttcatga tcaaccgagg tatggaggtc gtcgaagagt acgagccact gcgatatccc
+      481 cacgccacca agatttttgt aaacggtgtc tgggtcggag ttcaccaaga tcctaagcac
+      541 ctggtgaacc aggttctgga cactcgccgc aagtcttatt tgcagtacga agtctctctc
+      601 gttagagaaa ttcgagacca ggaattcaaa atcttttccg acgcaggtcg tgtcatgcgg
+      661 cctgtattta cagttcagca ggaagatgac cctgaaacgg gtatcaacaa gggtcatctg
+      721 gtattgacta aagaactcgt caacagacta gccaaagagc aggccgaacc cccagaggac
+      781 ccaagcatga agattggatg ggaggggttg atcagggctg gtgcggttga atatctcgac
+      841 gccgaggaag aggagacgtc gatgatttgc atgacaccag aagatcttga gctctatcgt
+      901 cttcagaaag ccggtatttc tacggaagag gacatgggag atgatccgaa taagcgacta
+      961 aagacaaaga ccaacccaac aactcacatg tacactcatt gtgaaattca cccaagcatg
+     1021 attttgggca tttgcgccag tattattcct ttccccgatc acaatcaggt at
+//
+

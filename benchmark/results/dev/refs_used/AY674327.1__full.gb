@@ -1,0 +1,48 @@
+LOCUS       AY674327                 435 bp    DNA     linear   PLN 26-JUL-2016
+DEFINITION  Penicillium albocoremium strain CBS 109582 beta tubulin gene,
+            partial cds.
+ACCESSION   AY674327
+VERSION     AY674327.1
+KEYWORDS    .
+SOURCE      Penicillium albocoremium
+  ORGANISM  Penicillium albocoremium
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Eurotiomycetes; Eurotiomycetidae; Eurotiales; Aspergillaceae;
+            Penicillium.
+REFERENCE   1  (bases 1 to 435)
+  AUTHORS   Samson,R.A., Seifert,K.A., Kuijpers,A.F.A., Houbraken,J.A.M.P. and
+            Frisvad,J.C.
+  TITLE     Phylogenetic analysis of Penicillium subgenus Penicillium using
+            partial b-tubulin sequences
+  JOURNAL   Stud. Mycol. 49, 175-200 (2004)
+REFERENCE   2  (bases 1 to 435)
+  AUTHORS   Samson,R.A., Seifert,K.A., Kuijpers,A.F.A., Houbraken,J.A.M.P. and
+            Frisvad,J.C.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (01-JUL-2004) Applied Research, CBS (Centraalbureau voor
+            Schimmelcultures), P.O. Box 85167, Utrecht 3584 CT, The Netherlands
+FEATURES             Location/Qualifiers
+     source          1..435
+                     /organism="Penicillium albocoremium"
+                     /mol_type="genomic DNA"
+                     /strain="CBS 109582"
+                     /db_xref="taxon:74831"
+     mRNA            join(<1..2,69..110,168..222,292..>435)
+                     /product="beta tubulin"
+     CDS             join(<1..2,69..110,168..222,292..>435)
+                     /codon_start=1
+                     /product="beta tubulin"
+                     /protein_id="AAU95112.1"
+                     /translation="WQTISGEHGLDGNGQYNGTSDLQLERMNVYFNHASGDKYVPRAV
+                     LVDLEPGTMDAVRSGPFGKLFRPDNFVFGQSGAGNNW"
+ORIGIN      
+        1 tggtaagtgc cgagcttttt tttttttcgc gttgggtatc aattgacagg ttactaactg
+       61 gattacaggc aaaccatctc tggcgagcac ggtctcgatg gcaatggaca gtaagtttta
+      121 actgtgatgg gagtttccgg tggatcacac gtctgatatc ttgctaggta caatggtacc
+      181 tccgacctcc agctcgagcg tatgaacgtc tacttcaacc atgtgagtcc aatgactgga
+      241 aaccgaataa tcgtgcatca tctgatcgga tgtttttctt tgataatcta ggccagcggt
+      301 gacaagtacg ttccccgtgc cgttctcgtc gatttggagc ccggtaccat ggacgctgtc
+      361 cgctccggtc ccttcggcaa gcttttccgc cccgacaact tcgttttcgg tcagtccggt
+      421 gctggtaaca actgg
+//
+

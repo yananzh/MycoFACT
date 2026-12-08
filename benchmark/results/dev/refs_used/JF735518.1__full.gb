@@ -1,0 +1,62 @@
+LOCUS       JF735518                 519 bp    DNA     linear   PLN 05-NOV-2012
+DEFINITION  Ilyonectria robusta strain CBS 308.35 histone H3 gene, partial cds.
+ACCESSION   JF735518
+VERSION     JF735518.1
+KEYWORDS    .
+SOURCE      Ilyonectria robusta
+  ORGANISM  Ilyonectria robusta
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Hypocreomycetidae; Hypocreales; Nectriaceae;
+            Ilyonectria.
+REFERENCE   1  (bases 1 to 519)
+  AUTHORS   Cabral,A., Rego,C., Nascimento,T., Oliveira,H., Groenewald,J.Z. and
+            Crous,P.W.
+  TITLE     Multi-gene analysis and morphology reveal novel Ilyonectria species
+            associated with black foot disease of grapevines
+  JOURNAL   Fungal Biol 116 (1), 62-80 (2012)
+   PUBMED   22208602
+REFERENCE   2  (bases 1 to 519)
+  AUTHORS   Cabral,A., Groenewald,J.Z., Rego,C., Oliveira,H. and Crous,P.W.
+  TITLE     Cylindrocarpon root rot: multi-gene analysis reveals novel species
+            within the Ilyonectria radicicola species complex
+  JOURNAL   Mycol. Prog. 11 (3), 655-688 (2012)
+REFERENCE   3  (bases 1 to 519)
+  AUTHORS   Cabral,A., Groenewald,J.Z., Rego,C., Oliveira,H. and Crous,P.W.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (24-MAR-2011) CEER-Biosystems Engineering, Instituto
+            Superior de Agronomia, Technical University of Lisbon, Tapada da
+            Ajuda, Lisboa 1349-017, Portugal
+FEATURES             Location/Qualifiers
+     source          1..519
+                     /organism="Ilyonectria robusta"
+                     /mol_type="genomic DNA"
+                     /strain="CBS 308.35"
+                     /host="Panax quinquefolium"
+                     /culture_collection="CBS:308.35"
+                     /type_material="type material of Ilyonectria robusta"
+                     /db_xref="taxon:1079257"
+                     /geo_loc_name="Canada: Ontario"
+                     /collected_by="A.A. Hildebrand"
+                     /note="CBS 308.35;
+                     ex-type sequence of Ilyonectria robusta (lectotype)"
+     mRNA            join(<1..49,158..294,353..>519)
+                     /product="histone H3"
+     CDS             join(<1..49,158..294,353..>519)
+                     /codon_start=1
+                     /product="histone H3"
+                     /protein_id="AEN92636.1"
+                     /translation="RSTGGKAPRKQLASKAARKSAPSTGGVKKPHRYKPGTVALREIR
+                     RYQKSTELLIRKLPFQRLVREIAQDFKSDLRFQSSAIGALQESVESYLVSLFEDTNLC
+                     AIHAKRVTIQSKDIQL"
+ORIGIN      
+        1 aggtccactg gtggcaaggc cccccgcaag cagcttgctt ccaaggctgg tgagttctct
+       61 ccgccgccga cctgacttga ccgtcccgcc ttcggctcga cgcgtctcgc aacatcgcgc
+      121 atacccgaca tcattctcac atactaacac cacacagccc gcaagagcgc cccctctacc
+      181 ggtggtgtca agaagcctca ccgctacaag cccggtaccg tcgctctccg tgagattcga
+      241 cgataccaga agtcgaccga gctcctcatc cgcaagctcc ccttccagcg cctggtaagc
+      301 atctctcatt cacgtctcgc atcaaacatc atccctaaca cgctcaacac aggtccgcga
+      361 gattgcccag gacttcaaga gcgaccttcg cttccagtcc tccgccatcg gcgccctcca
+      421 ggagtccgtc gagtcttacc ttgtctccct cttcgaggac accaacctgt gcgccatcca
+      481 cgccaagcgt gtcaccatcc agtccaagga catccagct
+//
+

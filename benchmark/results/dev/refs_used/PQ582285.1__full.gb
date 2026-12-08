@@ -1,0 +1,59 @@
+LOCUS       PQ582285                 543 bp    DNA     linear   PLN 18-DEC-2024
+DEFINITION  Aspergillus flavus strain DTO 494-D1 calmodulin (CaM) gene, partial
+            cds.
+ACCESSION   PQ582285
+VERSION     PQ582285.1
+KEYWORDS    .
+SOURCE      Aspergillus flavus
+  ORGANISM  Aspergillus flavus
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Eurotiomycetes; Eurotiomycetidae; Eurotiales; Aspergillaceae;
+            Aspergillus; Aspergillus subgen. Circumdati.
+REFERENCE   1  (bases 1 to 543)
+  AUTHORS   Rezaei-Matehkolaei,A., Hoseinnejad,A., Kiasat,N., Takesh,A.,
+            Zhou,Y.B. and Houbraken,J.
+  TITLE     Covid-19 associated Aspergillus isolates from Iran
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 543)
+  AUTHORS   Rezaei-Matehkolaei,A., Hoseinnejad,A., Kiasat,N., Takesh,A.,
+            Zhou,Y.B. and Houbraken,J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (10-NOV-2024) Department of Food and Indoor Mycology,
+            Westerdijk Fungal Biodiversity Institute, Uppsalalaan 8, Utrecht
+            3584CT, Netherlands
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..543
+                     /organism="Aspergillus flavus"
+                     /mol_type="genomic DNA"
+                     /strain="DTO 494-D1"
+                     /isolation_source="foot nail"
+                     /db_xref="taxon:5059"
+                     /geo_loc_name="Iran"
+     gene            <1..>543
+                     /gene="CaM"
+     mRNA            join(<1..9,101..116,244..369,426..>543)
+                     /gene="CaM"
+                     /product="calmodulin"
+     CDS             join(<1..9,101..116,244..369,426..>543)
+                     /gene="CaM"
+                     /codon_start=1
+                     /product="calmodulin"
+                     /protein_id="XLM46185.1"
+                     /translation="SLFDKDGDGQITTKELGTVMRSLGQNPSESELQDMINEVDADNN
+                     GTIDFPEFLTMMARKMKDTDSEEEIREAFKVFDRDNNGFISAAELR"
+ORIGIN      
+        1 tccctattcg taagtagtta tcgtcgttcg tgaaaattgg ttttgttagt cgtcatgatt
+       61 tgaacacaag ctgacttggc ttttcttggg tttcctatag gacaaggacg gtgatggtta
+      121 gtacagttta ttttattcat tctcccttca aatgcgatca atatgtttta gccgccataa
+      181 ttttatccag tttctgttcg atcggctgaa gtcttggcat tgatgaattg acttgatatg
+      241 caggccagat caccaccaag gagttgggca ctgtcatgcg gtctctgggc caaaacccct
+      301 ctgagtcgga actccaggac atgattaacg aggttgacgc cgacaacaat ggcaccattg
+      361 acttccctgg tacgagacgg cttccgtacg attcataaat gaaatagctg ttaatgttca
+      421 aatagagttc cttacgatga tggcgagaaa gatgaaggat accgactctg aggaggagat
+      481 ccgggaggct ttcaaggttt tcgaccgcga taacaacggc ttcatctccg ctgccgaatt
+      541 gcg
+//
+

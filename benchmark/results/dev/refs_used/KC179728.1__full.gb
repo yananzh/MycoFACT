@@ -1,0 +1,58 @@
+LOCUS       KC179728                 591 bp    DNA     linear   PLN 15-JUL-2013
+DEFINITION  Flammulina rossica voucher HKAS 57924 elongation factor 1-alpha
+            (ef1) gene, partial cds.
+ACCESSION   KC179728
+VERSION     KC179728.1
+KEYWORDS    .
+SOURCE      Flammulina rossica
+  ORGANISM  Flammulina rossica
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Marasmiineae;
+            Physalacriaceae; Flammulina.
+REFERENCE   1  (bases 1 to 591)
+  AUTHORS   Tang,L., Hao,Y., Cai,Y., Tolgor,B. and Yang,Z.
+  TITLE     Morphological and molecular evidence for a new species of Rhodotus
+            from tropical Yunnan, China
+  JOURNAL   Mycol. Prog. (2013) In press
+REFERENCE   2  (bases 1 to 591)
+  AUTHORS   Tang,L., Yang,Z. and Hao,Y.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (19-NOV-2012) Key Laboratory of Biodiversity and
+            Biogeography, Kunming Institute of Botany, Chinese Academy of
+            Sciences, # 132 Lan Hei Rd., Hei Long Tan, Kunming, Yunnan 650204,
+            P. R. China
+FEATURES             Location/Qualifiers
+     source          1..591
+                     /organism="Flammulina rossica"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="HKAS 57924"
+                     /db_xref="taxon:72157"
+                     /geo_loc_name="China: Changdu County, Sichuang province"
+                     /collection_date="29-Jul-2009"
+     gene            <1..>591
+                     /gene="ef1"
+     mRNA            join(<1..206,253..389,442..>591)
+                     /gene="ef1"
+                     /product="elongation factor 1-alpha"
+     CDS             join(<1..206,253..389,442..>591)
+                     /gene="ef1"
+                     /codon_start=3
+                     /product="elongation factor 1-alpha"
+                     /protein_id="AGQ20765.1"
+                     /translation="APGHRDFIKNMITGTSQADCAILIIAGGTGEFEAGISKDGQTRE
+                     HALLAFTLGVRQLIVAVNKMDTTKQWSEDRSNEIIKETSTFIKKVGYNPKNVAFVPIS
+                     GWHGDNMLEESAMPWYKGWTKETKTGITKGKTLLGAIDAIEPPVRPHDKPLRLPLQDV
+                     YKIG"
+ORIGIN      
+        1 ttgctcctgg tcatcgtgat tttatcaaaa acatgatcac tggaacctcc caggctgatt
+       61 gtgctatcct catcatcgcc ggtggtactg gtgagttcga ggctggtatc tccaaggatg
+      121 gtcagactcg cgagcacgct ctccttgcct tcactctcgg tgtcaggcag ctcatcgtcg
+      181 ctgtcaacaa gatggacacc accaaggttc gtttttatcc caccatagga aaacttcatc
+      241 tgacaaattg cgcagtggag cgaagaccga tccaacgaaa ttatcaagga gacctctacg
+      301 ttcatcaaga aggtcggcta caaccccaag aacgttgcct tcgtccccat ctctggatgg
+      361 cacggagaca acatgttgga ggagtccgcc aagtacgtat acatccagcg ccacaactat
+      421 tacgatctca ttctctttca gcatgccctg gtataagggt tggaccaagg agaccaagac
+      481 tggtatcacc aagggcaaga ccctcctcgg tgccattgac gccattgagc cccccgtccg
+      541 tccccatgac aagcccctcc gtcttcctct ccaggacgtc tacaagatcg g
+//
+

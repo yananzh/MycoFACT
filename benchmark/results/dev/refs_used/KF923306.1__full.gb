@@ -1,0 +1,71 @@
+LOCUS       KF923306                1072 bp    DNA     linear   PLN 13-AUG-2015
+DEFINITION  Trichoderma aureoviride voucher HMAS 266607 RNA polymerase subunit
+            II (RPB2) gene, partial cds.
+ACCESSION   KF923306
+VERSION     KF923306.1
+KEYWORDS    .
+SOURCE      Trichoderma aureoviride
+  ORGANISM  Trichoderma aureoviride
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Hypocreomycetidae; Hypocreales; Hypocreaceae;
+            Trichoderma.
+REFERENCE   1  (bases 1 to 1072)
+  AUTHORS   Zhu,Z.X. and Zhuang,W.Y.
+  TITLE     Trichoderma (Hypocrea) species with green ascospores from China
+  JOURNAL   Persoonia 34, 113-129 (2015)
+   PUBMED   26240449
+REFERENCE   2  (bases 1 to 1072)
+  AUTHORS   Zhu,Z.X. and Zhuang,W.Y.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (02-DEC-2013) State Key Laboratory of Mycology, Institute
+            of Microbiology, Chinese Academy of Sciences, No. 1 Beichenxi Road,
+            Chaoyang District, Beijing 100101, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..1072
+                     /organism="Trichoderma aureoviride"
+                     /mol_type="genomic DNA"
+                     /isolate="7613"
+                     /specimen_voucher="HMAS 266607"
+                     /db_xref="taxon:64502"
+                     /geo_loc_name="China"
+     gene            <1..>1072
+                     /gene="RPB2"
+     mRNA            <1..>1072
+                     /gene="RPB2"
+                     /product="RNA polymerase subunit II"
+     CDS             <1..>1072
+                     /gene="RPB2"
+                     /codon_start=1
+                     /product="RNA polymerase subunit II"
+                     /protein_id="AHC97441.1"
+                     /translation="LFRGIMRRMNTELANYLRRCVEGNRHFNLAVGIKPGTLSNGLKY
+                     SLATGNWGDQKKAMSSTAGVSQVLNRYTFASTLSHLRRTNTPIGRDGKLAKPRQLHNT
+                     HWGLVCPAETPEGQACGLVKNLSLMCYVSVGSPSEPLIEFMINRGMEVVEEYEPLRYP
+                     HATKIFVNGVWVGVHQDPKHLVNQVLDTRRKSYLQYEVSLVREIRDQEFKIFSDAGRV
+                     MRPVFTVQQEDDPETGINKGHLVLTKELVNRLAKEQAEPPEDPSMKMGWEGLIRAGAV
+                     EYLDAEEEETSMICMTPEDLELYRLQKAGISTEEDMGDDPNKRLKTKTNPTTHMYTHC
+                     EIHPSMILGICASIIPFPDHNQV"
+ORIGIN      
+        1 ctgttccgtg gcataatgcg aaggatgaac accgagctgg ccaactatct gagacgatgc
+       61 gttgaaggca accgacactt caaccttgct gttggcatca agcccggtac gctttcgaat
+      121 ggactgaagt actcgcttgc caccggaaac tggggtgatc agaagaaagc catgagttca
+      181 acagcaggtg tgtcccaggt gcttaatcgt tacacgtttg cttcgaccct gtcacatttg
+      241 cgccgtacca acacacccat tggaagagat ggtaaactgg cgaagcctcg acagcttcac
+      301 aacacgcatt ggggcttggt ctgcccagcc gagacgcccg aaggtcaagc ttgtggtctg
+      361 gtcaaaaacc tgtcgttgat gtgttacgtc agtgtcggtt ccccttccga acctctgatt
+      421 gagttcatga tcaaccgagg tatggaggtc gtcgaagagt acgagccact gcgatatccc
+      481 cacgcaacca agatttttgt aaatggtgtc tgggtcggag ttcaccaaga tcctaagcac
+      541 ctggtgaacc aggttctgga cactcgccgc aagtcttatt tgcagtacga agtctctctc
+      601 gtcagagaaa ttcgagacca ggaattcaaa atcttttcgg acgcaggtcg tgtcatgcgg
+      661 cccgtgttta ccgttcagca ggaagatgac cctgaaacgg gcatcaacaa gggtcatctg
+      721 gtattgacca aggaactcgt caacagactg gccaaagagc aggccgaacc cccagaggac
+      781 ccgagcatga agatggggtg ggaggggttg atcagggctg gtgcggtcga atatctcgac
+      841 gccgaggaag aggagacgtc catgatttgc atgacaccag aagatctcga gctctatcgt
+      901 cttcaaaagg ccggtatttc tacggaagag gacatgggag atgatccgaa taagcgactc
+      961 aagacaaaga caaacccaac aactcacatg tacactcatt gtgaaattca cccaagcatg
+     1021 atattgggca tctgcgctag tattattcct ttccccgatc acaatcaggt at
+//
+

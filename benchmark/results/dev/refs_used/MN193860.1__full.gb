@@ -1,0 +1,88 @@
+LOCUS       MN193860                1762 bp    DNA     linear   PLN 12-MAY-2021
+DEFINITION  Fusarium fujikuroi strain NRRL 5538 translation elongation factor
+            1-alpha (TEF1) gene, complete cds.
+ACCESSION   MN193860
+VERSION     MN193860.1
+KEYWORDS    .
+SOURCE      Fusarium fujikuroi (Gibberella fujikuroi)
+  ORGANISM  Fusarium fujikuroi
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Hypocreomycetidae; Hypocreales; Nectriaceae;
+            Fusarium; Fusarium fujikuroi species complex.
+REFERENCE   1  (bases 1 to 1762)
+  AUTHORS   Laraba,I., Kim,H.S., Proctor,R.H., Busman,M., O'Donnell,K.,
+            Felker,F.C., Aime,M.C., Koch,R.A. and Wurdack,K.J.
+  TITLE     Fusarium xyrophilum, sp. nov., a member of the Fusarium fujikuroi
+            species complex recovered from pseudoflowers on yellow-eyed grass
+            (Xyris spp.) from Guyana
+  JOURNAL   Mycologia 112 (1), 39-51 (2020)
+   PUBMED   31825746
+REFERENCE   2  (bases 1 to 1762)
+  AUTHORS   Laraba,I., Kim,H.-S., Proctor,R.H., Busman,M., O'Donnell,K.,
+            Felker,F.C., Aime,M.C., Koch,R.A. and Wurdack,K.J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (18-JUL-2019) Mycotoxin Prevention and Applied
+            Microbiology Research Unit, US Department of Agriculture, 1815 N.
+            University St., Peoria, IL 61604-3999, USA
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: CLC Genomics Workbench v. 12
+            Sequencing Technology :: Illumina
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..1762
+                     /organism="Fusarium fujikuroi"
+                     /mol_type="genomic DNA"
+                     /strain="NRRL 5538"
+                     /db_xref="taxon:5127"
+     gene            <1..>1762
+                     /gene="TEF1"
+     mRNA            join(<1..72,174..236,462..600,654..>1762)
+                     /gene="TEF1"
+                     /product="translation elongation factor 1-alpha"
+     CDS             join(1..72,174..236,462..600,654..1762)
+                     /gene="TEF1"
+                     /codon_start=1
+                     /product="translation elongation factor 1-alpha"
+                     /protein_id="QGX47653.1"
+                     /translation="MGKEDKTHLNVVVIGHVDSGKSTTTGHLIYQCGGIDKRTIEKFE
+                     KEAAELGKGSFKYAWVLDKLKAERERGITIDIALWKFETPRYYVTVIDAPGHRDFIKN
+                     MITGTSQADCAILIIAAGTGEFEAGISKDGQTREHALLAYTLGVKNLIVAINKMDTTK
+                     WSEARYQEIIKETSSFIKKVGYNPKAVAFVPISGFNGDNMLTPSTNCPWYKGWEREIK
+                     SGKLSGKTLLEAIDSIEPPKRPVDKPLRLPLQDVYKIGGIGTVPVGRIETGVIKPGMV
+                     VTFAPSNVTTEVKSVEMHHEQLSEGQPGDNVGFNVKNVSVKDIRRGNVAGDSKNDPPM
+                     GAASFTAQVIVLNHPGQVGAGYAPVLDCHTAHIACKFAEIQEKIDRRTGKATEAAPKF
+                     IKSGDSAIVKMVPSKPMCVEAFTDYPPLGRFAVRDMRQTVAVGVIKAVEKSTGAAGKV
+                     TKSAAKAAKK"
+ORIGIN      
+        1 atgggtaagg aggacaagac tcaccttaac gtcgtcgtca tcggccacgt cgactctggc
+       61 aagtcgacca ctgtgagtac taccctcgac gatgagctta tctgtcatcg tgatcctgac
+      121 caagatctgg cggggtatat ctcagaagac aatatgctga catcgcttca cagaccggtc
+      181 acttgatcta ccagtgcggt ggtatcgaca agcgaaccat cgagaagttc gagaaggtta
+      241 gtcactttcc cttcgatcgc gcgtcctttg cccaccgatt tcccttacga ttcgaaacgt
+      301 gcctgctacc ccgctcgaga ccaaaaattt tgcgatatga ccgtaatttt ttttggtggg
+      361 gcatttaccc cgccactcga gtgatgggcg cgttttgccc tttcctgtcc acaacctcaa
+      421 tgagcgcatt gtcacgtgtc aaactaacca ttcgacaata ggaagccgct gagctcggta
+      481 agggttcctt caagtacgcc tgggttcttg acaagctcaa ggccgagcgt gagcgtggta
+      541 tcaccatcga tattgctctc tggaagttcg agactcctcg ctactatgtc accgtcattg
+      601 gtatgttgtc gctcatgcgt cattctactt attcatacta acatatcatt cagacgctcc
+      661 cggtcaccgt gatttcatca agaacatgat cactggtact tcccaggccg attgcgccat
+      721 tctcatcatt gccgccggta ctggtgagtt cgaggctggt atctccaagg atggccagac
+      781 ccgtgagcac gctcttcttg cctacaccct tggtgtcaag aacctcatcg tcgccatcaa
+      841 caagatggac accaccaagt ggtctgaggc ccgttaccag gagatcatca aggagacctc
+      901 ctctttcatc aagaaggtcg gctacaaccc caaggctgtc gctttcgtcc ccatctccgg
+      961 tttcaacggt gacaacatgc ttaccccctc caccaactgc ccctggtaca agggttggga
+     1021 gcgtgagatc aagtccggca agctttctgg caagaccctc ctcgaggcca ttgactccat
+     1081 cgagcccccc aagcgtcccg ttgacaagcc cctccgtctt cccctccagg atgtctacaa
+     1141 gatcggtggt attggaacgg ttcccgtcgg ccgtatcgag actggtgtca tcaagcccgg
+     1201 tatggtcgtt accttcgctc cttccaacgt caccactgaa gtcaagtccg tcgagatgca
+     1261 ccacgagcag ctctctgagg gccagcccgg tgacaacgtt ggtttcaacg tgaagaacgt
+     1321 ctccgtcaag gacatccgac gtggtaacgt cgctggtgac tccaagaacg acccccccat
+     1381 gggtgccgct tctttcaccg cccaggtcat cgtcctcaac caccccggtc aggtcggtgc
+     1441 tggttacgct cccgtcctcg attgccacac tgcccacatt gcctgcaagt tcgccgagat
+     1501 ccaggagaag atcgaccgcc gaaccggtaa ggctactgag gccgccccca agttcatcaa
+     1561 gtctggtgac tccgccatcg tcaagatggt tccctccaag cccatgtgtg tcgaggcttt
+     1621 cactgactac cctcctctgg gtcgtttcgc cgtccgtgac atgcgacaga ctgtcgccgt
+     1681 cggtgtcatc aaggccgtcg agaagtccac tggtgctgcc ggcaaggtca ccaagtccgc
+     1741 tgccaaggcc gccaagaaat aa
+//
+

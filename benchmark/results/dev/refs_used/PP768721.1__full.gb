@@ -1,0 +1,68 @@
+LOCUS       PP768721                 760 bp    DNA     linear   PLN 20-JUL-2026
+DEFINITION  Trichoderma olivarum isolate LGAM SOW_MF1a actin (act1) gene,
+            partial cds.
+ACCESSION   PP768721
+VERSION     PP768721.1
+KEYWORDS    .
+SOURCE      Trichoderma olivarum
+  ORGANISM  Trichoderma olivarum
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Hypocreomycetidae; Hypocreales; Hypocreaceae;
+            Trichoderma.
+REFERENCE   1  (bases 1 to 760)
+  AUTHORS   Fryssouli,V., Kefalogianni,I., Polemis,E., Typas,M.A. and
+            Zervakis,G.I.
+  TITLE     Diversity of Culturable Fungi in Two-Phase Olive Mill Waste, a
+            Preliminary Evaluation of Their Enzymatic Potential, and Two New
+            Trichoderma Species
+  JOURNAL   J Fungi (Basel) 11 (9), 687 (2025)
+   PUBMED   41003234
+REFERENCE   2  (bases 1 to 760)
+  AUTHORS   Fryssouli,V., Kefalogianni,I. and Zervakis,G.I.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (08-MAY-2024) Laboratory of General and Agricultural
+            Microbiology, Agricultural University of Athens, Iera Odos 75,
+            Athens, Attiki 118 55, Greece
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..760
+                     /organism="Trichoderma olivarum"
+                     /mol_type="genomic DNA"
+                     /isolate="LGAM SOW_MF1a"
+                     /isolation_source="two-phase olive mill waste (TPOMW)"
+                     /type_material="holotype of Trichoderma olivarum"
+                     /db_xref="taxon:3144560"
+                     /geo_loc_name="Greece"
+     gene            <1..>760
+                     /gene="act1"
+     mRNA            join(<1..639,712..>760)
+                     /gene="act1"
+                     /product="actin"
+     CDS             join(<1..639,712..>760)
+                     /gene="act1"
+                     /codon_start=1
+                     /product="actin"
+                     /protein_id="XXL18587.1"
+                     /translation="HHTFYNELRVAPEEHPVLLTEAPINPKSNREKMTQIVFETFNAP
+                     AFYVSIQAVLSLYASGRTTGIVLDSGDGVTHVVPIYEGFALPHAIARVDMAGRDLTDY
+                     LMKILAERGYTFSTTAEREIVRDIKEKLCYVALDFEQEIQTAAQSSSLEKSYELPDGQ
+                     VITIGNERFRAPEALFQPSVLGLESGGIHVTTFNSIMKCDVDVRKDLYGNIVMSGGTT
+                     MYPGLSDRMQK"
+ORIGIN      
+        1 caccacacct tctacaatga gctgcgtgtt gcccccgagg agcaccccgt cctgctcacc
+       61 gaggccccca tcaaccccaa gtccaaccgt gagaagatga cccagatcgt cttcgagacc
+      121 ttcaacgccc ccgccttcta tgtctccatc caggccgttc tgtccctgta cgcttccggt
+      181 cgtaccaccg gtatcgtgct cgactccggt gacggtgtta cccacgttgt ccccatctac
+      241 gagggtttcg ctcttcctca cgccattgct cgtgttgaca tggctggtcg tgatcttacc
+      301 gactacctga tgaagatcct tgctgagcgt ggttacactt tctccaccac cgccgagcga
+      361 gaaatcgttc gtgacatcaa ggagaagctc tgctacgtcg ccctcgactt cgagcaggag
+      421 atccagactg ctgcccagag ctccagcttg gagaagtcct acgagcttcc cgacggtcag
+      481 gtcatcacca tcggcaacga gcgattccgt gctcctgagg ctctgttcca gccttctgtc
+      541 cttggtcttg agagcggtgg tatccacgtc accactttca actccatcat gaagtgcgat
+      601 gtcgatgtcc gaaaggacct ctacggcaac attgtcatgg tatgtttttt aatcgagtcg
+      661 cacagcttta cgatttatgt atggtggcgc taattgcatt ctctactcta gtctggtggt
+      721 accaccatgt accccggtct ctccgaccgt atgcagaagg
+//
+

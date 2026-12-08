@@ -1,0 +1,56 @@
+LOCUS       EF669555                 781 bp    DNA     linear   PLN 23-DEC-2022
+DEFINITION  Aspergillus iizukae isolate NRRL 3750 calmodulin gene, partial cds.
+ACCESSION   EF669555
+VERSION     EF669555.1
+KEYWORDS    .
+SOURCE      Aspergillus iizukae
+  ORGANISM  Aspergillus iizukae
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Eurotiomycetes; Eurotiomycetidae; Eurotiales; Aspergillaceae;
+            Aspergillus; Aspergillus subgen. Circumdati.
+REFERENCE   1  (bases 1 to 781)
+  AUTHORS   Peterson,S.W.
+  TITLE     Phylogenetic analysis of Aspergillus species using DNA sequences
+            from four loci
+  JOURNAL   Mycologia 100 (2), 205-226 (2008)
+   PUBMED   18595197
+REFERENCE   2  (bases 1 to 781)
+  AUTHORS   Peterson,S.W.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (07-JUN-2007) Microbial Genomics and Bioprocessing Unit,
+            National Center for Agricultural Utilization Research, 1815 North
+            University Street, Peoria, IL 61603, USA
+FEATURES             Location/Qualifiers
+     source          1..781
+                     /organism="Aspergillus iizukae"
+                     /mol_type="genomic DNA"
+                     /isolate="NRRL 3750"
+                     /type_material="culture from holotype of Aspergillus
+                     iizukae"
+                     /db_xref="taxon:41901"
+     mRNA            join(<1..36,142..157,280..405,474..686,771..>781)
+                     /product="calmodulin"
+     CDS             join(<1..36,142..157,280..405,474..686,771..>781)
+                     /codon_start=1
+                     /product="calmodulin"
+                     /protein_id="ABS29381.1"
+                     /translation="QVSEYKEAFSLFDKDGDGQITTKELGTVMRSLGQNPSESELQDM
+                     INEVDADNNGTIDFPEFLTMMARKMKDTDSEEEIREAFKVFDRDNNGFISAAELRHVM
+                     TSIGEKLTDDEVDEMIREADQDGDGRIDYNEF"
+ORIGIN      
+        1 caagtctccg agtacaagga ggccttctcc ctgtttgtat gtgaactgct gtcctctccg
+       61 aaaactgcgg ggagcgaata ttccccatgt tcttgtttac cgtggataag acgctgacat
+      121 ggtgtttgtt gtgtgcctta ggacaaggat ggcgatggtt agtgcaattt cccacacgag
+      181 tcttcatccg cgaccgatcg attttcgccc tcataatcgg attctcaatc ggcggttgtt
+      241 tttgtggcat tgatagtggt tctaactctc cacacgcagg ccagatcacc accaaggagc
+      301 tgggaaccgt catgcgctct ctgggccaga acccctccga gtcggagctt caggacatga
+      361 tcaacgaggt tgatgccgac aacaacggca ccattgattt ccctggtatg tgaatatcct
+      421 ggtctcattt ttttaagcgg agcgcatgtt gacttgttat ctttccctga cagaattcct
+      481 tacgatgatg gctcgtaaga tgaaggatac cgactccgag gaggaaattc gggaagcgtt
+      541 caaggtcttc gatcgcgata acaacggttt catctccgcc gcagagctgc gccatgtcat
+      601 gacctccatc ggtgagaagc tcaccgatga cgaggttgat gagatgatcc gtgaggcgga
+      661 ccaggacggc gacggccgga tcgactgtaa ggccccttct tatgatacct catgtccatt
+      721 ctggggctca aagggaaatt atcggattgg agagactgac cacgctttag ataacgagtt
+      781 c
+//
+

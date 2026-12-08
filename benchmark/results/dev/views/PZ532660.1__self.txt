@@ -1,0 +1,9 @@
+Truth (rRNA): +:<1..>921
+Tool  (none): <no output>
+
+Truth boundaries:
+  part 1 start 1: |TAACAAGGATTCCCTTAGTA
+  part 1 end   921: CTAATCGAGCATCTAACTTC|G
+
+Tool boundaries:
+  <none>

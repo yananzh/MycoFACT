@@ -1,0 +1,82 @@
+LOCUS       MN987064                1874 bp    DNA     linear   PLN 29-JUN-2020
+DEFINITION  Aspergillus agricola isolate E13-L calmodulin (cmdA) gene, partial
+            cds.
+ACCESSION   MN987064
+VERSION     MN987064.1
+KEYWORDS    .
+SOURCE      Aspergillus agricola
+  ORGANISM  Aspergillus agricola
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Eurotiomycetes; Eurotiomycetidae; Eurotiales; Aspergillaceae;
+            Aspergillus.
+REFERENCE   1  (bases 1 to 1874)
+  AUTHORS   Singh,P., Callicott,K.A., Orbach,M.J. and Cotty,P.J.
+  TITLE     Molecular Analysis of S-morphology Aflatoxin Producers From the
+            United States Reveals Previously Unknown Diversity and Two New Taxa
+  JOURNAL   Front Microbiol 11 (2020) In press
+  REMARK    Publication Status: Available-Online prior to print
+            DOI: 10.3389/fmicb.2020.01236
+REFERENCE   2  (bases 1 to 1874)
+  AUTHORS   Singh,P., Callicott,K.A., Orbach,M.J. and Cotty,P.J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (18-JAN-2020) School of Plant Sciences, The University of
+            Arizona, 1140 E South Campus Dr, Tucson, AZ 85721, USA
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..1874
+                     /organism="Aspergillus agricola"
+                     /mol_type="genomic DNA"
+                     /isolate="E13-L"
+                     /db_xref="taxon:2746218"
+     gene            <1170..>1874
+                     /gene="cmdA"
+     mRNA            join(<1170..1172,1281..1337,1429..1444,1572..1697,
+                     1754..>1874)
+                     /gene="cmdA"
+                     /product="calmodulin"
+     CDS             join(1170..1172,1281..1337,1429..1444,1572..1697,
+                     1754..>1874)
+                     /gene="cmdA"
+                     /codon_start=1
+                     /product="calmodulin"
+                     /protein_id="QKX95926.1"
+                     /translation="MADSLTEEQVSEYKEAFSLFDKDGDGQITTKELGTVMRSLGQNP
+                     SESELQDMINEVDADNNGTIDFPEFLTMMARKMKDTDSEEEIREAFKVFDRDNNGFIS
+                     AAELR"
+ORIGIN      
+        1 ttcaggcctt aagccgagta taaagaaagg gcggtttgat tcgcgacagg cgtaaaatca
+       61 tagaaagcac aactgttcat catatagata ccgaatacac acgaccatca atacttccgt
+      121 agcttcgatc tccggagacg gcccacgtga agggagacag gtctagtcct aacccgggtt
+      181 agccgcatca ggtcccgcgg gtatatcacg tgatagtaac tcccgtaacg gtcctgtaat
+      241 tagcgtggct cccccacaag catctcgacc acactattaa caagatataa tgggtggatg
+      301 tgtgtttgct aggcagaaga taagagtgcc gcacacgatg accagtttta tccctagcga
+      361 gactaataga gggcgtattg aagactacct tgaaactata ttctaactgc tcgctgggct
+      421 atgaaaaata tctatacctc cgtaatatga tgattatcat attcatttca tccatacaag
+      481 agtatggact caatattgta catctgtttg gcataaggaa cacggttcaa aatgccgcat
+      541 gctgtgatgt tggtggttac gggttcaggt accgtggacc tgaagttgcc accactaagg
+      601 accgctaacc gaatattcgc ttgccttcaa gctttcctgt atgaatgaat ggcggggtgc
+      661 cacgctgcct cgccagcggc tggatgtgtg taaatctact ccgtacaaag acatgataca
+      721 tatcaacatg gaagatatac ttagaacagg acactagtga cagaatctct atttgatgat
+      781 cttaatagcg ccaaaatctt catccgtagg ctacagcatt caagagaaga aatgattcca
+      841 gagagctgaa gaaagagatc gggcagtgct tgactttagc cattccattc ctccttttgg
+      901 agggcgctcg gagcatctta tggctagggc gggtcacgtt ttgcgaccgc cttgtgaggc
+      961 gctcagctct gtggtcggcc gggctggcca tttattatga ttgaagtaag tcgggtcggt
+     1021 tccccttaaa caacgcccgt cttcccaacc ttccccccac cactatcaac gcggtcactt
+     1081 cttgaaccac ccgcctattc tcattctttg tatctttgtt cctctccata ttttatcatc
+     1141 acttctttca tcctccttcc acattcacca tggtatgcca ttctttattt ccaccgtgct
+     1201 cagttgtgtt caaaatcccc cactttgcgg ggcagatcgc ctggcattct gaacgaaatt
+     1261 gctgacagcg catcgtctag gccgactctt tgactgaaga acaggtctcc gagtacaagg
+     1321 aggccttctc cctattcgta agtagttatc gtcgttcgtg aaaattggtt ttgttagtcg
+     1381 tcatgatttg aacacaagct gacttggctt ttcttgggtt tcctatagga caaggacggt
+     1441 gatggttagt acagtttatt ttattcattc tcccttcaaa tgcgaccaat atgttttagc
+     1501 cgccataatt ttatccagtt tctgttcgat cggctgaagt cttggcattg atgaattgac
+     1561 ttgatatgca ggccagatca ccaccaagga gttgggcact gtcatgcgct ctctgggcca
+     1621 aaacccctct gagtcggaac tccaggacat gattaacgag gttgacgccg acaacaatgg
+     1681 caccattgac ttccctggta cgagacggct tccgtacgat tcataaatga aatagctgtt
+     1741 aatgttcaaa tagagttcct tacgatgatg gcgagaaaga tgaaggatac cgactctgag
+     1801 gaggagatcc gggaggcttt caaggttttc gaccgcgata acaacggctt catctccgct
+     1861 gccgaattgc gcca
+//
+

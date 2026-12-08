@@ -1,0 +1,56 @@
+LOCUS       KP987065                 573 bp    DNA     linear   PLN 31-MAR-2016
+DEFINITION  Aspergillus capensis strain DTO 179-E6 calmodulin (CaM) gene,
+            partial cds.
+ACCESSION   KP987065
+VERSION     KP987065.1
+KEYWORDS    .
+SOURCE      Aspergillus capensis
+  ORGANISM  Aspergillus capensis
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Eurotiomycetes; Eurotiomycetidae; Eurotiales; Aspergillaceae;
+            Aspergillus.
+REFERENCE   1  (bases 1 to 573)
+  AUTHORS   Houbraken,J. and Arzanlou,M.
+  TITLE     Two new Aspergillus species from Iran
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 573)
+  AUTHORS   Houbraken,J. and Arzanlou,M.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (17-MAR-2015) Applied and Industrial Mycology, CBS-KNAW
+            Fungal Biodiversity Centre, Uppsalalaan 8, Utrecht 3584 CT, The
+            Netherlands
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: Seqman v. v10
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..573
+                     /organism="Aspergillus capensis"
+                     /mol_type="genomic DNA"
+                     /strain="DTO 179-E6"
+                     /db_xref="taxon:1507544"
+     gene            <1..>573
+                     /gene="CaM"
+     mRNA            join(<1..15,118..133,256..381,450..>573)
+                     /gene="CaM"
+                     /product="calmodulin"
+     CDS             join(<1..15,118..133,256..381,450..>573)
+                     /gene="CaM"
+                     /codon_start=1
+                     /product="calmodulin"
+                     /protein_id="AMD09869.1"
+                     /translation="AFSLFDKDGDGQITTKELGTVMRSLGQNPSESELQDMINEVDAD
+                     NNGTIDFPEFLTMMARKMKDTDSEEEIREAFKVFDRDNNGFISAAELRHV"
+ORIGIN      
+        1 gccttctccc tgtttgtatg tgaaatgctg ccccctccga aaaccgcggg gaacgaatat
+       61 tccccatgtt cttgtttacc gtggataaga cgctgacatg gtgtttgtgt gccttaggac
+      121 aaggatggcg atggttagtg cactttccca cacgagtctt tatccgcgac cgatcgattt
+      181 tcgccctcat aattggattc tcaatcggcg gttatttttc tggcattgat agtggttcta
+      241 actccccact cgcaggccag atcaccacca aggagctggg aaccgtcatg cgctctctgg
+      301 gccagaaccc ctccgagtcg gagcttcagg acatgatcaa cgaggttgat gccgacaaca
+      361 acggcaccat tgatttccct ggtatgtgaa tatcctggtc tcattttttt aagcggagcg
+      421 catgttgact tgttatcttt ccctgacaga attccttacg atgatggctc gtaagatgaa
+      481 ggataccgac tccgaggagg aaattcggga agcgttcaag gtcttcgatc gcgataacaa
+      541 cggtttcatc tccgccgcag agctgcgcca cgt
+//
+

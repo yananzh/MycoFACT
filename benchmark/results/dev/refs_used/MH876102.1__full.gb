@@ -1,0 +1,66 @@
+LOCUS       MH876102                 903 bp    DNA     linear   PLN 08-JUL-2026
+DEFINITION  Fusarium oxysporum culture CBS:127744 strain CBS 127744 large
+            subunit ribosomal RNA gene, partial sequence.
+ACCESSION   MH876102
+VERSION     MH876102.1
+DBLINK      BioProject: PRJNA422523
+KEYWORDS    .
+SOURCE      Fusarium oxysporum
+  ORGANISM  Fusarium oxysporum
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Hypocreomycetidae; Hypocreales; Nectriaceae;
+            Fusarium; Fusarium oxysporum species complex.
+REFERENCE   1  (bases 1 to 903)
+  AUTHORS   Vu,D., Groenewald,M., de Vries,M., Gehrmann,T., Stielow,B.,
+            Eberhardt,U., Al-Hatmi,A., Groenewald,J.Z., Cardinali,G.,
+            Houbraken,J., Boekhout,T., Crous,P.W., Robert,V. and Verkley,G.J.M.
+  TITLE     Large-scale generation and analysis of filamentous fungal DNA
+            barcodes boosts coverage for kingdom fungi and reveals thresholds
+            for fungal species and higher taxon delimitation
+  JOURNAL   Stud. Mycol. 92, 135-154 (2019)
+   PUBMED   29955203
+REFERENCE   2  (bases 1 to 903)
+  AUTHORS   Vu,D., Groenewald,M., De Vries,M., Gehrmann,T., Stielow,B.,
+            Eberhard,U., Al-Hatmi,A.M., Groenewald,J.Z., Cardinali,G.,
+            Boekhout,T., Crous,P., Robert,V. and Verkleij,G.J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (15-DEC-2017) Bioinformatics group, Westerdijk Fungal
+            Biodiversity Institute, Upsalalaan, Utrecht 3584CT, Netherlands
+COMMENT     This submission replaces the Targeted Locus Study (TLS) project
+            KBUW00000000, which included the individual sequences
+            KBUW01000001-KBUW01024118.
+            
+            ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..903
+                     /organism="Fusarium oxysporum"
+                     /mol_type="genomic DNA"
+                     /strain="CBS 127744"
+                     /culture_collection="CBS:127744"
+                     /db_xref="taxon:5507"
+                     /geo_loc_name="Poland"
+                     /identified_by="K.Nowacka"
+                     /note="CBS sequencing project"
+     rRNA            <1..>903
+                     /product="large subunit ribosomal RNA"
+ORIGIN      
+        1 ttaagcatat caataagcgg aggaaaagaa accaacaggg attgccctag taacggcgag
+       61 tgaagcggca acagctcaaa tttgaaatct ggctctcggg cccgagttgt aatttgtaga
+      121 ggatactttt gatgcggtgc cttccgagtt ccctggaacg ggacgccata gagggtgaga
+      181 gccccgtctg gttggatgcc aaatctctgt aaagttcctt caacgagtcg agtagtttgg
+      241 gaatgctgct ctaaatggga ggtatatgtc ttctaaagct aaataccggc cagagaccga
+      301 tagcgcacaa gtagagtgat cgaaagatga aaagcacttt gaaaagagag ttaaaaagta
+      361 cgtgaaattg ttgaaaggga agcgtttatg accagacttg ggcttggtta atcatctggg
+      421 gttctcccca gtgcactttt ccagtccagg ccagcatcag ttttccccgg gggataaaga
+      481 cggcgggaat gtggctctct tcggggagtg ttatagccca ccgtgtaata ccctgggggg
+      541 gactgaggtt cgcgcatctg caaggatgct ggcgtaatgg tcatcaacga cccgtcttga
+      601 aacacggacc aaggagtcgt cttcgtatgc gagtgttcgg gtgtcaaacc cctacgcgta
+      661 atgaaagtga acgcaggtga gagcttcggc gcatcatcga ccgatcctga tgttctcgga
+      721 tggatttgag taagagcata cggggccgga cccgaaagaa ggtgaactat gcctgtatag
+      781 ggtgaagcca gaggaaactc tggtggaggc tcgcagcggt tctgacgtgc aaatcgatcg
+      841 tcaaatatgg gcatgggggc gaaaaactaa tcgaaccttc tagtagctgg tttccgccaa
+      901 agt
+//
+
