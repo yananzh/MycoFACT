@@ -25,7 +25,7 @@ def test_build_term_contains_the_spec_filters():
     t = build_term(MARKERS["tef1"])
     for part in ('"partial cds"[Title]', "Fungi[Organism]", "300:1500[SLEN]", '"tef1"[Title]'):
         assert part in t
-    assert "NOT" in t and "uncultured" in t
+    assert " NOT (" in t and "AND NOT" not in t and "uncultured" in t
     assert '"partial sequence"[Title]' in build_term(MARKERS["LSU"])
 
 

@@ -53,5 +53,5 @@ def build_term(marker: Marker) -> str:
     return (
         f'({title_clause}) AND "{marker.partial_phrase}"[Title] '
         f"AND Fungi[Organism] AND {marker.min_len}:{marker.max_len}[SLEN] "
-        f"AND NOT ({excl_clause})"
+        f"NOT ({excl_clause})"
     )
