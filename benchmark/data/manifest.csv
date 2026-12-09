@@ -31,3 +31,83 @@ QB173864.1,LSU,dev,Fusarium solani,Fusarium,Ascomycota,Hypocreales,481,"Fusarium
 PZ532660.1,LSU,dev,Phlebopus roseus,Phlebopus,Basidiomycota,Boletales,921,"Phlebopus roseus voucher FHMU13531 large subunit ribosomal RNA gene, partial sequence",1,2026-12-08T08:53:19Z
 QB173829.1,LSU,dev,Fusarium contaminatum,Fusarium,Ascomycota,Hypocreales,839,"Fusarium contaminatum large subunit ribosomal RNA gene, partial sequence",1,2026-12-08T08:53:19Z
 PZ326369.1,LSU,dev,Micropsalliota purpureobrunneola,Micropsalliota,Basidiomycota,Agaricales,1127,"Micropsalliota purpureobrunneola voucher FFAAS 3459 large subunit ribosomal RNA gene, partial sequence",1,2026-12-08T08:53:19Z
+PZ863451.1,tef1,test,Fusarium fredkrugeri,Fusarium,Ascomycota,Hypocreales,682,"Fusarium fredkrugeri isolate F11R translation elongation factor 1-alpha (TEF1) gene, partial cds",1,2026-12-09T13:16:15Z
+MT977109.1,tef1,test,Limacella whereoparaonea,Limacella,Basidiomycota,Agaricales,1163,"Limacella whereoparaonea voucher PDD:105537 translation elongation factor 1 alpha (tef1) gene, partial cds",1,2026-12-09T13:16:15Z
+PZ979951.1,tef1,test,Gilbertella persicaria,Gilbertella,Mucoromycota,Mucorales,556,"Gilbertella persicaria isolate P16 translation elongation factor 1-alpha (TEF1-alpha) gene, partial cds",1,2026-12-09T13:16:15Z
+PZ823310.1,tef1,test,Lasiodiplodia citricola,Lasiodiplodia,Ascomycota,Botryosphaeriales,527,"Lasiodiplodia citricola isolate LT098 translation elongation factor 1-alpha (tef1) gene, partial cds",1,2026-12-09T13:16:15Z
+PX903843.1,tef1,test,Leucocoprinus parviceps,Leucocoprinus,Basidiomycota,Agaricales,487,"Leucocoprinus parviceps isolate FJAU78046 translation elongation factor 1-alpha (TEF1) gene, partial cds",1,2026-12-09T13:16:15Z
+PX395561.1,tef1,test,Alternaria alternata,Alternaria,Ascomycota,Pleosporales,420,"Alternaria alternata isolate UMN FI-1406 translation elongation factor 1-alpha (tef1) gene, partial cds",1,2026-12-09T13:16:15Z
+PQ809600.1,tef1,test,Calocera cornea,Calocera,Basidiomycota,Dacrymycetales,435,"Calocera cornea voucher HR 98008 translation elongation factor 1-alpha (tef1) gene, partial cds",1,2026-12-09T13:16:15Z
+PX395554.1,tef1,test,Didymosphaeria variabile,Didymosphaeria,Ascomycota,Pleosporales,504,"Didymosphaeria variabile isolate UMN FI-1408 translation elongation factor 1-alpha (tef1) gene, partial cds",1,2026-12-09T13:16:15Z
+PZ284972.1,tef1,test,Puccinia impatientis-elymi,Puccinia,Basidiomycota,Pucciniales,465,"Puccinia impatientis-elymi voucher DAOM:97499 from Canada translation elongation factor 1-alpha (tef1) gene, partial cds",1,2026-12-09T13:16:15Z
+PZ863450.1,tef1,test,Fusarium subflagellisporum,Fusarium,Ascomycota,Hypocreales,641,"Fusarium subflagellisporum isolate F6R translation elongation factor 1-alpha (TEF1) gene, partial cds",1,2026-12-09T13:16:15Z
+QB299623.1,rpb2,test,Scopulariopsis brevicaulis,Scopulariopsis,Ascomycota,Microascales,900,"Scopulariopsis brevicaulis isolate BMU03977 RNA polymerase II second largest subunit (RPB2) gene, partial cds",1,2026-12-09T13:16:15Z
+PX762510.1,rpb2,test,Leucoagaricus subleucotrichus,Leucoagaricus,Basidiomycota,Agaricales,639,"Leucoagaricus subleucotrichus isolate FJAU77809 RNA polymerase II second largest subunit (rpb2) gene, partial cds",1,2026-12-09T13:16:15Z
+PZ172513.1,rpb2,test,Trichoderma guizhouense,Trichoderma,Ascomycota,Hypocreales,813,"Trichoderma guizhouense voucher FJAU 34783 RNA polymerase II second largest subunit (rpb2) gene, partial cds",1,2026-12-09T13:16:15Z
+PX762565.1,rpb2,test,Leucocoprinus luteoguttatus,Leucocoprinus,Basidiomycota,Agaricales,567,"Leucocoprinus luteoguttatus isolate FJAU78023 RNA polymerase II second largest subunit (rpb2) gene, partial cds",1,2026-12-09T13:16:15Z
+QB299621.1,rpb2,test,Scopulariopsis brevicaulis,Scopulariopsis,Ascomycota,Microascales,928,"Scopulariopsis brevicaulis isolate BMU03916 RNA polymerase II second largest subunit (RPB2) gene, partial cds",1,2026-12-09T13:16:15Z
+PZ111391.1,rpb2,test,Leucoagaricus albofibrillosus,Leucoagaricus,Basidiomycota,Agaricales,641,"Leucoagaricus albofibrillosus isolate FJAU78277 RNA polymerase II second largest subunit (rpb2) gene, partial cds",1,2026-12-09T13:16:15Z
+PZ172532.1,rpb2,test,Trichoderma paratroviride,Trichoderma,Ascomycota,Hypocreales,813,"Trichoderma paratroviride voucher FJAU 34802 RNA polymerase II second largest subunit (rpb2) gene, partial cds",1,2026-12-09T13:16:15Z
+PZ023897.1,rpb2,test,Marasmius clavocystidiatus,Marasmius,Basidiomycota,Agaricales,423,"Marasmius clavocystidiatus strain FJAU69401 RNA polymerase II second largest subunit (rpb2) gene, partial cds",1,2026-12-09T13:16:15Z
+QB169825.1,rpb2,test,Alternaria tenuissima,Alternaria,Ascomycota,Pleosporales,889,"Alternaria tenuissima isolate MCNF258147 RNA polymerase II second largest subunit (RPB2) gene, partial cds",1,2026-12-09T13:16:15Z
+MT993763.1,rpb2,test,Amanita mumura,Amanita,Basidiomycota,Agaricales,745,"Amanita mumura voucher PDD:82690 DNA-dependent RNA polymerase II second largest subunit (rpb2) gene, partial cds",1,2026-12-09T13:16:15Z
+PZ669220.1,tub2,test,Colletotrichum fioriniae,Colletotrichum,Ascomycota,Glomerellales,491,"Colletotrichum fioriniae isolate CVG 2488 beta-tubulin (tub2) gene, partial cds",1,2026-12-09T13:16:15Z
+MT993794.1,tub2,test,Amanita pareparina,Amanita,Basidiomycota,Agaricales,430,"Amanita pareparina isolate JAC13371 beta-tubulin (Btub) gene, partial cds",1,2026-12-09T13:16:15Z
+QB011553.1,tub2,test,Lasiodiplodia theobromae,Lasiodiplodia,Ascomycota,Botryosphaeriales,434,"Lasiodiplodia theobromae isolate MY21 beta-tubulin (TUB2) gene, partial cds",1,2026-12-09T13:16:15Z
+MT993799.1,tub2,test,Amanita taiepa,Amanita,Basidiomycota,Agaricales,437,"Amanita taiepa isolate JAC12826 beta-tubulin (Btub) gene, partial cds",1,2026-12-09T13:16:15Z
+QB177533.1,tub2,test,Monosporascus cannonballus,Monosporascus,Ascomycota,Xylariales,736,"Monosporascus cannonballus strain ZJUP1218-11 beta-tubulin gene, partial cds",1,2026-12-09T13:16:15Z
+MT993790.1,tub2,test,Amanita marmorata,Amanita,Basidiomycota,Agaricales,434,"Amanita marmorata isolate JAC14571 beta-tubulin (Btub) gene, partial cds",1,2026-12-09T13:16:15Z
+PX137640.1,tub2,test,Colletotrichum nymphaeae,Colletotrichum,Ascomycota,Glomerellales,696,"Colletotrichum nymphaeae isolate GAC-SFC18 beta-tubulin (TUB) gene, partial cds",1,2026-12-09T13:16:15Z
+PZ809832.1,tub2,test,Aspergillus fumigatus,Aspergillus,Ascomycota,Eurotiales,551,"Aspergillus fumigatus isolate SGH160 beta-tubulin (BT) gene, partial cds",1,2026-12-09T13:16:15Z
+PX409906.1,tub2,test,Humicola fuscoatra,Humicola,Ascomycota,Sordariales,431,"Humicola fuscoatra isolate UMN FI-1203 beta-tubulin (TUB) gene, partial cds",1,2026-12-09T13:16:15Z
+QB011504.1,tub2,test,Collariella bostrychodes,Collariella,Ascomycota,Sordariales,693,"Collariella bostrychodes isolate PSO286 beta-tubulin (tub2) gene, partial cds",1,2026-12-09T13:16:15Z
+OR135224.1,act,test,Alternaria solani,Alternaria,Ascomycota,Pleosporales,505,"Alternaria solani isolate PS-7B actin (act) gene, partial cds",1,2026-12-09T13:16:15Z
+MT647090.1,act,test,Armillaria pungentisquamosa,Armillaria,Basidiomycota,Agaricales,753,"Armillaria sp. GFQ-2020b isolate QZ19058 actin gene, partial cds",1,2026-12-09T13:16:15Z
+LC859122.1,act,test,Gilbertella persicaria,Gilbertella,Mucoromycota,Mucorales,450,"Gilbertella persicaria SHK1000 act-1 gene for actin, partial cds",1,2026-12-09T13:16:15Z
+AB609185.1,act,test,Olpidium bornovanus,Olpidium,Olpidiomycota,Olpidiales,774,"Olpidium bornovanus mRNA for actin, partial cds, clone: 2",1,2026-12-09T13:16:15Z
+PV010717.1,act,test,Scedosporium apiospermum,Scedosporium,Ascomycota,Microascales,781,"Scedosporium apiospermum strain RKI08-0620.01 actin (ACT) gene, partial cds",1,2026-12-09T13:16:15Z
+PP480603.1,act,test,Armillaria tibetica,Armillaria,Basidiomycota,Agaricales,748,"Armillaria tibetica isolate QZ21054_4 actin gene, partial cds",1,2026-12-09T13:16:15Z
+OP311899.1,act,test,Gilbertella persicaria,Gilbertella,Mucoromycota,Mucorales,672,"Gilbertella persicaria strain CBS246.59 actin (act-1) gene, exons 1 and 2 and partial cds",1,2026-12-09T13:16:15Z
+PZ897645.1,act,test,Verticillium longisporum,Verticillium,Ascomycota,Glomerellales,455,"Verticillium longisporum isolate LXBC-3 actin (ACT) gene, partial cds",1,2026-12-09T13:16:15Z
+MT647093.1,act,test,Armillaria pungentisquamosa,Armillaria,Basidiomycota,Agaricales,753,"Armillaria sp. GFQ-2020b isolate QZ19061 actin gene, partial cds",1,2026-12-09T13:16:15Z
+JX902150.1,act,test,Pseudocercospora robusta,Pseudocercospora,Ascomycota,Mycosphaerellales,537,"Pseudocercospora robusta strain CBS 111175 actin (act) gene, partial cds",1,2026-12-09T13:16:15Z
+PQ891147.1,cal,test,Aspergillus niger,Aspergillus,Ascomycota,Eurotiales,543,"Aspergillus niger strain CBS 132503 calmodulin (CaM) gene, partial cds",1,2026-12-09T13:16:15Z
+PQ891189.1,cal,test,Aspergillus ochraceus,Aspergillus,Ascomycota,Eurotiales,602,"Aspergillus ochraceus strain CBS 134384 calmodulin (CaM) gene, partial cds",1,2026-12-09T13:16:15Z
+PZ803701.1,cal,test,Penicillium bialowiezense,Penicillium,Ascomycota,Eurotiales,423,"Penicillium bialowiezense strain Zhao10508 calmodulin (CaM) gene, partial cds",1,2026-12-09T13:16:15Z
+PZ818739.1,cal,test,Fusarium sulawesiense,Fusarium,Ascomycota,Hypocreales,730,"Fusarium sulawesiense isolate ITNK-12 calmodulin (cal) gene, partial cds",1,2026-12-09T13:16:15Z
+PX605438.1,cal,test,Stemphylium lycii,Stemphylium,Ascomycota,Pleosporales,694,"Stemphylium lycii strain S7 calmodulin (Cal) gene, partial cds",1,2026-12-09T13:16:15Z
+PQ890770.1,cal,test,Aspergillus fumigatus,Aspergillus,Ascomycota,Eurotiales,538,"Aspergillus fumigatus strain CBS 511.62 calmodulin (CaM) gene, partial cds",1,2026-12-09T13:16:15Z
+PZ973806.1,cal,test,Penicillium ibericum,Penicillium,Ascomycota,Eurotiales,492,"Penicillium ibericum strain KACC45801 calmodulin (CaM) gene, partial cds",1,2026-12-09T13:16:15Z
+PZ941658.1,cal,test,Penicillium expansum,Penicillium,Ascomycota,Eurotiales,470,"Penicillium expansum isolate ST886.20 calmodulin (CaM) gene, partial cds",1,2026-12-09T13:16:15Z
+PZ662438.1,cal,test,Alternaria alternata,Alternaria,Ascomycota,Pleosporales,507,"Alternaria alternata isolate BG96li calmodulin gene, partial cds",1,2026-12-09T13:16:15Z
+QB173148.1,cal,test,Sporothrix globosa,Sporothrix,Ascomycota,Ophiostomatales,779,"Sporothrix globosa strain SHJU24121803 calmodulin (CAL) gene, partial cds",1,2026-12-09T13:16:15Z
+PZ191006.1,gapdh,test,Stemphylium eturmiunum,Stemphylium,Ascomycota,Pleosporales,446,"Stemphylium eturmiunum isolate KSV66 glyceraldehyde-3-phosphate dehydrogenase (GAPDH) gene, partial cds",1,2026-12-09T13:16:15Z
+LC848219.1,gapdh,test,Alpova venosus,Alpova,Basidiomycota,Boletales,500,"Alpova venosus K313 gpd gene for glyceraldehyde 3-phosphate dehydrogenase, partial cds",1,2026-12-09T13:16:15Z
+PX961620.1,gapdh,test,Stemphylium beticola,Stemphylium,Ascomycota,Pleosporales,564,"Stemphylium beticola isolate SLU_birch_25 glyceraldehyde 3-phosphate dehydrogenase (gpd) gene, partial cds",1,2026-12-09T13:16:15Z
+EF685122.1,gapdh,test,Lactarius horakii,Lactarius,Basidiomycota,Russulales,799,"Lactarius horakii isolate Java9983 glyceraldehyde 3-phosphate dehydrogenase (gpd) gene, partial cds",1,2026-12-09T13:16:15Z
+PX605338.1,gapdh,test,Alternaria atra,Alternaria,Ascomycota,Pleosporales,561,"Alternaria atra strain A61 glyceraldehyde 3-phosphate dehydrogenase (GAPDH) gene, partial cds",1,2026-12-09T13:16:15Z
+PQ121264.1,gapdh,test,Lactarius obrutus,Lactarius,Basidiomycota,Russulales,813,"Lactarius obrutus voucher BF1487 glyceraldehyde 3-phosphate dehydrogenase (gpd) gene, partial cds",1,2026-12-09T13:16:15Z
+PZ709473.1,gapdh,test,Exserohilum rostratum,Exserohilum,Ascomycota,Pleosporales,470,"Exserohilum rostratum isolate ZT glyceraldehyde-3-phosphate dehydrogenase (GAPDH) gene, partial cds",1,2026-12-09T13:16:15Z
+LC848218.1,gapdh,test,Alpova venosus,Alpova,Basidiomycota,Boletales,616,"Alpova venosus K084 gpd gene for glyceraldehyde 3-phosphate dehydrogenase, partial cds",1,2026-12-09T13:16:15Z
+QB065034.1,gapdh,test,Curvularia americana,Curvularia,Ascomycota,Pleosporales,491,"Curvularia americana isolate ER2310 glyceraldehyde-3-phosphate dehydrogenase (GAPDH) gene, partial cds",1,2026-12-09T13:16:15Z
+PQ121262.1,gapdh,test,Lactarius obrutus,Lactarius,Basidiomycota,Russulales,813,"Lactarius obrutus voucher XHW5007 glyceraldehyde 3-phosphate dehydrogenase (gpd) gene, partial cds",1,2026-12-09T13:16:15Z
+PX115393.1,his3,test,Diaporthe eres,Diaporthe,Ascomycota,Diaporthales,441,"Diaporthe eres strain PFRK12 histone H3 gene, partial cds",1,2026-12-09T13:16:15Z
+PV658676.1,his3,test,Colletotrichum fioriniae,Colletotrichum,Ascomycota,Glomerellales,362,"Colletotrichum fioriniae isolate Mg-3 histone H3 (HIS3) gene, partial cds",1,2026-12-09T13:16:15Z
+PZ301898.1,his3,test,Diaporthe longicolla,Diaporthe,Ascomycota,Diaporthales,459,"Diaporthe longicolla strain MF-Fa21-024 histone H3 (his3) gene, partial cds",1,2026-12-09T13:16:15Z
+PV757457.1,his3,test,Calonectria kyotensis,Calonectria,Ascomycota,Hypocreales,431,"Calonectria kyotensis strain CSFF27493 histone H3 (his3) gene, partial cds",1,2026-12-09T13:16:15Z
+PV442381.1,his3,test,Alternaria alternata,Alternaria,Ascomycota,Pleosporales,351,"Alternaria alternata voucher ALA24 ALT0041 histone H3 (H3) gene, partial cds",1,2026-12-09T13:16:15Z
+PZ473149.1,his3,test,Calonectria pseudopteridis,Calonectria,Ascomycota,Hypocreales,427,"Calonectria pseudopteridis isolate YZQ30 histone H3 (his3) gene, partial cds",1,2026-12-09T13:16:15Z
+PX115400.1,his3,test,Diaporthe eres,Diaporthe,Ascomycota,Diaporthales,444,"Diaporthe eres strain PFRK22 histone H3 gene, partial cds",1,2026-12-09T13:16:15Z
+PV461849.1,his3,test,Ilyonectria ilicicola,Ilyonectria,Ascomycota,Hypocreales,496,"Ilyonectria ilicicola isolate LGF36-1-2-12 histone H3 gene, partial cds",1,2026-12-09T13:16:15Z
+OQ262216.1,his3,test,Calonectria imperata,Calonectria,Ascomycota,Hypocreales,436,"Calonectria imperata strain AR7 histone H3 (H3) gene, partial cds",1,2026-12-09T13:16:15Z
+PV619048.1,his3,test,Alternaria alternata,Alternaria,Ascomycota,Pleosporales,356,"Alternaria alternata strain cc_15 histone H3 (HIS3) gene, partial cds",1,2026-12-09T13:16:15Z
+PZ454097.1,LSU,test,Dictyocheirospora rotunda,Dictyocheirospora,Ascomycota,Pleosporales,839,"Dictyocheirospora rotunda isolate KUNCC 21-0096 large subunit ribosomal RNA gene, partial sequence",1,2026-12-09T13:16:15Z
+QB387442.1,LSU,test,Ramariopsis crocea,Ramariopsis,Basidiomycota,Agaricales,609,"Ramariopsis crocea voucher RHP 3729 (TENN-F-033758) large subunit ribosomal RNA gene, partial sequence",1,2026-12-09T13:16:15Z
+PZ454099.1,LSU,test,Sclerococcum xiaokongense,Sclerococcum,Ascomycota,Sclerococcales,863,"Sclerococcum xiaokongense isolate KUNCC 21-0593 large subunit ribosomal RNA gene, partial sequence",1,2026-12-09T13:16:15Z
+AB178262.1,LSU,test,Golubevia pallescens,Golubevia,Basidiomycota,Golubeviales,568,"Golubevia pallescens gene for large subunit ribosomal RNA, partial sequence, strain: MAFF 410168",1,2026-12-09T13:16:15Z
+PZ013708.1,LSU,test,Torula srijayewardenepurensis,Torula,Ascomycota,Pleosporales,750,"Torula srijayewardenepurensis isolate MBSZU 25-117 large subunit ribosomal RNA gene, partial sequence",1,2026-12-09T13:16:15Z
+AB177555.1,LSU,test,Exobasidium kishianum,Exobasidium,Basidiomycota,Exobasidiales,565,"Exobasidium kishianum gene for large subunit ribosomal RNA, partial sequence, strain: MAFF 238624",1,2026-12-09T13:16:15Z
+QB394668.1,LSU,test,Saturnispora silvae,Saturnispora,Ascomycota,Pichiales,561,"Saturnispora silvae isolate INR1 large subunit ribosomal RNA gene, partial sequence",1,2026-12-09T13:16:15Z
+AB177565.1,LSU,test,Exobasidium woronichinii,Exobasidium,Basidiomycota,Exobasidiales,566,"Exobasidium woronichinii gene for large subunit ribosomal RNA, partial sequence, strain: MAFF 238667",1,2026-12-09T13:16:15Z
+QB173837.1,LSU,test,Fusarium fabacearum,Fusarium,Ascomycota,Hypocreales,890,"Fusarium fabacearum isolate CPC 25801 large subunit ribosomal RNA gene, partial sequence",1,2026-12-09T13:16:15Z
+QB387440.1,LSU,test,Ramariopsis californica,Ramariopsis,Basidiomycota,Agaricales,682,"Ramariopsis californica voucher RHP 4124 (TENN-F-036661) large subunit ribosomal RNA gene, partial sequence",1,2026-12-09T13:16:15Z
