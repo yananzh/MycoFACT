@@ -1,0 +1,75 @@
+LOCUS       PQ121261                 816 bp    DNA     linear   PLN 28-AUG-2026
+DEFINITION  Lactarius obrutus voucher XHW4682 glyceraldehyde 3-phosphate
+            dehydrogenase (gpd) gene, partial cds.
+ACCESSION   PQ121261
+VERSION     PQ121261.1
+KEYWORDS    .
+SOURCE      Lactarius obrutus
+  ORGANISM  Lactarius obrutus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Russulales; Russulaceae; Lactarius.
+REFERENCE   1  (bases 1 to 816)
+  AUTHORS   Wang,X.-H., Cai,Q., Yu,F.-M., Yang,Z.-L., Zhou,S.-Y., Wang,Z.-R.,
+            Cui,Y.-Y., Wang,Y., Zhang,P., Cao,S.-Q., Zhu,X.-T., Lei,L.,
+            Lu,J.-R., Li,J.-N., Wang,G.-S., Jia,L.-K., Mu,L.-H., Li,G.-M.,
+            Li,M.-X., Yang,B.-Q., Feng,W.-C., Liu,Z.-W., Li,C.-J.-Y., Xu,R.-J.,
+            Bao,S.-X., Li,T.-S., Jia,P.-S., Wu,D.-M., Gao,N., Hyde,K.D., Wu,G.
+            and Zhao,Q.
+  TITLE     New and notable taxa of Basidiomycota on the Qinghai-Xizang Plateau
+            and its surrounding areas
+  JOURNAL   Fungal Divers 133 (1), 235-437 (2025)
+  REMARK    DOI: 10.1007/s13225-025-00558-x
+REFERENCE   2  (bases 1 to 816)
+  AUTHORS   Wang,X.-H.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (01-AUG-2024) CAS Key Laboratory for Plant Diversity and
+            Biogeography of East Asia, Kunming Institute of Botany, Chinese
+            Academy of Sciences, Lanhei Road 132, Kunming, Yunnan 650201, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..816
+                     /organism="Lactarius obrutus"
+                     /mol_type="genomic DNA"
+                     /isolate="w2942"
+                     /specimen_voucher="XHW4682"
+                     /db_xref="taxon:3855427"
+                     /tissue_type="basidiocarp"
+                     /geo_loc_name="China: Yunnan Prov., Shilin Co., Guishan
+                     Town, Xiaotuantian"
+                     /collection_date="26-Sep-2017"
+                     /collected_by="Xiang-Hua Wang"
+                     /note="KUN-HKAS 109667"
+     gene            <1..>816
+                     /gene="gpd"
+     mRNA            join(<1..160,215..332,385..632,685..>816)
+                     /gene="gpd"
+                     /product="glyceraldehyde 3-phosphate dehydrogenase"
+     CDS             join(<1..160,215..332,385..632,685..>816)
+                     /gene="gpd"
+                     /codon_start=3
+                     /product="glyceraldehyde 3-phosphate dehydrogenase"
+                     /protein_id="YAD78485.1"
+                     /translation="RFKGKVEAKDGKLIINGHTITVFQERDPAKIKWGSVGADYVVES
+                     SGVFTTVEKASAHLEGGAKKVIISAPSADAPMFVVGVNLDAYDPKYTVISNASCTTNC
+                     LAPLAKVINDKFGIVEGLMSTIHATTATQKTVDGPSNKDWRGGRAVNGNIIPSSTGAA
+                     KAVGKVIPSLNGKLTGLSFRVPTNDVSVVDLVVRIEKEATYDEIKHAVKEAADGPLKG
+                     "
+ORIGIN      
+        1 gccgcttcaa gggcaaagtc gaggccaagg acggcaagct catcattaac ggtcacacca
+       61 tcactgtctt ccaggagcgt gatcctgcca aaatcaagtg gggttctgtt ggcgctgatt
+      121 acgtcgtcga gtcatctggt gttttcacca cggttgaaaa gtgagtactc acgaggcctg
+      181 tccgtgaaac atactgaaga gtcttcttca tcagagcatc ggcccacttg gagggtggtg
+      241 ctaagaaggt tatcatctcc gcgccgtcgg cagatgcccc tatgttcgtc gttggcgtta
+      301 accttgacgc gtacgacccc aaatacactg tggtaagtat gtttcgaatg catatatacg
+      361 agtctcacgt tatcgcttgc ttagatctcc aatgcatcat gcacgaccaa ctgcttggcg
+      421 cctcttgcga aggttattaa cgacaagttt ggcatcgttg agggcttgat gagcacaatc
+      481 cacgctacga ctgccacaca aaagaccgtt gatggtccct caaacaagga ctggcgtggt
+      541 ggacgtgccg tcaacggcaa cattatccct tcctcaaccg gtgctgctaa ggctgttgga
+      601 aaggtcattc cctccttgaa cggcaaactc acgtacgcag tcgattattc ctcttggtct
+      661 ttgtcggcta aaattctgcg gtagtggtct ttccttccgt gtaccgacga acgatgtttc
+      721 agttgttgat ctcgtagtgc gcatcgagaa agaagccaca tatgatgaga tcaagcacgc
+      781 cgtcaaggag gccgccgatg gccctctcaa gggcat
+//
+

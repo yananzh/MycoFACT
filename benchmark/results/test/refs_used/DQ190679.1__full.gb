@@ -1,0 +1,58 @@
+LOCUS       DQ190679                 463 bp    DNA     linear   PLN 26-JUL-2016
+DEFINITION  Calonectria pteridis strain CBS 111793 histone H3 gene, partial
+            cds.
+ACCESSION   DQ190679
+VERSION     DQ190679.1
+KEYWORDS    .
+SOURCE      Calonectria pteridis (anamorph: Cylindrocladium pteridis)
+  ORGANISM  Calonectria pteridis
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Hypocreomycetidae; Hypocreales; Nectriaceae;
+            Calonectria; Calonectria pteridis species complex.
+REFERENCE   1  (bases 1 to 463)
+  AUTHORS   Crous,P.W., Groenewald,J.Z., Risede,J.M., Simoneau,P. and Hyde,K.D.
+  TITLE     Calonectria species and their Cylindrocladium anamorphs: species
+            with clavate vesicles
+  JOURNAL   Stud. Mycol. 55, 213-226 (2006)
+   PUBMED   18490981
+REFERENCE   2  (bases 1 to 463)
+  AUTHORS   Crous,P.W., Groenewald,J.Z., Risede,J.-M., Simoneau,P. and
+            Hyde,K.D.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (01-SEP-2005) Evolutionary Phytopathology, Centraalbureau
+            voor Schimmelcultures, Uppsalalaan 8, Utrecht 3584 CT, The
+            Netherlands
+FEATURES             Location/Qualifiers
+     source          1..463
+                     /organism="Calonectria pteridis"
+                     /mol_type="genomic DNA"
+                     /strain="CBS 111793; CPC 2372"
+                     /host="Rumohra adiantiformis"
+                     /type_material="culture from holotype of Calonectria
+                     pteridis"
+                     /db_xref="taxon:40267"
+                     /geo_loc_name="USA"
+                     /note="submitted as strain ATCC 34395, but this strain is
+                     listed in ATCC catalog as 'Cylindrocladium macrosporum
+                     Sherbakoff';
+                     anamorph: Cylindrocladium pteridis"
+     mRNA            join(<1..49,104..240,297..>463)
+                     /product="histone H3"
+     CDS             join(<1..49,104..240,297..>463)
+                     /codon_start=1
+                     /product="histone H3"
+                     /protein_id="ABB03216.1"
+                     /translation="RSTGGKAPRKQLASKAARKSAPSTGGVKKPHRYKPGTVALREIR
+                     RYQKSTELLIRKLPFQRLVREIAQDFKSDLRFQSSAIGALQESVESYLVSLFEDTNLC
+                     AIHAKRVTIQSKDIQL"
+ORIGIN      
+        1 aggtccactg gtggcaaggc ccctcgcaag cagctcgctt ccaaggctgg tgagtcaaca
+       61 ccacactgac aacatttcca tcatcacact gacgtcaaca cagcccgcaa gagcgccccc
+      121 tccaccggag gtgtcaagaa gccccaccgc tacaagcccg gtaccgtcgc tctccgtgag
+      181 attcgacgat accagaagtc gaccgagctt ctcatccgca agctcccctt ccagcgtctc
+      241 gtaagtacac atcatcacga aaagtgcctc cgagaacaac cactaacaca taacaggttc
+      301 gtgagattgc ccaggacttc aagagcgacc tccgcttcca gtcctctgcc atcggtgctc
+      361 tccaggagtc cgtcgagtct tacctcgtct ctctcttcga ggacaccaac ctctgcgcca
+      421 tccacgccaa gcgtgtcacc atccagtcca aggacatcca gct
+//
+

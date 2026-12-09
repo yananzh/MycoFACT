@@ -1,0 +1,65 @@
+LOCUS       AY748985                 898 bp    DNA     linear   PLN 26-JUL-2016
+DEFINITION  Alternaria alternata strain FSU512 actin (act1) gene, partial cds.
+ACCESSION   AY748985
+VERSION     AY748985.1
+KEYWORDS    .
+SOURCE      Alternaria alternata
+  ORGANISM  Alternaria alternata
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Dothideomycetes; Pleosporomycetidae; Pleosporales; Pleosporineae;
+            Pleosporaceae; Alternaria; Alternaria sect. Alternaria; Alternaria
+            alternata complex.
+REFERENCE   1  (bases 1 to 898)
+  AUTHORS   Voigt,K., Cozijnsen,A.J., Kroymann,J., Poggeler,S. and Howlett,B.J.
+  TITLE     Phylogenetic relationships between members of the crucifer
+            pathogenic Leptosphaeria maculans species complex as shown by
+            mating type (MAT1-2), actin, and beta-tubulin sequences
+  JOURNAL   Mol. Phylogenet. Evol. 37 (2), 541-557 (2005)
+   PUBMED   16122948
+REFERENCE   2  (bases 1 to 898)
+  AUTHORS   Voigt,K., Cozijnsen,A.J., Poeggeler,S. and Howlett,B.J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (09-SEP-2004) Institute of Microbiology, Fungal Reference
+            Centre, Friedrich Schiller University, Neugasse 24, Jena, Thuringia
+            07743, Germany
+FEATURES             Location/Qualifiers
+     source          1..898
+                     /organism="Alternaria alternata"
+                     /mol_type="genomic DNA"
+                     /strain="FSU512"
+                     /db_xref="taxon:5599"
+                     /clone="1"
+     gene            <1..>898
+                     /gene="act1"
+     mRNA            join(<1..636,686..>898)
+                     /gene="act1"
+                     /product="actin"
+     CDS             join(<1..636,686..>898)
+                     /gene="act1"
+                     /codon_start=1
+                     /product="actin"
+                     /protein_id="AAV69672.1"
+                     /translation="HTFYNELRVAPEEHPVLLTEAPINPKSNREKMTQIVFETFNAPA
+                     FYVSIQAVLSLYASGRTTGIVLDSGDGVTHVVPIYEGFALPHAISRVDMAGRDLTDYL
+                     MKILAERGYTFSTTAEREIVRDIKEKLCYVALDFEQEIQTASQSPSLEKSYELPDGQV
+                     ITIGNERFRAPEALFQPSVLGLESGGIHVTTFNSIMKCDVDVRKDLYGNIVMSGGTTM
+                     YPGISDRMQKEITALAPSSMKVKIIAPPERKYSVWIGGSILASLSTFQQMWISKQEYD
+                     ESGPSIA"
+ORIGIN      
+        1 cacactttct acaacgagct gcgtgttgcc cccgaggagc accccgtcct gctcaccgag
+       61 gctcccatca accccaagtc caaccgtgag aagatgacac agattgtttt cgagaccttc
+      121 aacgctcccg ctttctacgt ctccattcag gccgtcctgt ccctgtacgc ctccggacgt
+      181 accaccggta tcgttcttga ctccggtgac ggtgtcactc acgttgtccc catttacgag
+      241 ggtttcgctc ttccccacgc catttcccgt gtcgacatgg ctggtcgtga tctgactgac
+      301 tacctcatga agatcttggc tgagcgcggt tacaccttct ccaccactgc cgagcgagaa
+      361 atcgtccgtg acatcaagga gaagctctgc tacgtcgctc tcgacttcga gcaggagatc
+      421 cagaccgcca gccagtcccc cagcttggag aagtcctacg agcttcctga cggtcaagtc
+      481 atcaccattg gcaacgagcg tttccgtgct cccgaggctc tcttccagcc ttccgtcttg
+      541 ggtcttgaga gcggtggtat ccacgtcacc actttcaact ccatcatgaa gtgcgatgtc
+      601 gacgtcagga aagacctgta cggcaacatt gtcatggtat gttacatgct acaatcctgc
+      661 agagcacaca gctaacagca accagtctgg tggtaccacc atgtaccccg gtatctccga
+      721 ccgtatgcag aaggaaatca ccgccctcgc cccatcctcg atgaaggtca agatcatcgc
+      781 tcccccggag cgcaagtact ccgtctggat cggtggttcc attcttgctt ccctctctac
+      841 cttccagcag atgtggatct caaagcagga gtacgacgag agcggtccct ccatcgcc
+//
+

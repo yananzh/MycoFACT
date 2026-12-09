@@ -1,0 +1,52 @@
+LOCUS       LC871737                 485 bp    DNA     linear   PLN 03-MAY-2025
+DEFINITION  Diaporthe sojae BRIP:76522a gene for histone H3, partial sequence.
+ACCESSION   LC871737
+VERSION     LC871737.1
+KEYWORDS    .
+SOURCE      Diaporthe sojae
+  ORGANISM  Diaporthe sojae
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Sordariomycetidae; Diaporthales; Diaporthaceae;
+            Diaporthe.
+REFERENCE   1
+  AUTHORS   Khan,J., Drenth,A. and Akinsanmi,O.A.
+  TITLE     Identity and sources of Diaporthe species causing Phomopsis graft
+            dieback disease in macadamia nursery plants
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 485)
+  AUTHORS   Khan,J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (01-MAY-2025) Contact:Jahangir Khan The University of
+            Queensland, Centre for Horticultural Science, Queensland Alliance
+            for Agriculture and Food Innovation; Ecosciences Precinct, Dutton
+            Park, Brisbane, Queensland 4102, Australia
+FEATURES             Location/Qualifiers
+     source          1..485
+                     /organism="Diaporthe sojae"
+                     /mol_type="genomic DNA"
+                     /isolation_source="Macadamia integrifolia nursery plants
+                     stem"
+                     /host="Macadamia integrifolia"
+                     /culture_collection="BRIP:76522a"
+                     /db_xref="taxon:165439"
+                     /geo_loc_name="Australia"
+                     /lat_lon="24.8661 S 152.3489 E"
+                     /collection_date="2023-07-01"
+                     /collected_by="Jahangir Khan"
+     gene            <1..>485
+                     /gene="H3"
+     misc_feature    <1..>485
+                     /gene="H3"
+                     /note="histone H3; coding region not specified"
+ORIGIN      
+        1 ggctccccgc aagcagctcg cctccaaggc tgcccgcaag tccgcgccct ccaccggagg
+       61 tgtcaagaag cctcaccgct acaagcctgg taccgtcgct ctgcgtgaga tccgtcgcta
+      121 ccagaagagc accgagctgc tgatccgcaa gctccccttc cagcgtctgg tatgtctgca
+      181 cctcaccaat caatcctcat cctagtgcac cccgctgact gtcgctcgcg ccttgctctc
+      241 caggtccgtg agatcgccca ggacttcaag tccgacctgc gcttccagtc ttccgccatc
+      301 ggtgccctgc aggagtccgt cgagtcttac ctcgtctccc tctttgagga caccaacctg
+      361 tgcgccatcc acgccaagcg tgtcaccatc cagtcggtac gtcacactct cctgacccac
+      421 acgcgccacg cgcattgcgc cttgggacac acacacacac taacaaccgc gcagaaggac
+      481 atcca
+//
+

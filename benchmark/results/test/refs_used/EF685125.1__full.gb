@@ -1,0 +1,60 @@
+LOCUS       EF685125                 800 bp    DNA     linear   PLN 30-JAN-2026
+DEFINITION  Lactarius hatsudake isolate K62 glyceraldehyde 3-phosphate
+            dehydrogenase (gpd) gene, partial cds.
+ACCESSION   EF685125
+VERSION     EF685125.1
+KEYWORDS    .
+SOURCE      Lactarius hatsudake
+  ORGANISM  Lactarius hatsudake
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Russulales; Russulaceae; Lactarius.
+REFERENCE   1  (bases 1 to 800)
+  AUTHORS   Nuytinck,J., Verbeken,A. and Miller,S.L.
+  TITLE     Worldwide phylogeny of Lactarius section Deliciosi inferred from
+            ITS and glyceraldehyde-3-phosphate dehydrogenase gene sequences
+  JOURNAL   Mycologia 99 (6), 820-832 (2007)
+   PUBMED   18333506
+REFERENCE   2  (bases 1 to 800)
+  AUTHORS   Nuytinck,J., Verbeken,A. and Miller,S.L.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (14-JUN-2007) Department of Biology, Ghent University,
+            K.L. Ledeganckstraat 35, Ghent 9000, Belgium
+FEATURES             Location/Qualifiers
+     source          1..800
+                     /organism="Lactarius hatsudake"
+                     /mol_type="genomic DNA"
+                     /isolate="K62"
+                     /specimen_voucher="M. Harkonen KIINA 62 (H)"
+                     /db_xref="taxon:416442"
+                     /tissue_type="sporocarp"
+     gene            <1..>800
+                     /gene="gpd"
+     mRNA            join(<1..159,219..336,392..639,695..>800)
+                     /gene="gpd"
+                     /product="glyceraldehyde 3-phosphate dehydrogenase"
+     CDS             join(<1..159,219..336,392..639,695..>800)
+                     /gene="gpd"
+                     /codon_start=2
+                     /product="glyceraldehyde 3-phosphate dehydrogenase"
+                     /protein_id="ABT17332.1"
+                     /translation="RFKGTIEVKDGKLVIDGHSITVFQERDPANIKWGSVGADYVVES
+                     SGVFTTVDKASAHLKGGAKKVIISAPSADAPMFVVGVNLDAYDPKYTVISNASCTTNC
+                     LAPLAKVINDKFGIVEGLMSTIHATTATQKTVDGPSNKDWRGGRAVNGNIIPSSTGAA
+                     KAVGKVIPALNGKLTGLAFRVPTNDVSVVDLVVRLEKEATYDEIKHAVKE"
+ORIGIN      
+        1 ccgcttcaag ggtacaatcg aagtcaagga cggcaagctc gtcatcgacg gtcactccat
+       61 caccgtcttc caagagcgtg atcctgccaa catcaagtgg ggttctgtcg gcgccgatta
+      121 cgtcgttgaa tcatctggtg ttttcaccac ggttgacaag tgagtgcttg ccngggccca
+      181 tccgtgagac acgctgaaga gnnnntcctc ttcatcagag catcggccca tttgaaaggt
+      241 ggtgctaaga aggtcatcat ttccgcgccg tcggcggatg cccctatgtt cgtcgtcggc
+      301 gttaaccttg acgcatacga ccccaaatac actgtggtaa gtaggtttcn caacgcatat
+      361 atagnngagt gtcacgntca tcgcttgtta gatctccaat gcgtcctgca cgaccaactg
+      421 cttggcgcct cttgcaaagg ttattaacga caagtttggc atcgttgagg gattgatgag
+      481 cacaatccac gcgacgactg ccacacaaaa gaccgtcgat ggtccctcga acaaggactg
+      541 gcgtggtgga cgtgccgtca acggcaacat tatcccttct tcaaccggtg ctgccaaggc
+      601 tgtcggcaag gtcattcctg ccctgaacgg caaactcacg tacgcagntc gattattncc
+      661 tcttgatctt tgtcggctaa cattccgcct atagtggtct tgccttccgt gtgccgacga
+      721 acgatgtttc agttgttgat ctcgtggtgc gcctcgagaa agaagccacg tacgatgaga
+      781 tcaagcacgc agtcaaggag
+//
+

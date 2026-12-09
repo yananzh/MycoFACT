@@ -1,0 +1,88 @@
+LOCUS       NG_055098               3098 bp    DNA     linear   PLN 28-SEP-2018
+DEFINITION  Saturnispora silvae NRRL Y-6725 28S rRNA, partial sequence; from
+            TYPE material.
+ACCESSION   NG_055098
+VERSION     NG_055098.1
+DBLINK      BioProject: PRJNA51803
+KEYWORDS    RefSeq.
+SOURCE      Saturnispora silvae
+  ORGANISM  Saturnispora silvae
+            Eukaryota; Fungi; Dikarya; Ascomycota; Saccharomycotina;
+            Pichiomycetes; Pichiales; Pichiaceae; Saturnispora.
+REFERENCE   1  (bases 1 to 3098)
+  AUTHORS   Kurtzman,C.P., Robnett,C.J. and Basehoar-Powers,E.
+  TITLE     Phylogenetic relationships among species of Pichia, Issatchenkia
+            and Williopsis determined from multigene sequence analysis, and the
+            proposal of Barnettozyma gen. nov., Lindnera gen. nov. and
+            Wickerhamomyces gen. nov
+  JOURNAL   FEMS Yeast Res. 8 (6), 939-954 (2008)
+   PUBMED   18671746
+COMMENT     REVIEWED REFSEQ: This record has been curated by NCBI staff. The
+            reference sequence is identical to EF550215.
+            COMPLETENESS: not full length.
+FEATURES             Location/Qualifiers
+     source          1..3098
+                     /organism="Saturnispora silvae"
+                     /mol_type="genomic DNA"
+                     /strain="NRRL Y-6725"
+                     /culture_collection="NRRL:YEAST:Y-6725"
+                     /type_material="type material of Saturnispora silvae"
+                     /db_xref="taxon:52249"
+                     /note="ex-type culture of Saturnispora silvae"
+     rRNA            <1..>3098
+                     /product="28S ribosomal RNA"
+ORIGIN      
+        1 aaaccaacag ggattgcctc agtagcggcg agtgaagcgg caaaagctcc attttgaaag
+       61 ctcttcggag cgttgtagat tggtgggaag ctaacggctg gtgggagacc aagtcctctg
+      121 gaacgaggcg ccatagaggg tgagagcccc gtgtgtctcc tttaccgacc tttcagcccc
+      181 ctccgcggag tcgagttgtt tgggaatgca gctctaagtg ggtggtaaat tccatctaag
+      241 gctaaatatt ggcgagagac cgatagcgaa caagtacagt gatggaaaga tgaaaagcac
+      301 tttgaaaaga gagtgaaaca gtacgtgaaa ttgttgaaag ggaagggtat ttggcccgac
+      361 atgggtccta tgcaccgttg cctctcgtgg gcggcgctct gcttgggcct gggccagcgt
+      421 cagtttggag ggggcgagaa gggttttggg gagttgccta gcaattcccc tttgctagat
+      481 tgccccacac cggactgagg accgccatct gtaggatgct ggcacaacgg ccaaataccg
+      541 cccgtcttga aacatggacc aaggagtcta acatctatgc aagtatttgg gtgtcaaacc
+      601 ctcatgcgca atgaaagtga acgtaggtca gacctctcga gggcatgatc gaccgatccc
+      661 gatgtttatc ggaaggattt gagtaagagc atagctgttg ggacccgaaa gatggtgaac
+      721 tatgcctgaa tagggtgaag ccagaggaaa ctctggtgga ggctcgtagc ggttctgacg
+      781 tgcaaatcga tcgtcgaatt tgggtatagg ggcgaaagac taatcgaacc atctagtagc
+      841 tggttcccac cgaagtttct ctcaggatag cagttgcaaa tatcagtttt atgcggtaaa
+      901 gcgaatgatt agaagtgccg gggcggtaaa cgcctcacct tattctcaaa ctttcaatgt
+      961 gtaagaagcc cttgttactt agttgaacgt gggccttcga atgaatagca attagtgggc
+     1021 catttttggt aagcagaact ggcgatgcgg gatgaaccga acgcgaggtt aaggtgccgg
+     1081 aatacacgct catcagacac cacaaaaggt gttagttcat ctagacagcc ggacggtggc
+     1141 catggaagtc ggaatccgct aaggagtgtg taacaactca ccggccgaat gaactagccc
+     1201 tgaaaatgga tggcgctcaa gcgtgttacc tataccttgc cgtcagagca ttgctttgac
+     1261 gagtaggtgg gcgtgggggt tgtgacgaag ccttgggtgt gaacctgggt cgaacggccc
+     1321 ctagtgcaga tcttggtgga agtagcaaat attcaaatga gaactttgaa gactgaagtg
+     1381 gggaaaggtt ccacgacaac agcagttgga cgtgggtcag tcgatcctaa gagatgggga
+     1441 agctccgttt caaagctcgc tatttatagc ggcaccatcg aaagggaatc cggttaatat
+     1501 tccggaactt ggatatggat tctgcacggc aacgtaacag aatgcggcga cgtcggcagg
+     1561 agccctggga ggagttttct tttcttctta acagcttatc accctggaat tggtttatcc
+     1621 ggagatgggg tcttatggct ggaagagcgt cccccttgtt tgggacgtcc ggtgcgcttc
+     1681 tgacggccct tgaaaagccg caggaaggaa tagttttcat gccaagtcgt actcataacc
+     1741 gcagcaggtc tccaaggtta acagcctcta gttgatagaa taatgtagat aagggaagtc
+     1801 ggcaaaatag atccgtaact tcgggaaaag gattggctct aagggttggc ctcacggcaa
+     1861 ttaacaacca acttagaact ggtacggacc aggggaatct gactgtctaa ttaaaacata
+     1921 gcattgcgat ggtcagaaag tgatgttgac gcaatgtgat ttctgcccag tgctctgaat
+     1981 gtcaaagtga agagattcaa ccaagcgcgg gtaaacggcg ggagtaacta tgactctctt
+     2041 aaggtagcca aatgcctcgt catctaatta gtgacgcgca tgaatggatt aacgagattc
+     2101 ctactgtctc tatctactat ctagcgaaac cacagccaag ggaacgggct tggcagaatc
+     2161 agcggggaaa gaagaccctg ttgagcttga ctctagtttg acattgtgaa aagacataga
+     2221 gggtgtagaa taagtgggag ctccggcgcc agtgaaatac cactaccttt atcgtctttt
+     2281 tacttattca atgaggcgga gctggtccat gttgaccacg ttctagcatt aagcgtcctt
+     2341 gtggcgtgat ccgggttgga gacattgtca ggtggggagt ttggctgggg cggcacatct
+     2401 gttaaacgat aacgcagatg tcctaagggg gactcatgga gaacagaaat ctccagtaga
+     2461 acaaaagggt aaaagtcccc ttgattttga ttttcagtgt gaatacaaac catgaaagtg
+     2521 tggcctatcg atcctttagt ccctcggaat ttgaggctag aggtgccaga aaagttacca
+     2581 cagggataac tggcttgtgg cagtcaagcg ctcatagcga cattgctttt tgattcttcg
+     2641 atgtcggctc ttcctatcat accgaagcag aattcggtaa gcgttggatt gttcacccac
+     2701 taatagggaa cgtgagctgg gtttagaccg tcgtgagaca ggttagtttt accctactga
+     2761 tgaatgttgt cgcaatagta attgaactta gtacgagagg aaccgttcat tcagataatt
+     2821 ggtttttgcg gctgtctgag cagacatcgc cgcgaagcta ccatctgctg gataatggct
+     2881 gaacgcctct aagtcagaat ccatgctaga acgcgacgat tttttgccct gcacatccta
+     2941 gacggataag aataagaacg tttgttcgca gtaccacagc aggctggcac cgggcgcgtc
+     3001 gcggaaaggc ggcgtgtctt gccggcggat gtcaatgtca ccatgcgcgg ggataaatcc
+     3061 tttgcatacg acttaaacgt gcaacggggt attgtaag
+//
+

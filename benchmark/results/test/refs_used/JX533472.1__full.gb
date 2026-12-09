@@ -1,0 +1,52 @@
+LOCUS       JX533472                 490 bp    DNA     linear   PLN 17-DEC-2015
+DEFINITION  Puccinia recondita voucher MIN870610 elongation factor 1 alpha
+            (tef1) gene, partial cds.
+ACCESSION   JX533472
+VERSION     JX533472.1
+KEYWORDS    .
+SOURCE      Puccinia recondita
+  ORGANISM  Puccinia recondita
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Pucciniomycotina;
+            Pucciniomycetes; Pucciniales; Pucciniaceae; Puccinia.
+REFERENCE   1  (bases 1 to 490)
+  AUTHORS   Liu,M., Szabo,L.J., Hambleton,S., Anikster,Y. and Kolmer,J.A.
+  TITLE     Molecular Phylogenetic Relationships of the Brown Leaf Rust Fungi
+            on Wheat, Rye, and Other Grasses
+  JOURNAL   Plant Dis. 97 (11), 1408-1417 (2013)
+REFERENCE   2  (bases 1 to 490)
+  AUTHORS   Liu,M., Szabo,L.J., Hambleton,S., Anikster,Y. and Kolmer,J.A.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (23-AUG-2012) Cereal Disease Laboratory, ARS-USDA, 1551
+            Lindig St., Saint Paul, MN 55108, USA
+FEATURES             Location/Qualifiers
+     source          1..490
+                     /organism="Puccinia recondita"
+                     /mol_type="genomic DNA"
+                     /host="Elymus virginicus"
+                     /specimen_voucher="MIN870610"
+                     /db_xref="taxon:27348"
+                     /geo_loc_name="USA"
+     gene            <1..>490
+                     /gene="tef1"
+     mRNA            join(<1..10,79..189,247..310,370..>490)
+                     /gene="tef1"
+                     /product="elongation factor 1 alpha"
+     CDS             join(<1..10,79..189,247..310,370..>490)
+                     /gene="tef1"
+                     /codon_start=3
+                     /product="elongation factor 1 alpha"
+                     /protein_id="AGR45396.1"
+                     /translation="VDSGKSTTTGHLIYKCGGIDKRTIEKFEKEAAELGKGSFKYAWV
+                     LDKLKAERERGITIDIALWKFETPKYYVTVIDAPGHRDFIKNMITGTSQADCAILII"
+ORIGIN      
+        1 acgtcgattc gtaagtcgtg ccttcattcc cctaaactcc actccgcgca ctaatcactc
+       61 atctatyaat tccctcagtg gcaaatcgac caccactggt cacttgatct acaagtgcgg
+      121 tggtattgat aagcgaacaa ttgaaaagtt cgagaaggag gctgctgagt tgggtaaagg
+      181 atccttcaag taagttgctt aacatcaccc gtacctcctt gtctcactac taatacttca
+      241 taataggtac gcatgggtac ttgacaagct gaaagctgaa cgtgagcgtg gtatcaccat
+      301 cgatattgct gtaagtcgct cgtgagattt ctcagagttg tggcacagca ctgatcactt
+      361 tcagtacagc tatggaagtt cgaaaccccc aagtactacg tcaccgtcat cgacgcccct
+      421 ggacatcgtg atttcatcaa gaacatgatc accggtacyt cccaagccga ttgtgctatc
+      481 ctcatcattg
+//
+

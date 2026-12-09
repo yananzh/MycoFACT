@@ -1,0 +1,71 @@
+LOCUS       PQ834432                1326 bp    DNA     linear   PLN 17-FEB-2025
+DEFINITION  Choanephora cucurbitarum translation elongation factor 1-alpha
+            (EF-1alpha) gene, partial cds.
+ACCESSION   PQ834432
+VERSION     PQ834432.1
+KEYWORDS    .
+SOURCE      Choanephora cucurbitarum
+  ORGANISM  Choanephora cucurbitarum
+            Eukaryota; Fungi; Fungi incertae sedis; Mucoromycota;
+            Mucoromycotina; Mucoromycetes; Mucorales; Mucorineae;
+            Choanephoraceae; Choanephoroideae; Choanephora.
+REFERENCE   1  (bases 1 to 1326)
+  AUTHORS   Deng,D. and Zhu,Z.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (03-JAN-2025) Institute of Crop Science, Chinese Academy
+            of Agricultural Sciences, 12 Zhongguancun South Street, BeiJing,
+            Peking 100081, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..1326
+                     /organism="Choanephora cucurbitarum"
+                     /mol_type="genomic DNA"
+                     /db_xref="taxon:101091"
+     gene            <1..>1326
+                     /gene="EF-1alpha"
+     mRNA            join(<1..1095,1196..>1326)
+                     /gene="EF-1alpha"
+                     /product="translation elongation factor 1-alpha"
+     CDS             join(<1..1095,1196..>1326)
+                     /gene="EF-1alpha"
+                     /codon_start=1
+                     /product="translation elongation factor 1-alpha"
+                     /protein_id="XOK25883.1"
+                     /translation="GKSTTTGHLIYKCGGIDKRTIEKFEKEAAELGKGSFKYAWVLDK
+                     LKAERERGITIDIALWKFETPKYHVTVIDAPGHRDFIKNMITGTSQADCAILIIAGGT
+                     GEFEAGISKDGQTREHALLAFTLGVRQLIVAINKMDTTKWSEARYTEIVKEVSSFIKK
+                     IGFNPKAVPFVPISGWHGDNMLDESTNMPWFKGWKKETKAGEKTGKTLLEAIDAIEPP
+                     VRPSDKPLRLPLQDVYKIGGIGTVPVGRVETGVIKAGMVVTFAPAAVTTEVKSVEMHH
+                     ETLTEGLPGDNVGFNVKNVSVKDIRRGNVCSDSKNDPAKEAGSFTAQVIILNHPGQIG
+                     AGYAPVLDCHTAHIACKFSELIEKIDRRSGKKLEDAPKFVKSGDSAIVKMVPSKPMCV
+                     EAYTDYPPLGRFAVRD"
+     gap             1096..1195
+                     /estimated_length=unknown
+ORIGIN      
+        1 ggtaaatcta ctaccactgg tcacttgatt tacaagtgtg gtggtattga caagcgtacc
+       61 attgaaaagt tcgaaaagga agccgctgaa ctcggtaagg gttccttcaa gtacgcctgg
+      121 gttcttgaca agcttaaggc tgaacgtgaa agaggtatca ccatcgatat tgctctctgg
+      181 aagttcgaaa cccccaagta ccacgttacc gttattgatg ctcccggtca ccgtgatttc
+      241 atcaagaaca tgattaccgg tacttctcaa gccgattgtg ctattcttat cattgctggt
+      301 ggtactggtg aattcgaagc tggtatctcc aaggatggtc aaacccgtga acacgctctt
+      361 cttgccttca ccttgggtgt ccgtcaattg atcgttgcta tcaacaagat ggataccacc
+      421 aagtggtccg aagcccgtta cactgaaatc gtcaaggaag tctcctcctt catcaagaag
+      481 atcggtttca accccaaggc tgtccccttc gtccccattt ctggctggca cggtgacaac
+      541 atgttggacg aatctaccaa catgccctgg ttcaagggat ggaagaagga aaccaaggct
+      601 ggtgaaaaga ccggtaagac tctcctcgaa gccattgatg ccatcgaacc ccctgttcgt
+      661 ccttccgaca agcctctccg tcttcccctc caagatgtct acaagatcgg tggtatcggt
+      721 actgttcccg ttggtcgtgt tgaaactggt gttattaagg ctggtatggt tgtcactttc
+      781 gctcctgctg ccgtcaccac tgaagttaag tccgtcgaaa tgcaccacga aaccctcact
+      841 gaaggtctcc ccggtgacaa cgtcggtttc aacgtcaaga acgtttccgt caaggatatc
+      901 cgtcgcggta acgtctgttc cgactccaag aacgaccccg ccaaggaagc cggttccttc
+      961 actgctcaag ttattatctt gaaccaccct ggtcaaattg gtgctggtta cgctcctgtc
+     1021 ctcgattgtc acactgctca catcgcctgt aagttctctg aattgattga aaagattgac
+     1081 cgtcgttctg gtaagnnnnn nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn
+     1141 nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn nnnnnnnnnn nnnnnaaatt
+     1201 ggaagatgct cccaagtttg ttaagagcgg tgactctgct atcgtcaaga tggttccttc
+     1261 caagcccatg tgtgttgagg cttacactga ctaccctcct ctcggtcgtt tcgccgtccg
+     1321 tgatat
+//
+

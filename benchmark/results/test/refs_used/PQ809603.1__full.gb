@@ -1,0 +1,51 @@
+LOCUS       PQ809603                 435 bp    DNA     linear   PLN 01-DEC-2026
+DEFINITION  Calocera furcata voucher CBG 090926b translation elongation factor
+            1-alpha (tef1) gene, partial cds.
+ACCESSION   PQ809603
+VERSION     PQ809603.1
+KEYWORDS    .
+SOURCE      Calocera furcata
+  ORGANISM  Calocera furcata
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Dacrymycetes; Dacrymycetales; Dacrymycetaceae; Calocera.
+REFERENCE   1  (bases 1 to 435)
+  AUTHORS   Guan,Qx., Wu,F. and Dai,Y.C.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (23-DEC-2024) Beijing Forestry University, School of
+            Ecology and Nature Conservation, Haidian District, Beijing 100083,
+            China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..435
+                     /organism="Calocera furcata"
+                     /mol_type="genomic DNA"
+                     /isolation_source="fruitbody"
+                     /specimen_voucher="CBG 090926b"
+                     /db_xref="taxon:2780982"
+                     /geo_loc_name="Czechia"
+     gene            <1..>435
+                     /gene="tef1"
+     mRNA            <1..>435
+                     /gene="tef1"
+                     /product="translation elongation factor 1-alpha"
+     CDS             <1..>435
+                     /gene="tef1"
+                     /codon_start=3
+                     /product="translation elongation factor 1-alpha"
+                     /protein_id="XMP25244.1"
+                     /translation="AILIIAAGTGEFEAGISKDGQTREHALLAFTLGVRQLIVAVNKM
+                     DTTKWSESRFEEIIKETSTFIKKVGYNPKAVAFVPISGWHGDNMLEESPNMPWYKGWT
+                     KETKAGVVKGKTLLDAIDAIEPPSRPSDKPLRLPLQDVYKIG"
+ORIGIN      
+        1 gcgctattct catcatcgct gccggtactg gtgagttcga ggctggtatc tccaaggatg
+       61 gccagacccg cgagcatgcc ctcctcgcct tcacgctcgg tgtccgtcag ctcatcgtcg
+      121 ccgtcaacaa gatggacacc accaagtggt ctgagagccg cttcgaggaa atcatcaagg
+      181 agacgtccac cttcatcaag aaggtcggct acaaccccaa ggctgttgcc ttcgtcccca
+      241 tctccggctg gcacggtgac aacatgctcg aggagtcccc caacatgcca tggtacaagg
+      301 gctggaccaa ggagaccaag gctggtgtcg tcaagggcaa gaccctcctc gatgccattg
+      361 atgctattga gcccccatcc cgcccctccg acaagcctct ccgtctcccc ctccaggatg
+      421 tgtacaagat cggtg
+//
+

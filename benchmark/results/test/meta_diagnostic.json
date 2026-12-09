@@ -1,0 +1,11 @@
+{
+  "commit": "ea5a227ccca71e4bfdf4d2f54c29dc5a6453728c",
+  "tag": "bench-v1.0",
+  "frozen": true,
+  "dirty": false,
+  "set": "test",
+  "diagnostic": true,
+  "software_version": "0.3.1",
+  "started_at": "2026-12-09T15:02:44Z",
+  "blast_fetched_at": "2026-12-09T14:12:16Z"
+}

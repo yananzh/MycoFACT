@@ -1,0 +1,76 @@
+LOCUS       AB512242                 906 bp    DNA     linear   PLN 24-JUL-2016
+DEFINITION  Rhizopus azygosporus act-1 gene for actin, partial cds, strain: CBS
+            357.93.
+ACCESSION   AB512242
+VERSION     AB512242.1
+KEYWORDS    .
+SOURCE      Rhizopus azygosporus
+  ORGANISM  Rhizopus azygosporus
+            Eukaryota; Fungi; Fungi incertae sedis; Mucoromycota;
+            Mucoromycotina; Mucoromycetes; Mucorales; Mucorineae;
+            Rhizopodaceae; Rhizopus.
+REFERENCE   1
+  AUTHORS   Abe,A., Asano,K. and Sone,T.
+  TITLE     A proposal of phylogenetic species recognition in the genus
+            Rhizopus
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 906)
+  AUTHORS   Abe,A., Asano,K. and Sone,T.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (09-JUL-2009) Contact:Teruo Sone Hokkaido University,
+            Research Faculty of Agriculture; Kita-9 Nishi-9 Kita-ku, Sapporo,
+            Hokkaido 060-8589, Japan
+FEATURES             Location/Qualifiers
+     source          1..906
+                     /organism="Rhizopus azygosporus"
+                     /mol_type="genomic DNA"
+                     /strain="CBS 357.93"
+                     /type_material="culture from type material of Rhizopus
+                     azygosporus"
+                     /db_xref="taxon:86630"
+     gene            <1..>906
+                     /gene="act-1"
+     CDS             join(<1..501,555..690,742..>906)
+                     /gene="act-1"
+                     /codon_start=2
+                     /product="actin"
+                     /protein_id="BAI48349.1"
+                     /translation="HTFYNELRVAPEEHPVLLTEAPLNPKSNREKMTQIMFETFNAPA
+                     FYVAIQAVLSLYASGRTTGIVLDSGDGVTHTVPIYEGYALPHAILRLDMAGRDLTDYL
+                     MRILAERGHAFTTTAEREIVRDIKEKLCYVALDFEQEMQTAAQSSALEKSYELPDGQV
+                     ITVGNERFRAPEALFQPALLGHESVGIHETTYNSIMKCDVDIRKDLYSNIVMSGGTTM
+                     YPGIADRMQKEITALAPSSMKIKIVAPPERKYSVWIGGSILASLSTFQQ"
+     exon            <1..501
+                     /gene="act-1"
+                     /number=1
+     intron          502..554
+                     /gene="act-1"
+                     /number=1
+     exon            555..690
+                     /gene="act-1"
+                     /number=2
+     intron          691..741
+                     /gene="act-1"
+                     /number=2
+     exon            742..>906
+                     /gene="act-1"
+                     /number=3
+ORIGIN      
+        1 ccacaccttc tataacgaac ttcgtgttgc ccccgaggaa caccctgttc ttttgactga
+       61 agctcctttg aatcctaagt ccaaccgtga gaagatgact caaatcatgt ttgaaacctt
+      121 caatgctcct gctttctatg ttgccattca agctgttctt tctttatatg cctctggtcg
+      181 taccactggt atcgttcttg actctggtga tggtgttacc cacactgtcc ccatctatga
+      241 aggttatgcc cttcctcacg ccatcttgcg tttggatatg gctggtcgtg acttgactga
+      301 ctacttgatg cgtatccttg ctgaacgtgg tcatgctttc accactactg ccgaacgtga
+      361 aatcgttcgt gacatcaagg aaaagctctg ttatgttgct cttgactttg aacaagaaat
+      421 gcaaactgct gctcaatctt ctgcccttga aaagtcttat gagcttcctg atggtcaagt
+      481 cattactgtt ggtaatgaac ggtaagtctt cacataaact ttttatcgag tttattattt
+      541 atacgttcat atagtttccg tgctcccgaa gctctcttcc aacctgccct cttgggtcat
+      601 gaatctgttg gtattcacga aaccacttac aactctatca tgaagtgtga tgttgatatc
+      661 cgtaaggact tgtactccaa cattgtcatg gtatgtttat atttttgatg ggaaaaagaa
+      721 tgtttactta tctttaaata gtctggtggt actaccatgt atcctggtat tgctgaccgt
+      781 atgcaaaagg aaattactgc tcttgcacct tcttccatga agatcaagat cgttgctcct
+      841 cccgaaagaa aatactctgt ctggatcggt ggttccatct tggcttctct ttctaccttc
+      901 caacaa
+//
+

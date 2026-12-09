@@ -1,0 +1,58 @@
+LOCUS       KX840299                 561 bp    DNA     linear   PLN 05-APR-2017
+DEFINITION  Pleurotus pulmonarius strain YAASM3478 translation elongation
+            factor EF1-alpha (tef1) gene, partial cds.
+ACCESSION   KX840299
+VERSION     KX840299.1
+KEYWORDS    .
+SOURCE      Pleurotus pulmonarius
+  ORGANISM  Pleurotus pulmonarius
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pleurotineae;
+            Pleurotaceae; Pleurotus.
+REFERENCE   1  (bases 1 to 561)
+  AUTHORS   Li,J., He,X., Liu,X.B., Yang,Z.L. and Zhao,Z.W.
+  TITLE     Species clarification of oyster mushrooms in China and their DNA
+            barcoding
+  JOURNAL   Mycol. Prog. 16 (3), 191-203 (2017)
+REFERENCE   2  (bases 1 to 561)
+  AUTHORS   Li,J., Liu,X.B., He,X., Yang,Z.L. and Zhao,Z.W.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (12-SEP-2016) Key Laboratory for Plant Diversity and
+            Biogeography of East Asia, Kunming Institute of Botany, Chinese
+            Academy of Sciences, 132#, Lanhei Road, Kunming, Yunnan 650201,
+            China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..561
+                     /organism="Pleurotus pulmonarius"
+                     /mol_type="genomic DNA"
+                     /strain="YAASM3478"
+                     /db_xref="taxon:28995"
+     gene            <1..>561
+                     /gene="tef1"
+     mRNA            join(<1..181,234..370,420..>561)
+                     /gene="tef1"
+                     /product="translation elongation factor EF1-alpha"
+     CDS             join(<1..181,234..370,420..>561)
+                     /gene="tef1"
+                     /codon_start=2
+                     /product="translation elongation factor EF1-alpha"
+                     /protein_id="ARD09132.1"
+                     /translation="KNMITGTSQADCAILIIAAGTGEFEAGISKDGQTREHALLAFTL
+                     GVRQLIVAINKMDTTKWSEDRFNEIIKETSNFIKKVGYNPKAVAFVPISGWHGDNMLE
+                     ESTNMPWYKGWTKETKAGVVKGKTLLDAIDAIEPPVRPSDKPLRLPLQDVY"
+ORIGIN      
+        1 caagaacatg atcactggta cttcccaggc cgattgtgct atcctcatca ttgccgctgg
+       61 tactggtgaa ttcgaagctg gtatctccaa ggatggccag acccgtgaac acgctctcct
+      121 tgccttcact ctcggtgtcc gtcaactcat cgttgccatc aacaagatgg acaccaccaa
+      181 ggtttgtgac tcgcatctaa cagttgtgac tcagccagct gaaatttgaa cagtggagcg
+      241 aggaccgatt caacgaaatc atcaaggaaa cctccaactt catcaagaag gtcggctaca
+      301 accccaaggc cgtcgctttc gtccccatct caggatggca cggtgacaac atgttggagg
+      361 agtctaccaa gtaagtgttt cgatcgatct aaagaggcag cgatcttacc attttccagc
+      421 atgccatggt acaagggctg gaccaaggag accaaggctg gtgtcgtcaa gggcaagacc
+      481 ctcctcgatg ccatcgatgc catcgaaccc cccgtccgcc catccgacaa gcccctccgt
+      541 cttcctctcc aggatgttta c
+//
+

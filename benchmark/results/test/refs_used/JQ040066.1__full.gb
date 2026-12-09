@@ -1,0 +1,49 @@
+LOCUS       JQ040066                 415 bp    DNA     linear   PLN 20-MAR-2012
+DEFINITION  Glomerella acutata isolate CC#1 histone H3 gene, partial cds.
+ACCESSION   JQ040066
+VERSION     JQ040066.1
+KEYWORDS    .
+SOURCE      Colletotrichum acutatum
+  ORGANISM  Colletotrichum acutatum
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Hypocreomycetidae; Glomerellales; Glomerellaceae;
+            Colletotrichum; Colletotrichum acutatum species complex.
+REFERENCE   1  (bases 1 to 415)
+  AUTHORS   Polashock,J. and Oudemans,P.V.
+  TITLE     Characterization of Colletotrichum acutatum infecting Vaccinium
+            spp.
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 415)
+  AUTHORS   Polashock,J. and Oudemans,P.V.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (17-NOV-2011) Genetic Improvement of Fruits and
+            Vegetables, USDA-ARS, 125A Lake Oswego Rd., Chatsworth, NJ 08019,
+            USA
+FEATURES             Location/Qualifiers
+     source          1..415
+                     /organism="Colletotrichum acutatum"
+                     /mol_type="genomic DNA"
+                     /isolate="CC#1"
+                     /host="Vaccinium macrocarpon"
+                     /db_xref="taxon:27357"
+                     /geo_loc_name="USA"
+                     /note="teleomorph: Glomerella acutata"
+     mRNA            join(<1..186,249..>415)
+                     /product="histone H3"
+     CDS             join(<1..186,249..>415)
+                     /codon_start=1
+                     /product="histone H3"
+                     /protein_id="AFD61620.1"
+                     /translation="RSTGGKAPRKQLASKAARKSAPSTGGVKKPHRYKPGTVALREIR
+                     RYQKSTELLIRKLPFQRLVREIAQDFKSDLRFQSSAIGALQESVESYLVSLFEDTNLC
+                     AIHAKRVTIQSKDIQL"
+ORIGIN      
+        1 aggtccactg gtggcaaggc tccccgcaag cagctcgcct ccaaggccgc ccgcaagagc
+       61 gccccctcca ccggaggtgt caagaagcct caccgctaca agcccggtac cgtcgctctt
+      121 cgtgagattc gtcgctacca gaagtccacc gagcttctga tccgcaagct ccccttccag
+      181 cgtctggtaa gtcgcgaacc acacaccgcg ctttcccaat agcttggtct aacactctac
+      241 tctcccaggt tcgtgagatt gcccaggact tcaagtccga tcttcgcttc cagtcttcgg
+      301 ccattggcgc ccttcaggag tccgtcgagt cttacctcgt ctccctcttc gaggacacca
+      361 acctgtgcgc catccacgcc aagcgtgtca ccatccagtc caaggacatc cagct
+//
+

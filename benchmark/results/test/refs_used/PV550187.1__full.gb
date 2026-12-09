@@ -1,0 +1,56 @@
+LOCUS       PV550187                 506 bp    DNA     linear   PLN 18-JUL-2025
+DEFINITION  Penicillium websterae strain MST:F28468 calmodulin (cmdA) gene,
+            partial cds.
+ACCESSION   PV550187
+VERSION     PV550187.1
+KEYWORDS    .
+SOURCE      Penicillium websterae
+  ORGANISM  Penicillium websterae
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Eurotiomycetes; Eurotiomycetidae; Eurotiales; Aspergillaceae;
+            Penicillium.
+REFERENCE   1  (bases 1 to 506)
+  AUTHORS   Tan,Y.P. and Minns,S.A.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (22-APR-2025) Queensland Department of Primary
+            Industries, Queensland Plant Pathology Herbarium, 41 Boggo Road,
+            Dutton Park, Queensland 4102, Australia
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: SPAdes v. 4.1.0
+            Sequencing Technology :: Illumina
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..506
+                     /organism="Penicillium websterae"
+                     /mol_type="genomic DNA"
+                     /strain="MST:F28468"
+                     /isolation_source="leaf litter"
+                     /type_material="holotype of Penicillium websterae"
+                     /db_xref="Fungorum:903792"
+                     /db_xref="taxon:3450388"
+                     /geo_loc_name="Australia"
+                     /collection_date="2003"
+     gene            <1..>506
+                     /gene="cmdA"
+     mRNA            join(<1..14,92..107,211..336,392..>506)
+                     /gene="cmdA"
+                     /product="calmodulin"
+     CDS             join(<1..14,92..107,211..336,392..>506)
+                     /gene="cmdA"
+                     /codon_start=3
+                     /product="calmodulin"
+                     /protein_id="XRS46003.1"
+                     /translation="FSLFDKDGDGQITTKELGTVMRSLGQNPSESELQDMINEVDADN
+                     NGTIDFPEFLTMMARKMKDTDSEEEIREAFKVFDRDNNGFISAAEL"
+ORIGIN      
+        1 ccttctccct gtttgtgagt gattctaaat acagttcgaa gacgtggttg tcgaaaacat
+       61 gctgaccgga gtttgttttg ttgcgaaata ggacaaggat ggcgatggta cgtggtggtc
+      121 gcgcccgaca gctctcagtc gagcccacaa cagtctcctc tgcgatggaa cttcaaaaga
+      181 aattattcta acatataatt ctactaatag gacaaattac caccaaggag cttggcaccg
+      241 tcatgcgctc gctgggccag aacccctccg agtctgagtt gcaggacatg atcaacgagg
+      301 ttgacgccga caacaacggc accattgact tccctggtac ttgactataa cccactgata
+      361 taaatgagag acggctactg acccgcgcta gaattcctca ccatgatggc tcgtaagatg
+      421 aaggacaccg attccgagga ggagatccgc gaggcattca aggtcttcga tcgcgataac
+      481 aacggtttca tttccgccgc cgagct
+//
+

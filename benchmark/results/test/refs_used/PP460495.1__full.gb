@@ -1,0 +1,58 @@
+LOCUS       PP460495                 456 bp    DNA     linear   PLN 17-MAR-2024
+DEFINITION  Lasiodiplodia laeliocattleyae strain COUFAL0523 beta-tubulin (tub)
+            gene, partial cds.
+ACCESSION   PP460495
+VERSION     PP460495.1
+KEYWORDS    .
+SOURCE      Lasiodiplodia laeliocattleyae
+  ORGANISM  Lasiodiplodia laeliocattleyae
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Dothideomycetes; Dothideomycetes incertae sedis; Botryosphaeriales;
+            Botryosphaeriaceae; Lasiodiplodia.
+REFERENCE   1  (bases 1 to 456)
+  AUTHORS   Franca,K.R.S., Ferro,M.M.M., Feijo,F.M., Silva,S.J.C., Melo,M.P.,
+            Lima,G.S.A. and Assuncao,I.P.
+  TITLE     Lasiodiplodia hormozganensis and Lasiodiplodia laeliocattleyae
+            causing crown rot disease on banana fruits in Brazil
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 456)
+  AUTHORS   Franca,K.R.S., Ferro,M.M.M., Feijo,F.M., Silva,S.J.C., Melo,M.P.,
+            Lima,G.S.A. and Assuncao,I.P.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (07-MAR-2024) Setor de Fitossanidade/Centro de
+            Engenharias e Ciencias Agrarias, Universidade Federal de Alagoas,
+            BR 104, Km 85, s/n, Rio Largo, Alagoas 57.100-000, Brazil
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..456
+                     /organism="Lasiodiplodia laeliocattleyae"
+                     /mol_type="genomic DNA"
+                     /strain="COUFAL0523"
+                     /host="Musa sp."
+                     /db_xref="taxon:1871264"
+                     /geo_loc_name="Brazil"
+     gene            <1..>456
+                     /gene="tub"
+     mRNA            join(<1..22,81..122,173..227,288..>456)
+                     /gene="tub"
+                     /product="beta-tubulin"
+     CDS             join(<1..22,81..122,173..227,288..>456)
+                     /gene="tub"
+                     /codon_start=3
+                     /product="beta-tubulin"
+                     /protein_id="WWZ69570.1"
+                     /translation="QIGAAFWQTISGEHGLDGSGVYNGTSDLQLERMNVYFNEASNNK
+                     YVPRAVLVDLEPGTMDAVRAGPFGQLFRPDNFVFGQSGAGNNWAKGHYTEG"
+ORIGIN      
+        1 accaaatcgg tgctgctttc tggtttgttg ccaaaacact cctgctcctg cgccccccgc
+       61 tgacggaagc gacaccatag gcagaccatc tccggcgagc acggcctgga tggctccggt
+      121 gtgtaagtgt gcgccttctc cgccgcgcat ggcaatcgct gacctgtagc agctacaatg
+      181 gcacttcgga cctccaactg gagcgcatga acgtctactt caacgaggta ctctctccat
+      241 aattagacaa acacgtaaag tatggcaatc ttctgaacgc gcagcaggcg tccaacaaca
+      301 agtacgttcc tcgtgctgtc ctcgtcgacc tcgagcccgg caccatggat gccgtccgcg
+      361 ccggcccctt cggccagctc ttccgccccg acaacttcgt cttcggccag tctggtgccg
+      421 gtaacaactg ggccaagggt cactacactg agggta
+//
+

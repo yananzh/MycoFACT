@@ -1,0 +1,61 @@
+LOCUS       JQ325016                 592 bp    DNA     linear   PLN 04-OCT-2016
+DEFINITION  Pseudocercospora eucalyptorum culture CBS:132033 actin (act) gene,
+            partial cds.
+ACCESSION   JQ325016
+VERSION     JQ325016.1
+KEYWORDS    .
+SOURCE      Pseudocercospora eucalyptorum
+  ORGANISM  Pseudocercospora eucalyptorum
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Dothideomycetes; Dothideomycetidae; Mycosphaerellales;
+            Mycosphaerellaceae; Pseudocercospora.
+REFERENCE   1  (bases 1 to 592)
+  AUTHORS   Crous,P.W., Braun,U., Hunter,G.C., Wingfield,M.J., Verkley,G.J.,
+            Shin,H.D., Nakashima,C. and Groenewald,J.Z.
+  TITLE     Phylogenetic lineages in Pseudocercospora
+  JOURNAL   Stud. Mycol. 75 (1), 37-114 (2013)
+   PUBMED   24014898
+REFERENCE   2  (bases 1 to 592)
+  AUTHORS   Crous,P.W., Braun,U., Hunter,G.C., Wingfield,M.J., Verkley,G.J.M.,
+            Shin,H.-D., Nakashima,C. and Groenewald,J.Z.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (28-DEC-2011) Evolutionary Phytopathology, CBS-KNAW
+            Fungal Biodiversity Centre, Uppsalalaan 8, Utrecht, UT 3584 CT, The
+            Netherlands
+FEATURES             Location/Qualifiers
+     source          1..592
+                     /organism="Pseudocercospora eucalyptorum"
+                     /mol_type="genomic DNA"
+                     /host="Eucalyptus deanei"
+                     /culture_collection="CBS:132033"
+                     /culture_collection="CPC:12957"
+                     /db_xref="taxon:161671"
+                     /geo_loc_name="Australia"
+                     /collected_by="B. Summerell"
+     gene            <1..>592
+                     /gene="act"
+     mRNA            join(<1..40,97..127,180..>592)
+                     /gene="act"
+                     /product="actin"
+     CDS             join(<1..40,97..127,180..>592)
+                     /gene="act"
+                     /codon_start=1
+                     /product="actin"
+                     /protein_id="AFK80229.1"
+                     /translation="AGFAGDDAPRAVFPSIVGRPRHHGIMIGMGQKDSYVGDEAQSKR
+                     GILTLRYPIEHGVVTNWDDMEKIWHHTFYNELRVAPEEHPVLLTEAPINPKSNREKMT
+                     QIVFETFNAPAFYVSIQAVLSLYASGRTTGIVLDSGDGVTHVVPIYEGFALPHAISRV
+                     D"
+ORIGIN      
+        1 gccggtttcg ccggtgacga tgcgccacga gctgtctttc gtaagtcact ccataccaac
+       61 gctggccacc gaggcagaag ctgacattat ctgcagcatc cattgtcggc cgaccacgtc
+      121 accatgggta tgcgagactt atccccacaa acctcgagct ttgtctgaca agagcatagt
+      181 atcatgattg gtatgggcca gaaggactcg tacgtcggtg atgaggcaca gagcaagcgt
+      241 ggtattctca ctctgagata cccaatcgag cacggtgttg tcaccaactg ggacgacatg
+      301 gagaagatct ggcatcacac attctacaac gagctgcgtg tcgcccctga ggagcaccca
+      361 gtcctgctca ccgaggctcc aatcaacccg aagagcaacc gtgagaagat gacccagatc
+      421 gtctttgaga ccttcaacgc accagccttc tacgtctcca tccaggctgt gctctccctg
+      481 tacgcctctg gtcgtaccac tggtatcgtg cttgactccg gtgatggtgt cactcacgtt
+      541 gtccccattt acgaaggttt cgctcttcca cacgccatct cccgtgtcga ca
+//
+

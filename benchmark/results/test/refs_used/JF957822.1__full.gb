@@ -1,0 +1,42 @@
+LOCUS       JF957822                 705 bp    DNA     linear   PLN 04-OCT-2011
+DEFINITION  Fusarium oxysporum f. sp. carthami isolate EF1-21RD translation
+            enlongation factor 1-alpha (EF1-a) gene, partial sequence.
+ACCESSION   JF957822
+VERSION     JF957822.1
+KEYWORDS    .
+SOURCE      Fusarium oxysporum f. sp. carthami
+  ORGANISM  Fusarium oxysporum f. sp. carthami
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Hypocreomycetidae; Hypocreales; Nectriaceae;
+            Fusarium; Fusarium oxysporum species complex.
+REFERENCE   1  (bases 1 to 705)
+  AUTHORS   Prasad,R.D., Nageswara Rao,N. and Dinesh Kumar,V.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (28-APR-2011) Plant Pathology, DOR, Rajendranagar,
+            Hyderabad, A.P. 500030, India
+FEATURES             Location/Qualifiers
+     source          1..705
+                     /organism="Fusarium oxysporum f. sp. carthami"
+                     /mol_type="genomic DNA"
+                     /isolate="EF1-21RD"
+                     /db_xref="taxon:447273"
+                     /note="PCR_primers=fwd_name: 13f, rev_name: 13r"
+     gene            complement(<1..>705)
+                     /gene="EF1-a"
+                     /note="translation enlongation factor 1-alpha; coding
+                     region not determined"
+ORIGIN      
+        1 ggaagtacca gtgatcatgt tcttgatgaa atcacggtga ccgggagcgt ctgagcgatg
+       61 tgttagtacg aagagtagaa taaagcatga gcaacaacat accaatgacg gtgacatagt
+      121 agcgaggagt ctcgaacttc cagagagcaa tatcgatggt gataccacgc tcacgctcgg
+      181 ccttgagctt gtcaagaacc caggcgtact tgaaagaacc cttaccgagc tcagcggctt
+      241 cctattgtca aatggttagt ggctgcttga cacgtgacgg tgcgctcatt gggaatggga
+      301 cagggcaaaa acgctcccgt cgctcgagtg gcggggtaaa tgccccacca aaaaaattac
+      361 ggtcatatcg caaaattttt ggtctcgagc ggggtagtgg gcacgtttcg agtcgtaggg
+      421 aaaatcgatg ggtaaaggac gcgcgattga agggaaagtg actaaccttc tcgaacttct
+      481 cgatggttcg cttgtcgata ccaccgcact ggtagatcaa gtgaccggtc tgtgaagcga
+      541 tgtcagcatg ttgtctttgg agaaataccc cgccagatct tggtcgggat tacgatggca
+      601 gataagctca tcatcaaggg tagtactcac agtggtcgac ttgccagagt cgacgtggcc
+      661 gatgacgacg acgttaaagg tgagtcttgt cctcctttac ccata
+//
+

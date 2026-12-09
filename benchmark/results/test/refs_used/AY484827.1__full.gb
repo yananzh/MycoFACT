@@ -1,0 +1,49 @@
+LOCUS       AY484827                 476 bp    DNA     linear   PLN 26-JUL-2016
+DEFINITION  Penicillium biourgeianum strain NRRL 862 calmodulin gene, partial
+            cds.
+ACCESSION   AY484827
+VERSION     AY484827.1
+KEYWORDS    .
+SOURCE      Penicillium biourgeianum
+  ORGANISM  Penicillium biourgeianum
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Eurotiomycetes; Eurotiomycetidae; Eurotiales; Aspergillaceae;
+            Penicillium.
+REFERENCE   1  (bases 1 to 476)
+  AUTHORS   Peterson,S.W.
+  TITLE     Multilocus DNA sequence analysis shows that Penicillium
+            biourgeianum is a distinct species closely related to P.
+            brevicompactum and P. olsonii
+  JOURNAL   Mycol. Res. 108 (PT 4), 434-440 (2004)
+   PUBMED   15209283
+REFERENCE   2  (bases 1 to 476)
+  AUTHORS   Peterson,S.W.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (21-NOV-2003) Microbial Genomics and Bioprocessing Unit,
+            National Center for Agricultural Utilization Research, 1815 North
+            University Street, Peoria, IL 61604, USA
+FEATURES             Location/Qualifiers
+     source          1..476
+                     /organism="Penicillium biourgeianum"
+                     /mol_type="genomic DNA"
+                     /strain="NRRL 862"
+                     /db_xref="taxon:116969"
+     mRNA            join(<1..29,93..108,165..290,344..>476)
+                     /product="calmodulin"
+     CDS             join(<1..29,93..108,165..290,344..>476)
+                     /codon_start=3
+                     /product="calmodulin"
+                     /protein_id="AAS64237.1"
+                     /translation="EYKEAFSLFDKDGDGQITTKELGTVMRSLGQNPSESELQDMINE
+                     VDADNNGTIDFPEFLTMMARKMKDTDSEEEIREAFKVFDRDNNGFISAAELRHVMTS"
+ORIGIN      
+        1 ccgagtacaa ggaagccttc tccctgtttg tgagtaaccc cacgtgccag ataagcgacc
+       61 ggagaactaa ccagcggttt gtcgcgaaat aggacaagga tggcgatggt gagtgatcgc
+      121 ggatctcgcc tccagagcgc aatgaaatcc taattcaatc ccaggacaaa tcaccaccaa
+      181 ggagcttggc accgtcatgc gctccctggg ccagaacccc tccgagtccg agctgcagga
+      241 catgatcaac gaggtggacg ccgacaacaa cggcaccatt gacttccccg gtacttgtct
+      301 ccgctccacg aaatcccaga tacggctatt gaccagcgaa tagagttctt gaccatgatg
+      361 gctcgcaaga tgaaggatac cgattccgag gaggagatcc gcgaagcttt caaggtgttc
+      421 gatcgcgaca acaacggttt catttccgct gctgagctcc gtcacgtcat gacttc
+//
+

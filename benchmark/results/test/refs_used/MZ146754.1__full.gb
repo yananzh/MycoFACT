@@ -1,0 +1,50 @@
+LOCUS       MZ146754                 481 bp    DNA     linear   PLN 17-SEP-2022
+DEFINITION  Diaporthe nobilis isolate SX-2 histone H3 (H3) gene, partial cds.
+ACCESSION   MZ146754
+VERSION     MZ146754.1
+KEYWORDS    .
+SOURCE      Diaporthe nobilis
+  ORGANISM  Diaporthe nobilis
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Sordariomycetidae; Diaporthales; Diaporthaceae;
+            Diaporthe; Diaporthe eres species complex.
+REFERENCE   1  (bases 1 to 481)
+  AUTHORS   Xu,Y.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (06-MAY-2021) Forestry, Nanjing Forestry University, No.
+            159 Long Pan Road, Nanjing, Jiangsu 210037, P.R. China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..481
+                     /organism="Diaporthe nobilis"
+                     /mol_type="genomic DNA"
+                     /isolate="SX-2"
+                     /db_xref="taxon:1303587"
+                     /geo_loc_name="China"
+     gene            <1..>481
+                     /gene="H3"
+     mRNA            join(<1..174,242..394,471..>481)
+                     /gene="H3"
+                     /product="histone H3"
+     CDS             join(<1..174,242..394,471..>481)
+                     /gene="H3"
+                     /codon_start=1
+                     /product="histone H3"
+                     /protein_id="UWQ56609.1"
+                     /translation="GKAPRKQLASKAARKSAPSTGGVKKPHRYKPGTVALREIRRYQK
+                     STELLIRKLPFQRLVREIAQDFKSDLRFQSSAIGALQESVESYLVSLFEDTNLCAIHA
+                     KRVTIQSKDI"
+ORIGIN      
+        1 ggcaaggctc cccgcaagca gctcgcctcc aaggccgctc gcaagtccgc gccctccacc
+       61 ggaggtgtca agaagcctca ccgctacaag cctggtaccg tcgctctgcg tgagatccgt
+      121 cgctaccaga agagcaccga gctgctgatc cgcaagctcc ccttccagcg tctggtatgt
+      181 tgcacccctc gcaatgccca ccacgccgca ccctgctgac catcatcgcc tcctccaata
+      241 ggtccgtgag atcgcccagg acttcaagtc cgacctccgc ttccagtctt ccgccatcgg
+      301 tgccctgcag gagtcggtcg agtcttacct cgtctctctc ttcgaggaca ccaacctgtg
+      361 cgccatccac gccaagcgtg tcaccatcca gtcggtacgt tgtacacccc atggccccat
+      421 gcacgcgacg cgcgcgacgc gtcttgggac acacgctaac aaccacacag aaggacatcc
+      481 a
+//
+

@@ -1,0 +1,67 @@
+LOCUS       PX942540                 756 bp    DNA     linear   PLN 22-JUL-2026
+DEFINITION  Amanita austrostraminea voucher PERTH 10000313 DNA-dependent RNA
+            polymerase II second largest subunit 2 (RPB2) gene, partial cds.
+ACCESSION   PX942540
+VERSION     PX942540.1
+KEYWORDS    .
+SOURCE      Amanita austrostraminea
+  ORGANISM  Amanita austrostraminea
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 756)
+  AUTHORS   Davison,E.M., Giustiniano,D. and Haska,J.F.
+  TITLE     Amanita austrostraminea (Agaricales, Amanitaceae), a variable
+            species from southern Australia
+  JOURNAL   Swainsona 39, 49-62 (2026)
+REFERENCE   2  (bases 1 to 756)
+  AUTHORS   Davison,E.M. and Giustiniano,D.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (29-JAN-2026) Curtin Medical School, Curtin University,
+            Kent Street, Bentley, WA 6102, Australia
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..756
+                     /organism="Amanita austrostraminea"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="PERTH 10000313"
+                     /db_xref="taxon:2493755"
+                     /geo_loc_name="Australia"
+                     /lat_lon="32.78 S 117.00 E"
+                     /collection_date="18-May-2016"
+                     /collected_by="E.M. & P.J.N. Davison"
+     gene            <1..>756
+                     /gene="RPB2"
+     mRNA            join(<1..691,739..>756)
+                     /gene="RPB2"
+                     /product="DNA-dependent RNA polymerase II second largest
+                     subunit 2"
+     CDS             join(<1..691,739..>756)
+                     /gene="RPB2"
+                     /codon_start=2
+                     /product="DNA-dependent RNA polymerase II second largest
+                     subunit 2"
+                     /protein_id="YCZ32064.1"
+                     /translation="ETPEGQACGLVKNLALMACISVGSYSAPVIEFLEEWGLESLEEN
+                     AHSAVPCTKVFVNGVWMGVHRDPANLVKTIKKLRRKDDISPEVSVVRDIRERELRLYT
+                     DAGRVCRPLFIVENQQLALQKKHVRWLSNGFNGDGDEYKWEHLVKGGIVELLDAEEEE
+                     TVMISMTPEDLENSRLQQSGVDPHANDGDFDPAARLKAGISAHTWTHCEIHPSMILGI
+                     CASIIPFPDHNQSPRNTY"
+ORIGIN      
+        1 ggaaacccca gaagggcagg catgtggtct tgtcaaaaat cttgcactta tggcttgtat
+       61 atcggttggt tcctattcgg caccagtcat tgaattcttg gaagaatggg gtttggaatc
+      121 gcttgaagaa aacgcgcatt cggctgtccc atgcactaaa gttttcgtca acggagtctg
+      181 gatgggcgtc catcgggatc ctgccaactt ggtcaagacg atcaagaaac ttcgaagaaa
+      241 ggatgatatt agccccgaag tatctgtcgt tcgtgacatt cgagaaaggg agctgcggtt
+      301 atatacagac gcagggcggg tgtgtcgtcc tttgttcatc gttgaaaacc agcaactcgc
+      361 gcttcaaaaa aagcatgtgc ggtggttaag caatggtttc aacggcgacg gcgatgaata
+      421 caagtgggag catttggtga aaggaggtat tgtggaattg cttgatgcag aagaggagga
+      481 aacggtcatg atttccatga caccagaaga cttggaaaat tcccgcctac agcaaagtgg
+      541 cgttgacccc catgcgaatg acggagattt cgacccggct gcgcgactaa aagcaggtat
+      601 tagcgcgcat acttggacac actgcgaaat tcatcctagc atgatacttg gtatctgtgc
+      661 tagtatcatc ccattcccag atcataatca ggtaagccac attcccactc tcagcgaacg
+      721 aaattaaacg ctccccagtc tccccgtaat acgtat
+//
+

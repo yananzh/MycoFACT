@@ -1,0 +1,58 @@
+LOCUS       LC635819                 821 bp    DNA     linear   PLN 09-JUN-2021
+DEFINITION  Sporothrix globosa KMU4073 cal gene for calmodulin, partial cds.
+ACCESSION   LC635819
+VERSION     LC635819.1
+KEYWORDS    .
+SOURCE      Sporothrix globosa
+  ORGANISM  Sporothrix globosa
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Sordariomycetidae; Ophiostomatales;
+            Ophiostomataceae; Sporothrix.
+REFERENCE   1
+  AUTHORS   Mochizuki,H., Anzawa,K. and Mochizuki,T.
+  TITLE     Genotyping of intraspecies polymorphisms of Sporothrix globosa
+            using partial mitochondrial DNA sequence
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 821)
+  AUTHORS   Mochizuki,H., Anzawa,K. and Mochizuki,T.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (06-JUN-2021) Contact:Hirokazu Mochizuki Kanazawa Medical
+            University, Department of Dermatology; daigaku 1-1, Uchinada,
+            Ishikawa 920-0293, Japan URL :https://www.kanazawa-med.ac.jp/
+FEATURES             Location/Qualifiers
+     source          1..821
+                     /organism="Sporothrix globosa"
+                     /mol_type="genomic DNA"
+                     /strain="KMU4073"
+                     /db_xref="taxon:545651"
+                     /geo_loc_name="Japan"
+                     /PCR_primers="fwd_name: CL1, fwd_seq:
+                     gartwcaaggaggccttctc, rev_name: CL2A, rev_seq:
+                     tttttgcatcatgagttggac"
+     gene            <127..>741
+                     /gene="CAL"
+     CDS             join(<127..142,279..404,529..>741)
+                     /gene="CAL"
+                     /codon_start=1
+                     /product="calmodulin"
+                     /protein_id="BCX76427.1"
+                     /translation="DKDGDGQITTKELGTVMRSLGQNPSESELQDMINEVDADNNGTI
+                     DFPEFLTMMARKMKDTDSEEEIREAFKVFDRDNNGFISAAELRHVMTSIGEKLTDEEV
+                     DEMIREADQDGDGRID"
+ORIGIN      
+        1 tctgtttgta cgttcttccc tccccggacc gccaccccat tcgacgtttg tcttgagctt
+       61 cggtactatc ccgctcccga tgcaacggcg ttttgctaac ctctttcttt ggtttgggct
+      121 gaataggaca aggacggcga tggttagtca acttctcatt gtgctttctc gaatgcgttc
+      181 tcggttcccg ttgcgcggca cccggtcgcc gccatcgtac tgttcgcaga cccgtgaacg
+      241 tcagtcgaac taacgctgtt ttctttccct ccgcctaggc cagatcacca ctaaggagct
+      301 cggcaccgtc atgcgctcgc tcggccaaaa tccctccgag tctgagctgc aggacatgat
+      361 caacgaggtc gacgccgaca acaatggcac cattgacttc cctggtatgt ttgactgtcg
+      421 gatgtggcat gatacgggga taagagataa ggaggaatcg agggatccaa aaacacgtgt
+      481 ttcagtggca attcgcagca cgggtagaca ttggctaacc atccacagag ttcctgacca
+      541 tgatggcgcg caagatgaag gacaccgact ccgaggaaga gatccgcgag gccttcaaag
+      601 tctttgaccg cgataacaac ggcttcatct cggctgctga gctgcgccac gtcatgacgt
+      661 cgatcggcga gaagctgacg gacgaggagg tcgacgagat gatccgtgag gccgaccagg
+      721 acggcgacgg ccggattgac tgtatgcgtc atcctctccc caccacctcc accttcccaa
+      781 acacaccgct aaccacgatc gctcccatag acaacgagtt c
+//
+

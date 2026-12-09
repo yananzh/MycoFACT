@@ -1,0 +1,62 @@
+LOCUS       PP832214                 751 bp    DNA     linear   PLN 02-NOV-2024
+DEFINITION  Colletotrichum nymphaeae strain CNUCC 819B-2-2 beta-tubulin (TUB)
+            gene, partial cds.
+ACCESSION   PP832214
+VERSION     PP832214.1
+KEYWORDS    .
+SOURCE      Colletotrichum nymphaeae
+  ORGANISM  Colletotrichum nymphaeae
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Hypocreomycetidae; Glomerellales; Glomerellaceae;
+            Colletotrichum; Colletotrichum acutatum species complex.
+REFERENCE   1  (bases 1 to 751)
+  AUTHORS   Sui,X.N., Guo,M.J., Wang,Q.T., Wang,H.Q., Zhou,H., Huang,X.B.,
+            Yu,Z.F. and Hou,C.L.
+  TITLE     Taxonomy and Phylogeny of Colletotrichum on Important Forest Plants
+            in China
+  JOURNAL   Mycosphere 15 (1), 4569-4743 (2024)
+REFERENCE   2  (bases 1 to 751)
+  AUTHORS   Sui,X.-N.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (22-MAY-2024) College of Life Science, Capital Normal
+            University, 105 West Third Ring North Road, Haidian, Beijing
+            100048, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..751
+                     /organism="Colletotrichum nymphaeae"
+                     /mol_type="genomic DNA"
+                     /strain="CNUCC 819B-2-2"
+                     /db_xref="taxon:306554"
+                     /geo_loc_name="China"
+     gene            <173..>751
+                     /gene="TUB"
+     mRNA            join(<173..196,257..282,353..394,455..509,579..>751)
+                     /gene="TUB"
+                     /product="beta-tubulin"
+     CDS             join(<173..196,257..282,353..394,455..509,579..>751)
+                     /gene="TUB"
+                     /codon_start=1
+                     /product="beta-tubulin"
+                     /protein_id="XJJ35221.1"
+                     /translation="VHLQTGQCGNQIGAAFWQNISGEHGLDSNGVYNGTSELQLERMS
+                     VYFNEASGNKYVPRAVLVDLEPGTMDAVRAGPFGQLFRPDNFVFGQSGAGNNWAKGHP
+                     RGRV"
+ORIGIN      
+        1 cctctacaat tctgcgacgc gtcggaatgg ccactatttc ggggtagccc ctgagcgtac
+       61 cccgccgata ttcccaccca agccatgctc gccaaacatg gcccgacttg catctccaac
+      121 gctcctgtcg tgggaaacat tccgctgacc attgattgtt ttctcgcaat aggttcacct
+      181 tcagaccggc cagtgcgtaa gtatctcctg atctcaaccc aacaagccag agtgcggggc
+      241 taacttcttt gaacagggta accagattgg tgctgccttc tggtgcgtag ccaaccgcca
+      301 gcgacgcggc gattccgaca tttgacacga tctcgtactg accttggtac aggcaaaaca
+      361 tctctggcga gcacggtctc gacagcaatg gcgtgtatgt cactcgtcct ccagtgtggc
+      421 ttccccgtgg acccagcagc taatcatacc ataggtacaa cggcacttcc gagctccagc
+      481 tcgagcgcat gagcgtctac ttcaacgaag tttgttatcc tagcccccca gtgtgcaggc
+      541 aatcctattg acgaatgctg accttctcac ccaaccaggc ctccggcaac aagtacgttc
+      601 cccgcgccgt cctcgtcgac ttggagcccg gtaccatgga cgccgtccgt gccggtccct
+      661 ttggccagct tttccgcccc gacaacttcg tctttggcca gtccggtgcc ggcaacaact
+      721 gggccaaggg tcatccccgt gggagggtaa a
+//
+

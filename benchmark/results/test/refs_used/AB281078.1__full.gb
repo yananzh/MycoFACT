@@ -1,0 +1,44 @@
+LOCUS       AB281078                 563 bp    DNA     linear   PLN 07-NOV-2006
+DEFINITION  Candida silvae gene for 26S rRNA, partial sequence, strain: EM 73.
+ACCESSION   AB281078
+VERSION     AB281078.1
+KEYWORDS    .
+SOURCE      Saturnispora silvae
+  ORGANISM  Saturnispora silvae
+            Eukaryota; Fungi; Dikarya; Ascomycota; Saccharomycotina;
+            Pichiomycetes; Pichiales; Pichiaceae; Saturnispora.
+REFERENCE   1
+  AUTHORS   Prasatsri,K., Yongmanitchai,W. and Limtong,S.
+  TITLE     Yeast from organic matters in mangrove forests
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 563)
+  AUTHORS   Limtong,S.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (02-NOV-2006) Savitree Limtong, Kasetsart University,
+            Microbiology; Paholyothin, Bangkok 10900, Thailand
+            (E-mail:fscistl@ku.ac.th, Tel:66-2-5792351(ex.136),
+            Fax:66-2-5792081)
+FEATURES             Location/Qualifiers
+     source          1..563
+                     /organism="Saturnispora silvae"
+                     /mol_type="genomic DNA"
+                     /strain="EM 73"
+                     /isolation_source="Decayed plant leaf"
+                     /db_xref="taxon:52249"
+                     /geo_loc_name="Thailand:Amphoe Mueang, Trat Province"
+     rRNA            <1..>563
+                     /product="26S ribosomal RNA"
+                     /note="D1/D2 domain"
+ORIGIN      
+        1 aaaccaacag ggattgcctc agtagcggcg agtgaagcgg caaaagctcc attttgaaag
+       61 ctcttcggag cgttgtagat tggtgggaag ctaacggctg gtgggagacc aagtcctctg
+      121 gaacgaggcg ccatagaggg tgagagcccc gtgtgtctcc tttaccgacc tttcagcccc
+      181 ctccgcggag tcgagttgtt tgggaatgca gctctaagtg ggtggtaaat tccatctaag
+      241 gctaaatatt ggcgagagac cgatagcgaa caagtacagt gatggaaaga tgaaaagcac
+      301 tttgaaaaga gagtgaaaca gtacgtgaaa ttgttgaaag ggaagggtat ttggcccgac
+      361 atgggtccta tgcaccgttg cctctcgtgg gcggcgctct gcttgggcct gggccagcgt
+      421 cagtttggag ggggcgagaa gggttttggg gagttgccta gcaattcccc tttgctagat
+      481 tgccccacac cggactgagg accgccatct gtaggatgct ggcacaacgg ccaaataccg
+      541 cccgtcttga aaacacggga cca
+//
+

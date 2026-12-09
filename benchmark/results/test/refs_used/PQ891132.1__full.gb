@@ -1,0 +1,60 @@
+LOCUS       PQ891132                 543 bp    DNA     linear   PLN 30-NOV-2026
+DEFINITION  Aspergillus niger strain CBS 132409 calmodulin (CaM) gene, partial
+            cds.
+ACCESSION   PQ891132
+VERSION     PQ891132.1
+KEYWORDS    .
+SOURCE      Aspergillus niger
+  ORGANISM  Aspergillus niger
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Eurotiomycetes; Eurotiomycetidae; Eurotiales; Aspergillaceae;
+            Aspergillus; Aspergillus subgen. Circumdati.
+REFERENCE   1  (bases 1 to 543)
+  AUTHORS   Zhou,Y.B., Meijer,M., Kraak,B. and Houbraken,J.
+  TITLE     Barcoding Aspergillus, Penicillium and Talaromyces strains from the
+            CBS biobank
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 543)
+  AUTHORS   Zhou,Y.B., Meijer,M., Kraak,B. and Houbraken,J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (15-JAN-2025) Department of Food and Indoor Mycology,
+            Westerdijk Fungal Biodiversity Institute, Uppsalalaan 8, Utrecht
+            3584CT, Netherlands
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..543
+                     /organism="Aspergillus niger"
+                     /mol_type="genomic DNA"
+                     /strain="CBS 132409"
+                     /isolation_source="soil, 2 m from Welwitschia mirabilis"
+                     /culture_collection="CBS:132409"
+                     /db_xref="taxon:5061"
+                     /geo_loc_name="Namibia"
+     gene            <1..>543
+                     /gene="CaM"
+                     /note="cmdA"
+     mRNA            join(<1..9,100..115,233..358,426..>543)
+                     /gene="CaM"
+                     /product="calmodulin"
+     CDS             join(<1..9,100..115,233..358,426..>543)
+                     /gene="CaM"
+                     /codon_start=1
+                     /product="calmodulin"
+                     /protein_id="XQM45903.1"
+                     /translation="SLFDKDGDGQITTKELGTVMRSLGQNPSESELQDMINEVDADNN
+                     GTIDFPEFLTMMARKMKDTDSEEEIREAFKVFDRDNNGFISAAELR"
+ORIGIN      
+        1 tccctctttg tgagtgctcc ctgaatgacc ctccgatcat cctgatcgat gagctatctt
+       61 taccggagca taatgctaat gtgttttcgg acttaatagg acaaggatgg cgatggtgag
+      121 tggaatccta tccccttcac attttacctg tagcgctcga tccgaccgcg ggatttcgac
+      181 agcatttctc agaattattt ggatcataat actaatttaa tcggtgaatc aggccagatc
+      241 accaccaagg agctcggcac tgtgatgcgc tcccttggcc agaacccctc cgagtctgag
+      301 cttcaggaca tgatcaacga ggttgacgct gacaacaacg gaacgatcga cttccccggt
+      361 atgtgttaga tttacgcctg taaggcggaa atgcgggctg gattgtgatt gacttttgcc
+      421 gccagaattc cttaccatga tggctcgtaa gatgaaggac accgactccg aggaggaaat
+      481 ccgcgaggct ttcaaggtct ttgaccgcga caacaatggt tttatctccg ccgcggagct
+      541 gcg
+//
+

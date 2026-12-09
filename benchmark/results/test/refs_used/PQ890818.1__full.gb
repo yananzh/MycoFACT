@@ -1,0 +1,59 @@
+LOCUS       PQ890818                 538 bp    DNA     linear   PLN 30-NOV-2026
+DEFINITION  Aspergillus fumigatus strain CBS 146.89 calmodulin (CaM) gene,
+            partial cds.
+ACCESSION   PQ890818
+VERSION     PQ890818.1
+KEYWORDS    .
+SOURCE      Aspergillus fumigatus
+  ORGANISM  Aspergillus fumigatus
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Eurotiomycetes; Eurotiomycetidae; Eurotiales; Aspergillaceae;
+            Aspergillus; Aspergillus subgen. Fumigati.
+REFERENCE   1  (bases 1 to 538)
+  AUTHORS   Zhou,Y.B., Meijer,M., Kraak,B. and Houbraken,J.
+  TITLE     Barcoding Aspergillus, Penicillium and Talaromyces strains from the
+            CBS biobank
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 538)
+  AUTHORS   Zhou,Y.B., Meijer,M., Kraak,B. and Houbraken,J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (15-JAN-2025) Department of Food and Indoor Mycology,
+            Westerdijk Fungal Biodiversity Institute, Uppsalalaan 8, Utrecht
+            3584CT, Netherlands
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..538
+                     /organism="Aspergillus fumigatus"
+                     /mol_type="genomic DNA"
+                     /strain="CBS 146.89"
+                     /isolation_source="man"
+                     /culture_collection="CBS:146.89"
+                     /db_xref="taxon:746128"
+                     /geo_loc_name="France"
+     gene            <1..>538
+                     /gene="CaM"
+                     /note="cmdA"
+     mRNA            join(<1..9,99..114,234..359,421..>538)
+                     /gene="CaM"
+                     /product="calmodulin"
+     CDS             join(<1..9,99..114,234..359,421..>538)
+                     /gene="CaM"
+                     /codon_start=1
+                     /product="calmodulin"
+                     /protein_id="XQM45589.1"
+                     /translation="SLFDKDGDGQITTKELGTVMRSLGQNPSESELQDMINEVDADNN
+                     GTIDFPEFLTMMARKMKDTDFEEEIREAFKVFDRDNNGFISAAELR"
+ORIGIN      
+        1 tctctcttcg taagtgaact gtccaagtcc ctggtcgttg tataggaggg atctccagaa
+       61 tattgagggt gtgcgctgac acgagatttg acgtatagga caaggatggt gatggttagt
+      121 gacccttttt ccactcctcg aacttcggct tccatgcgat catgttcaaa cgccgactca
+      181 caatatccgg aaatgacccg tcagtactga taatatctat gtttgactat caggccagat
+      241 caccaccaag gaattgggca ctgtaatgcg ctctctgggc cagaaccctt ccgagtcaga
+      301 gctgcaagat atgatcaacg aggtggatgc tgacaacaac ggcaccatcg atttccccgg
+      361 tatgtgatac tttcggtatg aactcgggag gggagagaac aatcattaac ttgtaatcag
+      421 aattccttac catgatggct cggaagatga aggacaccga cttcgaagag gaaattcggg
+      481 aagctttcaa ggtcttcgac cgcgacaaca acggtttcat ctccgctgcg gagctgcg
+//
+

@@ -1,0 +1,57 @@
+LOCUS       PV619058                 380 bp    DNA     linear   PLN 14-MAY-2025
+DEFINITION  Alternaria alternata strain cc_42 histone H3 (HIS3) gene, partial
+            cds.
+ACCESSION   PV619058
+VERSION     PV619058.1
+KEYWORDS    .
+SOURCE      Alternaria alternata
+  ORGANISM  Alternaria alternata
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Dothideomycetes; Pleosporomycetidae; Pleosporales; Pleosporineae;
+            Pleosporaceae; Alternaria; Alternaria sect. Alternaria; Alternaria
+            alternata complex.
+REFERENCE   1  (bases 1 to 380)
+  AUTHORS   Bogaj,V., Papp,V. and Balazs,G.
+  TITLE     Alternaria and Curvularia leaf
+  JOURNAL   Phytopathol Mediterr (2025) In press
+REFERENCE   2  (bases 1 to 380)
+  AUTHORS   Paredes-Machado,C. and Papp,D.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (08-MAY-2025) Department of Fruit Growing, Hungarian
+            University of Agriculture and Life Sciences, Villanyi street 29-43,
+            Budapest 1118, Hungary
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..380
+                     /organism="Alternaria alternata"
+                     /mol_type="genomic DNA"
+                     /strain="cc_42"
+                     /host="Citrullus lanatus"
+                     /db_xref="taxon:5599"
+                     /geo_loc_name="Hungary"
+                     /collection_date="11-Jun-2024"
+     gene            <1..>380
+                     /gene="HIS3"
+     mRNA            join(<1..50,113..>380)
+                     /gene="HIS3"
+                     /product="histone H3"
+     CDS             join(<1..50,113..>380)
+                     /gene="HIS3"
+                     /codon_start=1
+                     /product="histone H3"
+                     /protein_id="XTK89325.1"
+                     /translation="TKQTARRSTGGKAPRKQLASKAARKSAPSTGGVKKPHRYKPGTV
+                     ALREIRRYQKSTELLIRKLPFQRLVREIAQDFKSDLRFQSSAIGALQEXVEAYLVSLF
+                     EDTN"
+ORIGIN      
+        1 actaagcaga ccgcccgcag gtccactggt ggcaaagccc cccgcaagca gttagtctaa
+       61 ccctcagctc tgcctttctc atcgcatcgc aacatactaa catcacttca aggctcgcat
+      121 ctaaggcagc tcgtaagagt gcgccgtcta ccggtggtgt caagaagcct caccgctaca
+      181 agcccggaac cgtcgctctc cgtgagatcc gtcgctatca gaagtcgact gagctcctca
+      241 tccgcaagct gcccttccag cgtcttgtcc gtgagattgc ccaggacttc aagtccgatc
+      301 tccgcttcca gtcctctgcc atcggtgctc tccaggagnc cgttgaggcc tacctcgtct
+      361 ccctcttcga ggacaccaac
+//
+

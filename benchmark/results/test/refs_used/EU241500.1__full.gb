@@ -1,0 +1,70 @@
+LOCUS       EU241500                 848 bp    DNA     linear   PLN 19-SEP-2013
+DEFINITION  Trichoderma atroviride strain CBS 142.95 RNA polymerase II subunit
+            (RPB2) gene, partial cds.
+ACCESSION   EU241500
+VERSION     EU241500.1
+KEYWORDS    .
+SOURCE      Trichoderma atroviride
+  ORGANISM  Trichoderma atroviride
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Hypocreomycetidae; Hypocreales; Hypocreaceae;
+            Trichoderma.
+REFERENCE   1  (bases 1 to 848)
+  AUTHORS   Hanada,R.E., de Jorge Souza,T., Pomella,A.W., Hebbar,K.P.,
+            Pereira,J.O., Ismaiel,A. and Samuels,G.J.
+  TITLE     Trichoderma martiale sp. nov., a new endophyte from sapwood of
+            Theobroma cacao with a potential for biological control
+  JOURNAL   Mycol. Res. 112 (PT 11), 1335-1343 (2008)
+   PUBMED   18672059
+REFERENCE   2  (bases 1 to 848)
+  AUTHORS   Hanada,R.E., de Souza,J.T., Pomella,A.W., Hebbar,P.K.,
+            Pereira,J.O., Ismaiel,A.A. and Samuels,G.J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (23-OCT-2007) Plant Science Institute/ Systematic Botany
+            and Mycology Laboratory, ARS/USDA, 10300 Baltimore Avenue Building
+            011A BARC/W, Beltsville, MD 20705, USA
+FEATURES             Location/Qualifiers
+     source          1..848
+                     /organism="Trichoderma atroviride"
+                     /mol_type="genomic DNA"
+                     /strain="CBS 142.95"
+                     /isolation_source="gallery of ambrosia beetle in decayed
+                     log of Quercus sp."
+                     /type_material="culture from epitype of Trichoderma
+                     atroviride"
+                     /db_xref="taxon:63577"
+                     /geo_loc_name="Slovenia"
+     gene            <1..>848
+                     /gene="RPB2"
+     mRNA            <1..>848
+                     /gene="RPB2"
+                     /product="RNA polymerase II subunit"
+     CDS             <1..>848
+                     /gene="RPB2"
+                     /codon_start=1
+                     /product="RNA polymerase II subunit"
+                     /protein_id="ABY63354.1"
+                     /translation="YSLATGNWGDQKKAMSSTAGVSQVLNRYTFASTLSHLRRTNTPI
+                     GRDGKLAKPRQLHNTHWGLVCPAETPEGQACGLVKNLSLMCYVSVGSPSEPLIEFMIN
+                     RGMEVVEEYEPLRYPHATKIFVNGVWVGIHQDPKHLVNQVLDTRRKSYLQYEVSLIRE
+                     IRDQEFKIFSDAGRVMRPVFTVQQEDDPETGINKGHLVLTKDLVNRLAKEQAEPPEDP
+                     SMKLGWEGLIRAGAVEYLDAEEEETSMICMTPEDLELYRLQKAGIATDEDIGDDPNKR
+                     LKTKTNP"
+ORIGIN      
+        1 tactcgctcg ccactggaaa ctggggtgac cagaagaagg caatgagctc gaccgcaggt
+       61 gtctcacagg tgcttaaccg ttacactttt gcttctacac tttcccattt gcgtcgtacc
+      121 aatacaccca tcggaagaga tggtaagctg gcgaagcctc gacagctcca caacacacac
+      181 tggggtttgg tgtgcccggc tgagacccct gaaggtcaag cttgtggtct ggtcaagaat
+      241 ttgtctctca tgtgctacgt cagtgttgga tctccttctg agcctttgat cgagtttatg
+      301 atcaacagag gtatggaagt cgttgaggag tatgagccac tgaggtatcc ccatgctaca
+      361 aagatctttg tgaatggtgt ctgggttgga atccaccaag accccaagca tctggtaaac
+      421 caagttttgg atactcgtcg caaatcctat ctgcagtacg aggtctctct gatcagagaa
+      481 attcgagacc aagaattcaa aatcttctct gacgccggcc gtgtcatgcg tcccgtcttc
+      541 actgtacagc aggaagatga cccggaaacg ggtatcaaca agggccacct ggttttgacc
+      601 aaggaccttg tcaatagact ggccaaagag caggctgagc ctccagaaga cccaagcatg
+      661 aagctcggat gggaagggct gattagagct ggtgcggtgg aatatctcga cgccgaggaa
+      721 gaagaaacgt ccatgatttg catgacaccg gaggatctgg agctctatcg tcttcaaaag
+      781 gccggcattg ccacggatga agacatagga gacgatccaa ataagcgtct caagaccaag
+      841 acaaatcc
+//
+

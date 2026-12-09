@@ -1,0 +1,60 @@
+LOCUS       MT647112                 754 bp    DNA     linear   PLN 01-OCT-2023
+DEFINITION  Armillaria sinapina isolate QZ96041 actin gene, partial cds.
+ACCESSION   MT647112
+VERSION     MT647112.1
+KEYWORDS    .
+SOURCE      Armillaria sinapina
+  ORGANISM  Armillaria sinapina
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Marasmiineae;
+            Physalacriaceae; Armillaria.
+REFERENCE   1  (bases 1 to 754)
+  AUTHORS   Qin,G.-F., Zhao,J., Qin,W.-M., Korhonen,K. and Dai,Y.-C.
+  TITLE     Comprehensive identification combining biological, phylogenetic and
+            morphological species concept of Armillaria in China
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 754)
+  AUTHORS   Qin,G.-F., Zhao,J., Qin,W.-M., Korhonen,K. and Dai,Y.-C.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (22-JUN-2020) Botanical Museum, Botanical Museum,
+            University of Helsinki, P. O. box 7, Helsinki FIN-00014, Finland
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..754
+                     /organism="Armillaria sinapina"
+                     /mol_type="genomic DNA"
+                     /isolate="QZ96041"
+                     /isolation_source="angiospermous forest"
+                     /db_xref="taxon:64372"
+                     /geo_loc_name="China: Jilin"
+                     /lat_lon="42.50 N 128.02 E"
+                     /collection_date="03-Sep-1996"
+                     /collected_by="G.F. Qin"
+     mRNA            join(<1..578,632..>703)
+                     /product="actin"
+     CDS             join(<1..578,632..>703)
+                     /codon_start=1
+                     /product="actin"
+                     /protein_id="UQT18800.1"
+                     /translation="RGILTLKYPIEHGIVTNWDDMEKIWHHTFYNELRVAPEEHPVLL
+                     TEAPLNPKANREKMTQIMFETFNAPAFYVAIQAVLSLYASGRTTGIVLDSGDGVTHTV
+                     PIYEGFALPHAILRLDLAGRDLTEYLIKNLMERGYPFTTTAEREIVRDIKEKLCYVAL
+                     DFEQELQTAAQSSALEKSYELPDGQVITIGNERFRAPEALFQPAFLGLEAAGIHETT"
+ORIGIN      
+        1 cgaggtattc tgactttgaa ataccccatc gaacacggta ttgtcacgaa ctgggatgac
+       61 atggaaaaga tctggcatca caccttttac aacgagctgc gtgtcgcccc tgaggagcac
+      121 ccagtcctgt tgacggaggc acctcttaac ccgaaggcga acagggagaa gatgacccag
+      181 atcatgttcg agaccttcaa cgcccctgcc ttctacgttg ctatccaggc tgtcttgtct
+      241 ctatacgctt ccggtcgtac cactggtatc gtcttggatt ccggtgatgg tgttacacac
+      301 accgtgccca tttatgaagg tttcgctctt cctcacgcta tcctccgtct tgaccttgct
+      361 ggtcgtgatt tgacggagta cttgatcaag aacttgatgg agcgtggata ccccttcacc
+      421 accacggccg agcgggaaat tgtccgggac atcaaggaga agctgtgcta tgtcgctctt
+      481 gacttcgagc aggagctgca gaccgctgca cagagcagtg ccctggagaa gtcttacgaa
+      541 ttgcccgatg gacaggtcat taccatcggt aacgaacggt gggttcatct tacactgtta
+      601 cgatacacac ttgactgatg ctttttggta ggttccgtgc tcctgaagcc ttgttccaac
+      661 cggcgttctt gggattggaa gccgctggta tccacgagac aacgtatgct actacatcat
+      721 tgtcctatta ctgttgttgc tcatcgataa atgc
+//
+

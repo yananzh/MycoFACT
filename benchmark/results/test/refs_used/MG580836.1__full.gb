@@ -1,0 +1,57 @@
+LOCUS       MG580836                 527 bp    DNA     linear   PLN 17-JUL-2018
+DEFINITION  Verticillium nonalfalfae strain ZZ015 actin (ACT) gene, partial
+            cds.
+ACCESSION   MG580836
+VERSION     MG580836.1
+KEYWORDS    .
+SOURCE      Verticillium nonalfalfae
+  ORGANISM  Verticillium nonalfalfae
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Hypocreomycetidae; Glomerellales;
+            Plectosphaerellaceae; Verticillium.
+REFERENCE   1  (bases 1 to 527)
+  AUTHORS   Jing,R., Li,H., Hu,X. and Shang,W.
+  TITLE     Verticillium Wilt Caused by Verticillium dahliae and V. nonalfalfae
+            in Potato in Northern China
+  JOURNAL   Plant Dis. (2018) In press
+REFERENCE   2  (bases 1 to 527)
+  AUTHORS   Jing,R., Li,H., Hu,X. and Shang,W.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (25-NOV-2017) College of Plant Protection, Northwest A&F
+            University, Taicheng Raod 3, Yangling, Shaanxi 712100, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..527
+                     /organism="Verticillium nonalfalfae"
+                     /mol_type="genomic DNA"
+                     /strain="ZZ015"
+                     /host="Solanum tuberosum"
+                     /db_xref="taxon:1051616"
+                     /geo_loc_name="China"
+                     /collected_by="Xiaoping Hu"
+     gene            <1..>527
+                     /gene="ACT"
+     mRNA            join(<82..112,292..347,436..>527)
+                     /gene="ACT"
+                     /product="actin"
+     CDS             join(<82..112,292..347,436..>527)
+                     /gene="ACT"
+                     /codon_start=3
+                     /product="actin"
+                     /protein_id="AXB87459.1"
+                     /translation="EVAALVIDNGSGMCKAGFAGDDAPRAVFPSIVGRPRHHGIMIGM
+                     GQKDSYVGDEAQSKR"
+ORIGIN      
+        1 catcgagatg ttgcccatat aatctctgaa ggactcgatg ctcaggcaat gaacattgct
+       61 aacaacatct tcccgttaca gaagaagttg ctgccctcgt cattgacaat gggttcgtct
+      121 aatccccccc cctttttcgc ccgccgctgt cgccggcttc tccgcctttg atgagggacc
+      181 cgccgcgatc cttcatcact cgatatccat atactggcac aatgtctcaa cacatggagc
+      241 gccatgataa gcagaggcaa gaaaagaaac atggagctga cttgactgta gttcgggtat
+      301 gtgcaaggcc ggtttcgccg gtgacgatgc gccccgtgct gtcttccgta agttgcccta
+      361 cccaatttcc ctagaccgca actttgggtg ccgcgggcaa agctcgtcat gatcttcgat
+      421 gctgaccatt tcaagcttcc attgtcggtc gcccccgtca ccatggtatc atgattggta
+      481 tgggccagaa ggactcctac gttggtgatg aggcacagtc caagcgt
+//
+

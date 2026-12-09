@@ -1,0 +1,61 @@
+LOCUS       KU896821                 510 bp    DNA     linear   PLN 12-MAY-2022
+DEFINITION  Penicillium atramentosum culture CBS:291.48 strain CBS 291.48
+            calmodulin (CaM) gene, partial cds.
+ACCESSION   KU896821
+VERSION     KU896821.1
+KEYWORDS    .
+SOURCE      Penicillium atramentosum
+  ORGANISM  Penicillium atramentosum
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Eurotiomycetes; Eurotiomycetidae; Eurotiales; Aspergillaceae;
+            Penicillium.
+REFERENCE   1  (bases 1 to 510)
+  AUTHORS   Houbraken,J., Wang,L., Lee,H.B. and Frisvad,J.C.
+  TITLE     New sections in Penicillium containing novel species producing
+            patulin, pyripyropens or other bioactive compounds
+  JOURNAL   Persoonia 36, 299-314 (2016)
+   PUBMED   27616794
+REFERENCE   2  (bases 1 to 510)
+  AUTHORS   Houbraken,J., Wang,L. and Frisvad,J.C.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (10-MAR-2016) Applied and Industrial Mycology, CBS-KNAW
+            Fungal Biodiversity Centre, Uppsalalaan 8, Utrecht 3584 CT, The
+            Netherlands
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: Seqman v. v7
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..510
+                     /organism="Penicillium atramentosum"
+                     /mol_type="genomic DNA"
+                     /strain="CBS 291.48"
+                     /isolation_source="French Camembert cheese"
+                     /culture_collection="CBS:291.48"
+                     /type_material="neotype of Penicillium atramentosum"
+                     /db_xref="taxon:36652"
+                     /geo_loc_name="USA"
+     gene            <1..>510
+                     /gene="CaM"
+     mRNA            join(<1..13,92..107,205..330,387..>510)
+                     /gene="CaM"
+                     /product="calmodulin"
+     CDS             join(<1..13,92..107,205..330,387..>510)
+                     /gene="CaM"
+                     /codon_start=2
+                     /product="calmodulin"
+                     /protein_id="AOP17601.1"
+                     /translation="FSLFDKDGDGQITTKELGTVMRSLGQNPSESELQDMINEVDADN
+                     NGTIDFPEFLTMMARKMKDTDSEEEIREAFKVFDRDNNGFISAAELRHV"
+ORIGIN      
+        1 cttctccttg tttgtgagta cccctccatg cagattgcaa aagtagaagt cgaaaacatg
+       61 ctgaccgggt ggttgttttg ttgcgaaata ggacaaggat ggcgatggtg agtgcgatcc
+      121 cgacagctca gtcaagccca caacagtgtc gtctgtcatg aaatttcgct gccgaattat
+      181 tctaacatga aattctacca acaggacaaa tcaccactaa ggagcttggc accgtcatgc
+      241 gctcgctggg ccagaacccc tccgagtctg agctgcagga tatgatcaac gaagttgatg
+      301 ccgacaacaa tggcactatt gacttccccg gtaattcacc atacctcact tctccagacg
+      361 aaggacaaat attgacgata cggcagagtt cctcaccatg atggctcgta agatgaagga
+      421 cactgattcc gaggaggaga tccgcgaggc gttcaaggtg ttcgatcgcg acaacaacgg
+      481 attcatctcc gccgccgagc tgcgccacgt
+//
+

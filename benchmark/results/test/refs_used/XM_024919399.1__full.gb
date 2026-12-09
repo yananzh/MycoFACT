@@ -1,0 +1,101 @@
+LOCUS       XM_024919399            1410 bp    mRNA    linear   PLN 26-APR-2018
+DEFINITION  Trichoderma harzianum CBS 226.95 hypothetical protein
+            (M431DRAFT_510027), mRNA.
+ACCESSION   XM_024919399
+VERSION     XM_024919399.1
+DBLINK      BioProject: PRJNA453596
+            BioSample: SAMN00761861
+KEYWORDS    RefSeq.
+SOURCE      Trichoderma harzianum CBS 226.95 (Hypocrea lixii CBS 226.95)
+  ORGANISM  Trichoderma harzianum CBS 226.95
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Hypocreomycetidae; Hypocreales; Hypocreaceae;
+            Trichoderma.
+REFERENCE   1  (bases 1 to 1410)
+  AUTHORS   Aerts,A., Atanasova,L., Chenthamara,K., Zhang,J., Grujic,M.,
+            Henrissat,B., Kuo,A., Salamov,A., Lipzen,A., Labutti,K., Barry,K.,
+            Miao,Y., Rahimi,M.J., Shen,Q., Grigoriev,I.V., Kubicek,C.P. and
+            Druzhinina,I.S.
+  CONSRTM   DOE Joint Genome Institute
+  TITLE     Multiple horizontal gene transfer events from other fungi enriched
+            the ability of initially mycotrophic Trichoderma (Ascomycota) to
+            feed on dead plant biomass
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 1410)
+  CONSRTM   NCBI Genome Project
+  TITLE     Direct Submission
+  JOURNAL   Submitted (26-APR-2018) National Center for Biotechnology
+            Information, NIH, Bethesda, MD 20894, USA
+REFERENCE   3  (bases 1 to 1410)
+  AUTHORS   Aerts,A., Kuo,A., Atanasova,L., Chenthamara,K., Zhang,J.,
+            Grujic,M., Henrissat,B., Salamov,A., Lipzen,A., Labutti,K.,
+            Barry,K., Miao,Y., Rahimi,M.J., Shen,Q., Grigoriev,I.V.,
+            Kubicek,C.P., Druzhinina,I.S., Nordberg,H.P., Cantor,M.N. and
+            Hua,S.X.
+  CONSRTM   DOE Joint Genome Institute
+  TITLE     Direct Submission
+  JOURNAL   Submitted (13-JUL-2016) DOE Joint Genome Institute, 2800 Mitchell
+            Drive, Walnut Creek, CA 94598-1698, USA
+COMMENT     PROVISIONAL REFSEQ: This record has not yet been subject to final
+            NCBI review. This record is derived from an annotated genomic
+            sequence (NW_020209257).
+            
+            ##Metadata-START##
+            Organism Display Name :: Trichoderma harzianum CBS 226.95 v1.0
+            GOLD Stamp ID         :: Gp0009680
+            ##Metadata-END##
+FEATURES             Location/Qualifiers
+     source          1..1410
+                     /organism="Trichoderma harzianum CBS 226.95"
+                     /mol_type="mRNA"
+                     /strain="CBS 226.95"
+                     /culture_collection="CBS:226.95"
+                     /type_material="culture from neotype of Trichoderma
+                     harzianum"
+                     /db_xref="taxon:983964"
+                     /chromosome="Unknown"
+     gene            1..1410
+                     /locus_tag="M431DRAFT_510027"
+                     /db_xref="GeneID:36627968"
+     CDS             229..1356
+                     /locus_tag="M431DRAFT_510027"
+                     /codon_start=1
+                     /product="hypothetical protein"
+                     /protein_id="XP_024772428.1"
+                     /db_xref="GeneID:36627968"
+                     /db_xref="InterPro:IPR004000"
+                     /db_xref="JGIDB:Triha1_510027"
+                     /translation="MEEEVAALVIDNGSGMCKAGFAGDDAPRAVFPSIVGRPRHHGIM
+                     IGMGQKDSYVGDEAQSKRGILTLRYPIEHGVVTNWDDMEKIWHHTFYNELRVAPEEHP
+                     VLLTEAPINPKSNREKMTQIVFETFNAPAFYVSIQAVLSLYASGRTTGIVLDSGDGVT
+                     HVVPIYEGFALPHAIARVDMAGRDLTDYLMKILAERGYTFSTTAEREIVRDIKEKLCY
+                     VALDFEQEIQTAAQSSSLEKSYELPDGQVITIGNERFRAPEALFQPSVLGLESGGIHV
+                     TTFNSIMKCDVDVRKDLYGNIVMSGGTTMYPGLSDRMQKEITALAPSTMKVKIIAPPE
+                     RKYSVWIGGSILASLSTFQQMWISKQEYDESGPSIVHRKCF"
+ORIGIN      
+        1 agcggagata cttacttccc tcctttcctc cccctccact ctttctactt cttcaacagc
+       61 acccaccccc caatcgccag ctttcgactg cgtgtcacct taatatttcc tcactttcga
+      121 cctctttctt cccccttcaa gctaaccctc gagatcctgg gatcgcgcga gcttcttctt
+      181 ttgtctctac ccaacttttc catcagcttc atacattaat cagtcacaat ggaggaagaa
+      241 gttgctgccc tcgtcatcga caatggttcc ggtatgtgca aggccggttt cgccggtgat
+      301 gacgctcccc gagctgtttt cccctccatt gtcggaagac cccgtcacca tggtatcatg
+      361 atcggtatgg gtcagaagga ctcctacgtc ggtgatgagg ctcagtccaa gcgtggtatc
+      421 ttgacactga gataccccat cgagcacggt gtcgtcacca actgggacga catggagaag
+      481 atctggcacc acaccttcta caatgagctg cgtgttgccc ccgaggagca ccccgtcctg
+      541 ctcaccgagg cccccatcaa ccccaagtcc aaccgtgaga agatgaccca gatcgtcttc
+      601 gagaccttca acgcccccgc cttctatgtc tccatccagg ccgttctgtc cctgtacgct
+      661 tccggtcgta ccaccggtat cgtgctcgac tccggtgacg gtgttaccca cgttgtcccc
+      721 atctacgagg gtttcgctct tcctcacgcc attgctcgcg ttgacatggc tggtcgtgat
+      781 cttaccgact acctgatgaa gatccttgct gagcgtggtt acaccttctc caccaccgcc
+      841 gagcgagaaa tcgttcgtga catcaaggag aagctctgct acgtcgccct cgacttcgag
+      901 caggagatcc agactgctgc ccagagctcc agcttggaga agtcctacga gcttcccgac
+      961 ggtcaggtca tcaccatcgg caacgagcga ttccgtgctc ctgaggctct gttccagcct
+     1021 tctgtccttg gtcttgagag cggtggtatc cacgtcacca ctttcaactc catcatgaag
+     1081 tgcgatgtcg atgtccgaaa ggacctctac ggcaacattg tcatgtctgg tggtaccacc
+     1141 atgtaccccg gtctctccga ccgtatgcag aaggagatta ctgctcttgc tccttctacc
+     1201 atgaaggtca agatcattgc ccctcccgag cgaaagtact ctgtctggat cggtggttcc
+     1261 attctggcct ccctgtccac cttccagcag atgtggatct ccaagcagga gtacgacgag
+     1321 agcggtccct ccatcgtcca ccgcaagtgc ttctaagaag ctacgcgagg tcaaagacaa
+     1381 tacctcacat ccttcgccaa tcactcgtgc
+//
+

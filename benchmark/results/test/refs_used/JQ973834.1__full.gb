@@ -1,0 +1,56 @@
+LOCUS       JQ973834                 740 bp    DNA     linear   PLN 23-JAN-2014
+DEFINITION  Monosporascus eutypoides strain MT45 beta-tubulin gene, partial
+            cds.
+ACCESSION   JQ973834
+VERSION     JQ973834.1
+KEYWORDS    .
+SOURCE      Monosporascus eutypoides
+  ORGANISM  Monosporascus eutypoides
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Xylariomycetidae; Xylariales; Xylariales incertae
+            sedis; Monosporascus.
+REFERENCE   1  (bases 1 to 740)
+  AUTHORS   Ben Salem,I., Correia,K.C., Boughalle,N., Michereff,S.J., Leon,M.,
+            Abad-Campos,P., Garcia-Jimenez,J. and Armengol,J.
+  TITLE     Monosporascus eutypoides, a cause of root rot and vine decline in
+            Tunisia, and evidence that M. cannonballus and M. eutypoides are
+            distinct species
+  JOURNAL   Plant Dis. 97, 737-743 (2013)
+REFERENCE   2  (bases 1 to 740)
+  AUTHORS   Ben Salem,I., Boughalleb,N., Correia,K.C. and Armengol,J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (23-APR-2012) Ecosistemas Agroforestales, Universidad
+            Politecnica de Valencia, Camino de Vera s/n, Valencia, Valencia
+            46022, Spain
+FEATURES             Location/Qualifiers
+     source          1..740
+                     /organism="Monosporascus eutypoides"
+                     /mol_type="genomic DNA"
+                     /strain="MT45"
+                     /host="Citrullus lanatus"
+                     /db_xref="taxon:1267397"
+                     /geo_loc_name="Tunisia"
+     mRNA            join(<184..233,353..394,457..511,586..>740)
+                     /product="beta-tubulin"
+     CDS             join(<184..233,353..394,457..511,586..>740)
+                     /codon_start=1
+                     /product="beta-tubulin"
+                     /protein_id="AFZ76557.1"
+                     /translation="VHLQTGQCGNQIGAAFWQTISGEHGLDRNGVYNGTSELQLERMS
+                     VYFNEASGNKYVPRAVLVDLEPGTMDAVRAGPFGQLFRPDNFVFGQSGAGNNWAKG"
+ORIGIN      
+        1 gagattgtaa gtcctccatc tctgtttacg acgcgtctct aaaaagccct ttgcccctga
+       61 tacaagcccc tcccgtccgg catcaggtct ttcttcgagt tagacctcga tatacttcga
+      121 cacgttatta ccgtctagag aaaacttgat gggaatgcca ctaaccgcat cttctgtgta
+      181 taggttcacc ttcagaccgg ccaatgcggt aaccagattg gcgctgcttt ctggtgcgta
+      241 tcttcgacga ccgtcctccg attcacttac tcggactcgc ctctacctta cgagctactg
+      301 gaactgcgct atattagacc tgtcactgac tttctttttc ttaaccatct aggcaaacca
+      361 tctctggcga gcacggtctc gaccgcaacg gtgtgtatgt aacgcatctt tcccatggtg
+      421 gcgtcttggt gaattaagct taccactgcc aaacagctac aatggtacct ccgagctcca
+      481 gctcgagcgc atgagcgtct acttcaacga ggtaagtgat cataccttac tcttttccgc
+      541 acgctagacc gacatcctgg aagccctgac aatttctatt tgtaggcatc tggcaacaag
+      601 tatgtccctc gtgccgttct cgttgatctt gagcccggta cgatggacgc tgtccgtgcc
+      661 ggccccttcg gccagctctt ccgccccgac aacttcgtct tcggacaatc cggtgctggc
+      721 aacaactggg ccaagggtca
+//
+

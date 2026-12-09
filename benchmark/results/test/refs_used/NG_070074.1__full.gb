@@ -1,0 +1,60 @@
+LOCUS       NG_070074                867 bp    DNA     linear   PLN 17-JUN-2020
+DEFINITION  Dictyocheirospora lithocarpi MFLUCC 17-2537 28S rRNA gene, partial
+            sequence; from TYPE material.
+ACCESSION   NG_070074
+VERSION     NG_070074.1
+DBLINK      BioProject: PRJNA51803
+KEYWORDS    RefSeq.
+SOURCE      Dictyocheirospora lithocarpi
+  ORGANISM  Dictyocheirospora lithocarpi
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Dothideomycetes; Pleosporomycetidae; Pleosporales; Massarineae;
+            Dictyosporiaceae; Dictyocheirospora.
+REFERENCE   1  (bases 1 to 867)
+  AUTHORS   Jayasiri,S.C., Hyde,K.D., Jones,E.B.G., McKenzie,E.H.C., Jeewon,R.,
+            Phillips,A.J.L., Bhat,D.J., Wanasinghe,D.N., Liu,J.K., Lu,Y.Z.,
+            Kang,J.C., Xu,J. and Karunarathna,S.C.
+  TITLE     Diversity, morphology and molecular phylogeny of Dothideomycetes on
+            decaying wild seed pods and fruits
+  JOURNAL   Mycosphere 10 (1), 1-186 (2019)
+COMMENT     REVIEWED REFSEQ: This record has been curated by NCBI staff. The
+            reference sequence is identical to MK347999.
+            
+            ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..867
+                     /organism="Dictyocheirospora lithocarpi"
+                     /mol_type="genomic DNA"
+                     /strain="MFLUCC 17-2537"
+                     /isolate="C408"
+                     /isolation_source="plant"
+                     /host="Lithocarpus sp."
+                     /culture_collection="MFLUCC:17-2537"
+                     /type_material="culture from holotype of Dictyocheirospora
+                     lithocarpi"
+                     /db_xref="taxon:2499423"
+                     /geo_loc_name="Thailand"
+                     /collected_by="Subashini C. Jayasiri"
+                     /identified_by="Subashini C. Jayasiri"
+     rRNA            <1..>867
+                     /product="28S ribosomal RNA"
+ORIGIN      
+        1 agaaccaaca gggattgccc tagtaacggc gagtgaagcg gcaacagctc aaatttgaaa
+       61 tctggccttc tttgggggtc cgagttgtaa tttgcagagg gcgctttggc gtcggcagcg
+      121 gtctaagttc cttggaacag gacgtcacag agggtgagaa tcccgtacgt ggtcgcctgc
+      181 cttcgccgtg taaagcccct tcgacgagtc gagttgtttg ggaatgcagc tctaaatggg
+      241 aggtaaattt cttctaaagc taaatactgg ccagagaccg atagcgcaca agtagagtga
+      301 tcgaaagatg aaaagcactt tggaaagaga gtcaaacagc acgtgaaatt gttgaaaggg
+      361 aagcgcttgc cgccagactt gcccgtgaag gttctcctcc tcgggcaggc cagcatcagt
+      421 ttgagcgatc ggataatggc ctctgtcatg tatcttcctt cgggatgacc ttatagggga
+      481 gtcgtagtac ggtcagcttg gactgaggtc cgcgcatttg ctaggatgct ggcgtaatgg
+      541 ctgcaagcgg cccgtcttga aacacggacc aaggagtcta acatctatgc gagtgtttgg
+      601 gtgtcaagcc cgagcgcgca atgaaagtga acggaggtgg gaaccctctc tgggggtgca
+      661 ccatcgaccg atcctgaagt cttcggatgg atttgagtaa gagcatggct gttgggaccc
+      721 gaaagatggt gaactatgct tgaatagggt gaagccagag gaaactctgg tggaggctcg
+      781 cagcggttct gacgtgcaaa tcgatcgtca aatttgggca taggggcgaa agactaatcg
+      841 aactatctag tagctggttc ctgccga
+//
+

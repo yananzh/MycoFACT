@@ -1,0 +1,50 @@
+LOCUS       AB095901                 486 bp    DNA     linear   PLN 26-JUL-2016
+DEFINITION  Amanita muscaria gene for beta-tubulin, partial cds,
+            specimen_voucher: M-31452(K).
+ACCESSION   AB095901
+VERSION     AB095901.1
+KEYWORDS    .
+SOURCE      Amanita muscaria (fly agaric)
+  ORGANISM  Amanita muscaria
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1
+  AUTHORS   Oda,T., Tanaka,C. and Tsuda,M.
+  TITLE     Molecular phylogeny and biogeography of the widely distributed
+            Amanita species, A. muscaria and A. pantherina
+  JOURNAL   Mycol. Res. 108 (PT 8), 885-896 (2004)
+   PUBMED   15449593
+REFERENCE   2  (bases 1 to 486)
+  AUTHORS   Oda,T., Tanaka,C. and Tsuda,M.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (08-NOV-2002) Takashi Oda, Lab. Env. Mycosci., Graduate
+            School of Agric., Kyoto Univ.; Kitashirakawa-Oiwake-cho, Kyoto,
+            Sakyo-ku, Kyoto 606-8502, Japan (E-mail:odat@mbp.ocn.ne.jp,
+            Tel:81-75-753-6466, Fax:81-75-753-6312)
+FEATURES             Location/Qualifiers
+     source          1..486
+                     /organism="Amanita muscaria"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="M-31452(K)"
+                     /db_xref="taxon:41956"
+                     /geo_loc_name="United Kingdom"
+     CDS             join(<1..36,150..379,433..>486)
+                     /codon_start=3
+                     /product="beta-tubulin"
+                     /protein_id="BAD35088.1"
+                     /translation="QSGAGNNWAKGHYTEGAELVDAVLDVVRKEAEGTDCLQGFQITH
+                     SLGGGTGAGMGTLLISKIREEYPDRMMCTYSVVPSPKVSDTVVEPYNATLSVHQLVEN
+                     SDET"
+ORIGIN      
+        1 gccaaagcgg agcaggtaat aattgggcaa aaggacgtga gttgattttt tcctgatcgc
+       61 cgtgtttatt cttgtgtcca cgtgtcggac gtgacttgcc tattattata ttttgatgat
+      121 caaacatgct gatcttgttt tgatcataga ctatactgag ggtgccgaac tcgttgatgc
+      181 tgtccttgac gttgtacgca aggaggccga aggaactgat tgtctccagg gcttccagat
+      241 cacacattcg cttggtggcg gtactggtgc tggtatgggt accctcttga tttcgaagat
+      301 ccgggaggag tatcccgacc gtatgatgtg cacgtactct gtcgtgccca gtcccaaggt
+      361 ctcagatacc gtcgtcgagg ttcgtgtatg cgagtctatt aactgtgccg tgtgttcatg
+      421 ttcctttaac agccttacaa tgcgacactc tctgttcacc agcttgtaga gaactctgac
+      481 gagacg
+//
+

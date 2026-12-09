@@ -1,0 +1,62 @@
+LOCUS       OK245509                 718 bp    DNA     linear   PLN 02-NOV-2022
+DEFINITION  Acrophialophora jodhpurensis strain DTO 375-D2 beta-tubulin (tub2)
+            gene, partial cds.
+ACCESSION   OK245509
+VERSION     OK245509.1
+KEYWORDS    .
+SOURCE      Acrophialophora jodhpurensis
+  ORGANISM  Acrophialophora jodhpurensis
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Sordariomycetidae; Sordariales; Chaetomiaceae;
+            Acrophialophora.
+REFERENCE   1  (bases 1 to 718)
+  AUTHORS   Wang,X.W., Han,P.J., Bai,F.Y., Luo,A., Bensch,K., Meijer,M.,
+            Kraak,B., Han,D.Y., Sun,B.D., Crous,P.W. and Houbraken,J.
+  TITLE     Taxonomy, phylogeny and identification of Chaetomiaceae
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 718)
+  AUTHORS   Wang,X.W., Han,P.J., Bai,F.Y., Luo,A., Bensch,K., Meijer,M.,
+            Kraak,B., Han,D.Y., Sun,B.D., Crous,P.W. and Houbraken,J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (21-SEP-2021) Food and Indoor Mycology, Westerdijk Fungal
+            Biodiversity Institute, Uppsalalaan 8, Utrecht, Utrecht 3584 CT,
+            Nederland
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..718
+                     /organism="Acrophialophora jodhpurensis"
+                     /mol_type="genomic DNA"
+                     /strain="DTO 375-D2"
+                     /isolation_source="man; bronchial wash"
+                     /culture_collection="CBS:128462"
+                     /db_xref="taxon:2587383"
+                     /geo_loc_name="USA"
+     gene            <191..>718
+                     /gene="tub2"
+     mRNA            join(<191..214,283..308,376..417,473..527,600..>718)
+                     /gene="tub2"
+                     /product="beta-tubulin"
+     CDS             join(<191..214,283..308,376..417,473..527,600..>718)
+                     /gene="tub2"
+                     /codon_start=1
+                     /product="beta-tubulin"
+                     /protein_id="UYS78424.1"
+                     /translation="VHLQTGQCGNQIGAAFWQTISGEHGLDSNGVYNGTSELQLERMN
+                     VYFNEASGNKYVPRAVLVDLEPGTMDAVRAGPFGQLFRPDNFVFG"
+ORIGIN      
+        1 gagattgtaa gtcttcctgc ccgcattcct ttgccgcaac cctgcgacgc gtctgggaag
+       61 cttttttggg cccctgatct accccacaca ttgggacgac gacgttccac cagctcccga
+      121 ccgaccgctg gcgatggcag tgctgccatg atgggaagta cacgatgctg acattgtctt
+      181 cttgctacag gttcaccttc agaccggcca gtgcgtaagt agaatcgata tgggcacggc
+      241 gaccgatcga atgtgtgggt ggactgacac gaagctcccc agggtaacca aatcggtgct
+      301 gctttctggt atgttgactt ccagaacacc aaatccatcc caacccaaga caatcaacgc
+      361 tgacttcctc cacaggcaga ccatctctgg cgagcacggc ctcgacagca atggcgtgta
+      421 cgtgactgtc gctgattccg atcgattatt cgctcgctca ccgcttcgat aggtacaatg
+      481 gcacctccga gctccagctc gagcgcatga acgtctactt caacgaggtg agtgcgcatc
+      541 atacactttc gcttcacaca aggagcaatc gggtttgctg acgagcgagt tttctccagg
+      601 cttccggcaa caagtatgtc cctcgtgccg tcctggtcga cctggagccc ggcaccatgg
+      661 atgccgtccg cgctggtccc ttcggccagc tcttccgccc cgacaacttc gtcttcgg
+//
+

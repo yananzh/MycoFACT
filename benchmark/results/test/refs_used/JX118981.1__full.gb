@@ -1,0 +1,60 @@
+LOCUS       JX118981                 698 bp    DNA     linear   PLN 31-OCT-2013
+DEFINITION  Fusarium brachygibbosum strain CBS 131252 elongation factor 1a
+            (tef1) gene, partial cds.
+ACCESSION   JX118981
+VERSION     JX118981.1
+KEYWORDS    .
+SOURCE      Fusarium brachygibbosum
+  ORGANISM  Fusarium brachygibbosum
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Hypocreomycetidae; Hypocreales; Nectriaceae;
+            Fusarium.
+REFERENCE   1  (bases 1 to 698)
+  AUTHORS   Davari,M., Waalwijk,C., van der Lee,T.A.J., Wei,S.H.,
+            Babai-Ahari,A., Arzanlou,M., de Hoog,G.S. and van Diepeningen,A.D.
+  TITLE     Geographic differences in trichothecene chemotypes of the
+            FHB-causing Fusarium graminearum s.s. in the Northwest and North of
+            Iran
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 698)
+  AUTHORS   Davari,M., Waalwijk,C., van der Lee,T.A.J., Wei,S.H.,
+            Babai-Ahari,A., Arzanlou,M., de Hoog,G.S. and van Diepeningen,A.D.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (30-MAY-2012) Ecology of Clinical Fungi, CBS/KNAW-Fungal
+            Biodiversity Centre, Uppsalalaan 8, Utrecht, Utrecht 3584 CT, The
+            Netherlands
+FEATURES             Location/Qualifiers
+     source          1..698
+                     /organism="Fusarium brachygibbosum"
+                     /mol_type="genomic DNA"
+                     /strain="CBS 131252"
+                     /culture_collection="CBS:131252"
+                     /db_xref="taxon:679434"
+     gene            <4..>698
+                     /gene="tef1"
+     mRNA            join(<4..63,144..206,460..598,651..>698)
+                     /gene="tef1"
+                     /product="elongation factor 1a"
+     CDS             join(<4..63,144..206,460..598,651..>698)
+                     /gene="tef1"
+                     /codon_start=1
+                     /product="elongation factor 1a"
+                     /protein_id="AFV95957.1"
+                     /translation="DKTHLNVVVIGHVDSGKSTTTGHLIYQCGGIDKRTIEKFEKEAA
+                     ELGKGSFKYAWVLDKLKAERERGITIDIALWKFETPRYYVTVIDAPGHRDFIKNMITG
+                     T"
+ORIGIN      
+        1 gaggacaaga ctcaccttaa cgtcgtcgtc atcggccacg tcgactctgg caagtcgacc
+       61 actgtgagta ccaccaagcc tcgaccccgc ctagatttgg tggggtagtc tcaagattca
+      121 ttcatactga catactttga tagaccggtc acttgatcta ccagtgcggt ggtatcgaca
+      181 agcgaaccat cgagaagttc gagaaggttg gtctcatttc cctcgatcgc gcgccctttt
+      241 acccatcgat ccatcattcg actcgctctt tcacgacgat tcgatccgcg cccgttaccc
+      301 cgctcgagct caaaattttt gcgattcaat cgtaattttt tttggtgggg ctcatacccc
+      361 gccactcgag tgacgggcgc gcttgccctc ttcctacagt catattcata tgggcgcgca
+      421 tcatcacgtg tctaccagtc actaaccacc tgacaatagg aagccgccga gctcggtaag
+      481 ggttccttca agtacgcctg ggtccttgac aagctcaagg ccgagcgtga gcgtggtatc
+      541 accattgata tcgctctctg gaagttcgag actcctcgct actatgtcac cgtcattggt
+      601 atgttgtcac cgttgccttc atcacatcct catactaaca cgcccatcag acgctcccgg
+      661 tcaccgtgat ttcatcaaga acatgatcac tggtactt
+//
+

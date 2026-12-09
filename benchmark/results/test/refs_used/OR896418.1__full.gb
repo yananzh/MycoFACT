@@ -1,0 +1,68 @@
+LOCUS       OR896418                 784 bp    DNA     linear   PLN 03-SEP-2024
+DEFINITION  Marasmius leucorotalis voucher JO498 RNA polymerase II second
+            largest subunit (rpb2) gene, partial cds.
+ACCESSION   OR896418
+VERSION     OR896418.1
+KEYWORDS    .
+SOURCE      Marasmius leucorotalis
+  ORGANISM  Marasmius leucorotalis
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Marasmiineae;
+            Marasmiaceae; Marasmius.
+REFERENCE   1  (bases 1 to 784)
+  AUTHORS   Oliveira,J.J.S., Desjardin,D.E., Jenkinson,T.S., Margaritescu,S.,
+            Capelari,M. and Moncalvo,J.-M.
+  TITLE     Taxonomic revision of Marasmius Fr. and Marasmiaceae Roze ex
+            Kuehner based on multigene phylogenetics and morphological evidence
+  JOURNAL   Fungal Divers 127 (1), 1-54 (2024)
+  REMARK    DOI: 10.1007/s13225-024-00534-x
+REFERENCE   2  (bases 1 to 784)
+  AUTHORS   Oliveira,J.J.S., Desjardin,D.E., Jenkinson,T.S., Margaritescu,S.,
+            Capelari,M. and Moncalvo,J.-M.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (02-DEC-2023) Department of Natural History, Royal
+            Ontario Museum, 100 Queen's Park, Toronto, Ontario M5S 2C6, Canada
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..784
+                     /organism="Marasmius leucorotalis"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="JO498"
+                     /db_xref="taxon:646511"
+                     /geo_loc_name="Brazil"
+                     /collected_by="J.J.S. Oliveira"
+     gene            <1..>784
+                     /gene="rpb2"
+     mRNA            join(<1..696,752..>784)
+                     /gene="rpb2"
+                     /product="RNA polymerase II second largest subunit"
+     CDS             join(<1..696,752..>784)
+                     /gene="rpb2"
+                     /EC_number="2.7.7.6"
+                     /codon_start=1
+                     /product="RNA polymerase II second largest subunit"
+                     /protein_id="XFC47350.1"
+                     /translation="CPAETPEGQACGLVKNLALMSCISVGSYSAPVIEFLEEWGLESL
+                     EENAHSSTPCTKVFVNGVWMGVHRDPANLVKTIKKLRRKDDISPEVSVVRDIRERELR
+                     LYTDAGRVCRPLFIVEDQQLLVQKKHIRYISDGHDDEGKEYKWEQLIRGGVIELLDAE
+                     EEETVMISMTPEDLETSRLQSEGIKPQEDTDYDPAARLKAGINAHTWTHCEIHPSMIL
+                     GICASIIPFPDHNQSPRNTYQSAMG"
+ORIGIN      
+        1 tgtcctgcag agacgcccga aggacaggcc tgtggtttgg tgaagaacct tgcgttgatg
+       61 tcttgcatct ccgttggatc ctattcagcg ccggttatcg agttcttgga ggagtggggt
+      121 ctggagtcgt tggaagagaa cgcacattcg tctacgccgt gtacgaaggt gttcgtgaat
+      181 ggtgtttgga tgggtgttca ccgagatccg gccaatttgg tgaagacgat caagaaactt
+      241 cggaggaagg atgatattag tcctgaagtt tctgttgtgc gggatattcg agagagggag
+      301 ttgcgattgt atacggatgc tggtcgagtg tgccgacctc tgtttattgt agaggaccaa
+      361 cagctcttgg tccagaagaa gcacattcga tacatatcgg acggtcatga cgatgaaggc
+      421 aaggagtata aatgggagca gcttatcagg ggtggtgtta tcgagttgtt ggatgctgag
+      481 gaagaggaga cggtcatgat ctcgatgacc ccagaggatt tggagacctc gcggttacag
+      541 tcggaaggaa tcaagcctca ggaagatacc gattatgacc ctgcagcacg tctcaaagcc
+      601 ggaatcaatg ctcacacatg gacgcattgt gagattcatc ctagcatgat tcttggaatt
+      661 tgtgccagta tcattccttt cccggatcac aatcaggtaa gagctatttt ctatggttca
+      721 gtccaatata tttgcttaca ttgttctaca gtcgcctcgt aacacgtacc aatctgcaat
+      781 gggt
+//
+

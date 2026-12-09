@@ -1,0 +1,51 @@
+LOCUS       NG_070497                660 bp    DNA     linear   PLN 30-DEC-2025
+DEFINITION  Helostroma bacarum CBS 6526 28S rRNA gene, partial sequence; from
+            TYPE material.
+ACCESSION   NG_070497
+VERSION     NG_070497.1
+DBLINK      BioProject: PRJNA51803
+KEYWORDS    RefSeq.
+SOURCE      Helostroma bacarum
+  ORGANISM  Helostroma bacarum
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Ustilaginomycotina;
+            Exobasidiomycetes; Microstromatales; Microstromataceae; Helostroma.
+REFERENCE   1  (bases 1 to 660)
+  AUTHORS   Vu,D., Groenewald,M., Szoke,S., Cardinali,G., Eberhardt,U.,
+            Stielow,B., de Vries,M., Verkleij,G.J., Crous,P.W., Boekhout,T. and
+            Robert,V.
+  TITLE     DNA barcoding analysis of more than 9 000 yeast isolates
+            contributes to quantitative thresholds for yeast species and genera
+            delimitation
+  JOURNAL   Stud. Mycol. 85, 91-105 (2016)
+   PUBMED   28050055
+COMMENT     REVIEWED REFSEQ: This record has been curated by NCBI staff. The
+            reference sequence is identical to KY108990.
+            
+            ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..660
+                     /organism="Helostroma bacarum"
+                     /mol_type="genomic DNA"
+                     /isolation_source="fruit"
+                     /culture_collection="CBS:6526"
+                     /type_material="type material of Torulopsis bacarum"
+                     /db_xref="taxon:105769"
+                     /geo_loc_name="United Kingdom"
+     rRNA            <1..>660
+                     /product="28S ribosomal RNA"
+ORIGIN      
+        1 atatcaataa gcggaggaaa agaaactaac aaggattccc ctagtaacgg cgagtgaagc
+       61 gggaagagct caaatttgaa agctggcgcc ttcggcgtcc gcgttgtaat ctcgagaagt
+      121 gttttccgtg ctggaccatg tacaagttcc ttggaatagg acgtcataga gggtgaaaat
+      181 cccgtccttg acatggacgc ccagtgcttt gtgatacgct ctccacgagt cgagttgttt
+      241 gggaatgcag ctcaaaatgg gtggtaaatt ccatctaaag ctaaatattg gggagagacc
+      301 gatagcgaac aagtaccgtg agggaaagat gaaaagcact ttggaaagag agttaaacag
+      361 tacgtgaaat tgtcgaaagg gaagcgcttg aagttagaca tgcctgctgg aattcagcct
+      421 tgctttttgc ttggtgtatt ttccggtgag caggccagca tcagttttgt ctgtcggata
+      481 agggtaggag gaacgtagcc cccctcgggg ggtgttatag cctcttactg gatacggcgg
+      541 atgggactga ggaccgcagt gtgcctttat ggcgggcctt cgggcacctt cacacttagg
+      601 atgctggcgt aatggcttta agcgacccgt cttgaaacac ggaccgagga gtctaacatg
+//
+

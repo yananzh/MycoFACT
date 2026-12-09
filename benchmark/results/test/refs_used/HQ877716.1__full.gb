@@ -1,0 +1,49 @@
+LOCUS       HQ877716                 686 bp    DNA     linear   PLN 11-JUL-2011
+DEFINITION  Ramariopsis crocea f. conspicua voucher RHP3595 25S large subunit
+            ribosomal RNA gene, partial sequence.
+ACCESSION   HQ877716
+VERSION     HQ877716.1
+KEYWORDS    .
+SOURCE      Ramariopsis crocea f. conspicua
+  ORGANISM  Ramariopsis crocea f. conspicua
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Clavariineae;
+            Clavariaceae; Ramariopsis.
+REFERENCE   1  (bases 1 to 686)
+  AUTHORS   Birkebak,J.M., Ryberg,K.M. and Matheny,P.B.
+  TITLE     An overview of the systematics and ecology of the Clavariaceae
+            (Agaricales)
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 686)
+  AUTHORS   Birkebak,J.M., Ryberg,K.M. and Matheny,P.B.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (12-JAN-2011) Ecology and Evolutionary Biology,
+            University of Tennessee, 332 Hesler Biology Building, Knoxville, TN
+            37996-1610, USA
+FEATURES             Location/Qualifiers
+     source          1..686
+                     /organism="Ramariopsis crocea f. conspicua"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="RHP3595; TENN031338"
+                     /db_xref="taxon:993642"
+                     /geo_loc_name="USA: Idaho, Bonner Co., Upper Priest Lake"
+                     /collection_date="13-Sep-1968"
+                     /collected_by="AH Smith"
+                     /identified_by="RH Petersen"
+     rRNA            <1..>686
+                     /product="25S large subunit ribosomal RNA"
+ORIGIN      
+        1 acttaagcat atcaataagc ggaggaaaag aaactaacaa ggattcccct agtaactgcg
+       61 agtgaagagg gaagagctca aatttaaaat ctggctgttc ttgaagcagt ccgagttgta
+      121 gtttagagaa gtgttatccg cgctggcctg tgcaaaagtt tcttggaaaa gaacatcata
+      181 gagggtgaca atcccgtctt tggcacagat taccggggct tttgtgatgc gctctcgacg
+      241 agtcgtgttg tttgggaatg cagcactaaa tgggtggtaa attccatcta aagctaaata
+      301 ttggcgagag accgatagcg aacaagtacc gtgagggaaa gatgaaaaga actttgaaaa
+      361 gagagttaaa cagtacgtga aattgttgaa agggaaacgc ttgaagtcag tcgtgtcttc
+      421 cagggatcaa gtttaccttt tgggtgaccg tattttctgg ttgataggtc agcatcaatt
+      481 ttgatcgttg gataaaggcc tcgggaatgt ggcatcttcg gatgtgttat agaccttggt
+      541 tggatacaat ggttgggatt gaggaactca gtgtgccttc atggttgggg cttttgctca
+      601 caccgcacgc ttaggatgct ggcgtaatgg ctttaatcga cccgtcttga aacacggacc
+      661 aaggagtcta acatgcatgc gagtgt
+//
+

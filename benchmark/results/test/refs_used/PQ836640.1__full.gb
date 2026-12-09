@@ -1,0 +1,70 @@
+LOCUS       PQ836640                1066 bp    DNA     linear   PLN 29-JAN-2025
+DEFINITION  Conocybe sp. XH-2024d voucher ZRL20220042 translation elongation
+            factor 1-alpha gene, partial cds.
+ACCESSION   PQ836640
+VERSION     PQ836640.1
+KEYWORDS    .
+SOURCE      Conocybe sp. XH-2024d
+  ORGANISM  Conocybe sp. XH-2024d
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Bolbitiaceae; Conocybe.
+REFERENCE   1  (bases 1 to 1066)
+  AUTHORS   Han,X.-X., Phurbu,D., Cao,B., Li,J.-X., Zhu,X.-Y., Liu,L.-H.,
+            Thongklang,N., Hyde,K.D. and Zhao,R.-L.
+  TITLE     Molecular Phylogeny and Morphology Reveal Four New Species of
+            Conocybe (Bolbitiaceae, Agaricales) from the Qinghai-Xizang
+            Plateau, China
+  JOURNAL   J Fungi (Basel) 11 (1), 45 (2025)
+  REMARK    DOI: 10.3390/jof11010045
+REFERENCE   2  (bases 1 to 1066)
+  AUTHORS   Han,X.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (04-JAN-2025) State Key Laboratory of Mycology, Institute
+            of Microbiology, Chinese Academy of Sciences, No. 1 Beichen West
+            Road, Chaoyang District, Beijing, Beijing 100101, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..1066
+                     /organism="Conocybe sp. XH-2024d"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="ZRL20220042"
+                     /db_xref="taxon:3384531"
+                     /geo_loc_name="China: Xizang"
+                     /collection_date="26-Jul-2022"
+                     /collected_by="R.L. Zhao"
+     mRNA            join(<1..150,200..336,386..995,1050..>1066)
+                     /product="translation elongation factor 1-alpha"
+     CDS             join(<1..150,200..336,386..995,1050..>1066)
+                     /codon_start=1
+                     /product="translation elongation factor 1-alpha"
+                     /protein_id="XNL98046.1"
+                     /translation="DCAILIIAGGTGEFEAGISKDGQTREHALLAFTLGVRQLIVAVN
+                     KMDTTKWSEDRFNEIIKETSTFIKKVGYNPKAVAFVPISGWHGDNMLEESANMPWYKG
+                     WTKETKAGVVKGKTLLDAIDAIEPPVRPSDKPLRLPLQDVYKIGGIGTVPVGRVETGI
+                     IKAGMVVTFAPTNVTTEVKSVEMHHEQLEQGNPGDNVGFNVKNVSVKDIRRGNVASDS
+                     KNDPAKEAASFNAQVIILNHPGQIGAGYAPVLDCHTAHIACKFAELIEKIDRRTGKSI
+                     ENAPKFVKSGDACIAKLVPSKPMCVESY"
+ORIGIN      
+        1 gattgtgcca tcctcatcat cgccggtggt actggtgagt tcgaggctgg tatctccaag
+       61 gatgggcaga ctcgcgagca cgctctcctt gccttcaccc tcggtgtgcg tcagctcatc
+      121 gtcgccgtca acaagatgga caccaccaag gtttgttctc catgtcctcg ccattatgat
+      181 ttctaagtac ccgttatagt ggagcgagga tcgtttcaac gaaatcatca aggagacttc
+      241 caccttcatc aagaaggttg gttacaaccc caaggctgtc gccttcgtcc ccatctccgg
+      301 ctggcacggt gacaacatgt tggaggagtc ggccaagtat gtcctactcc atttctgatg
+      361 atttccccct ctaacaatat cacagcatgc catggtacaa gggctggacc aaggagacca
+      421 aggctggtgt tgtcaagggc aagaccctcc tcgatgccat tgatgccatc gaaccccccg
+      481 tccgaccctc cgacaagccc ctccgtctcc ccctccagga tgtctacaag attggtggta
+      541 ttggcacagt gcctgtcggt cgtgttgaga ccggtatcat caaggctggc atggtcgtca
+      601 ctttcgcccc caccaacgtt accactgaag tcaagtccgt cgaaatgcay cacgagcagc
+      661 tcgagcaggg caaccccggt gacaacgtcg gtttcaacgt caagaacgtt tccgtcaagg
+      721 atatccgccg tggaaacgtc gcctccgact ccaagaacga ccccgctaag gargctgctt
+      781 ccttcaacgc tcaggtcatc atcctcaacc accccggtca aattggcgct ggttacgcac
+      841 ccgtcctcga ttgccacact gcccacatcg cctgcaagtt cgctgagctc attgagaaga
+      901 tcgacaggcg aaccggtaaa tcgattgaaa atgcccccaa gtttgtcaag tccggtgatg
+      961 cttgcattgc taagcttgtt ccttccaagc ccatggtatg ttkatccgca agactsrgtc
+     1021 tggttgttgc atcgtctaat tatttttagt gcgttgaatc ttacaa
+//
+

@@ -1,0 +1,68 @@
+LOCUS       HQ714623                 628 bp    DNA     linear   PLN 19-MAY-2015
+DEFINITION  Alpova corsicus isolate S059 voucher PAM05102601 glyceraldehyde
+            3-phosphate dehydrogenase (gpd) gene, partial cds.
+ACCESSION   HQ714623
+VERSION     HQ714623.1
+KEYWORDS    .
+SOURCE      Alpova corsicus
+  ORGANISM  Alpova corsicus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Boletales; Melanogastraceae;
+            Alpova.
+REFERENCE   1  (bases 1 to 628)
+  AUTHORS   Moreau,P.-A., Rochet,J., Richard,F., Chassagne,F., Manzi,S. and
+            Gardes,M.
+  TITLE     Taxonomy of Alnus-associated hypogeous species of Alpova and
+            Melanogaster (Basidiomycota, Paxillaceae) in Europe
+  JOURNAL   Cryptogam., Mycol. 32 (1), 33-62 (2011)
+REFERENCE   2  (bases 1 to 628)
+  AUTHORS   Rochet,J., Moreau,P.A., Manzi,S. and Gardes,M.
+  TITLE     Comparative phylogenies and host specialization in the alder
+            ectomycorrhizal fungi Alnicola, Alpova and Lactarius
+            (Basidiomycota) in Europe
+  JOURNAL   BMC Evol. Biol. 11, 40 (2011)
+   PUBMED   21306639
+REFERENCE   3  (bases 1 to 628)
+  AUTHORS   Rochet,J., Moreau,P.-A., Manzi,S. and Gardes,M.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (14-DEC-2010) Laboratoire Evolution et Diversite
+            Biologique, Universite Paul Sabatier_CNRS, 118, route de Narbonne,
+            Toulouse F-31062, France
+FEATURES             Location/Qualifiers
+     source          1..628
+                     /organism="Alpova corsicus"
+                     /mol_type="genomic DNA"
+                     /isolate="S059"
+                     /host="Alnus cordata"
+                     /specimen_voucher="PAM05102601"
+                     /db_xref="taxon:989255"
+                     /geo_loc_name="France: Haute-Corse, Fort Stella"
+                     /collected_by="Pierre-Arthur Moreau"
+     gene            <1..>628
+                     /gene="gpd"
+     mRNA            join(<1..10,69..434,485..>628)
+                     /gene="gpd"
+                     /product="glyceraldehyde 3-phosphate dehydrogenase"
+     CDS             join(<1..10,69..434,485..>628)
+                     /gene="gpd"
+                     /codon_start=3
+                     /product="glyceraldehyde 3-phosphate dehydrogenase"
+                     /protein_id="ADZ57088.1"
+                     /translation="VEKASAHLKGGAKKVIISAPSADAPMFVCGVNLDAYDPKYTVIS
+                     NASCTTNCLAPLAKVINDNFGIVEGLMSTIHATTATQKTVDGPSSKDWRGGRAVNNNI
+                     IPSSTGAAKAVGKVIPSLNGKLTGLSFRVPTLDVSVVDLVVRLAKPTSYEEIKAVVKK
+                     SSESPEYKGILA"
+ORIGIN      
+        1 ccgtcgagaa gtgagcgtgt actgtcatga aactggatat gatttcttac atatcgtccg
+       61 tcacgaaggg cctccgctca cttgaagggt ggtgccaaga aggtcatcat ctccgcacct
+      121 tcggctgacg cacccatgtt tgtttgcggt gtcaaccttg acgcctacga ccccaaatac
+      181 accgtcatct ccaatgcctc ctgcacgacc aactgtcttg cgcctctygc caaggtcatc
+      241 aacgacaatt tcggtattgt cgaaggtctc atgagcacca tccatgccac cactgctacc
+      301 cagaagaccg tcgatggtcc ttcttctaag gattggcgcg gtggacgtgc tgttaacaac
+      361 aacatcattc cctccagcac tggtgccgcc aaggctgtcg ggaaggttat tcctagcctc
+      421 aatggaaagc tcacgtgagt ttcgagccat atatgatctg aaaccgcccc ttacattgct
+      481 tcagtggtct ctctttccgt gtccccactc tcgatgtttc cgtcgtggac ttggttgtac
+      541 gcctcgccaa gcctacttcc tacgaagaaa tcaaggccgt cgtgaagaag tcctctgaat
+      601 ctcccgagta caagggtatc cttgcgtm
+//
+

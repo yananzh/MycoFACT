@@ -1,0 +1,52 @@
+LOCUS       MH107304                 771 bp    DNA     linear   PLN 13-APR-2019
+DEFINITION  Alternaria citricancri strain CBS 119543 calmodulin gene, partial
+            cds.
+ACCESSION   MH107304
+VERSION     MH107304.1
+KEYWORDS    .
+SOURCE      Alternaria citricancri
+  ORGANISM  Alternaria citricancri
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Dothideomycetes; Pleosporomycetidae; Pleosporales; Pleosporineae;
+            Pleosporaceae; Alternaria.
+REFERENCE   1  (bases 1 to 771)
+  AUTHORS   Sun,G.
+  TITLE     Pathogenetic diversity of Alternaria species associated with leaf
+            blotch and fruit disease of apple in China
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 771)
+  AUTHORS   Sun,G.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (23-MAR-2018) College of Plant Protection, Fungi Lab,
+            Northwest a & F University, Yangling, Shaanxi 712100, China
+FEATURES             Location/Qualifiers
+     source          1..771
+                     /organism="Alternaria citricancri"
+                     /mol_type="genomic DNA"
+                     /strain="CBS 119543"
+                     /db_xref="taxon:2563004"
+     mRNA            join(<101..116,330..455,503..715,764..>771)
+                     /product="calmodulin"
+     CDS             join(<101..116,330..455,503..715,764..>771)
+                     /codon_start=1
+                     /product="calmodulin"
+                     /protein_id="QBX89896.1"
+                     /translation="DKDGDGQITTKELGTVMRSLGQNPSESELQDMINEVDADNNGTI
+                     DFPEFLTMMARKMKDTDSEEEIREAFKVFDRDNNGFISAAELRHVMTSIGEKLTDDEV
+                     DEMIREADQDGDGRIDYNE"
+ORIGIN      
+        1 cgtaagtgcc ctccccatcc tctgccatgc cgcgcggctg cctggtagcc ctgggggcct
+       61 gcgcaatcac gaacatgcag ctgacgacgt cgtgttgtag gacaaggatg gcgatggtca
+      121 gtactctccc tccaaattcc cttccacaca cacactctct ctctctccct ctctgccttc
+      181 aaagcagtgc cgcatctcca gcctacgcaa tcggcagagg ggcccgagcg aggcttgctg
+      241 gctaggggtc caaaccaccg cccacagcta caacaccacg acatccaccc tactccatag
+      301 caagcacaac tgacgacgat gcgccacagg tcaaatcacc accaaggagc taggtaccgt
+      361 tatgcgctcg ctcggccaaa atcccagcga gtctgagctc caggacatga tcaacgaggt
+      421 cgatgccgac aacaacggca ccattgactt cccaggtgcg cctctcccta ccagttcaaa
+      481 gtaccacagc taacttttcc agaattcctt accatgatgg cccgcaagat gaaggacacc
+      541 gactccgagg aggagatccg ggaagccttc aaggtcttcg accgcgataa caacggtttc
+      601 atctccgccg ccgaactgcg tcacgtcatg acttctattg gcgagaaatt gaccgatgac
+      661 gaggtcgacg agatgatccg ggaggctgac caggacggtg acggccgcat cgactgtagg
+      721 ttgcagctgc ctatatcaca agtgcaatgc taatacacac cagacaacga g
+//
+

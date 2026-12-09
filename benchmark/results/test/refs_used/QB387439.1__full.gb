@@ -1,0 +1,51 @@
+LOCUS       QB387439                 684 bp    DNA     linear   PLN 30-NOV-2026
+DEFINITION  Ramariopsis californica voucher RHP 2981 (TENN-F-033248) large
+            subunit ribosomal RNA gene, partial sequence.
+ACCESSION   QB387439
+VERSION     QB387439.1
+KEYWORDS    .
+SOURCE      Ramariopsis californica
+  ORGANISM  Ramariopsis californica
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Clavariineae;
+            Clavariaceae; Ramariopsis.
+REFERENCE   1  (bases 1 to 684)
+  AUTHORS   Birkebak,J.M.
+  TITLE     Miscellaneous sequences from Graduate School
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 684)
+  AUTHORS   Birkebak,J.M.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (23-NOV-2026) DNAMA, North American Mycological
+            Association, 1716 McMillan street, Knoxville, TN 37917, USA
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..684
+                     /organism="Ramariopsis californica"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="RHP 2981 (TENN-F-033248)"
+                     /db_xref="taxon:3914598"
+                     /geo_loc_name="USA: California, Del Norte county, Jedediah
+                     Smith Redwoods State Park, picnic area on river"
+                     /collection_date="1967-11-11"
+                     /collected_by="R.H. Petersen"
+                     /note="Paratype of Ramariopsis californica"
+     rRNA            <1..>684
+                     /product="large subunit ribosomal RNA"
+ORIGIN      
+        1 acttaagcat atcaataagc ggaggaaaag aaactaacaa ggattcccct agtaactgcg
+       61 agtgaagagg gaaaagctca aatttaaaat ctggctgttc tagtagcagt ccgagttgta
+      121 gtttagagaa gtgttatccg cgctggcctg tgcaaaagtt tcttggaaaa gaacatcata
+      181 gagggtgaca atcccgtctt tggcatagat aaccagggct tttgtgatgc gctctcgacg
+      241 agtcgtgttg tttgggaatg cagcactaaa tgggtggtaa attccatcta aagctaaata
+      301 ttggcgagag accgatagcg aacaagtacc gtgagggaaa gatgaaaaga actttgaaaa
+      361 gagagttaaa cagtacgtga aattgttgaa agggaaacgc ttgaagtcag tcgtgtcttc
+      421 cagggatcaa gttgccttcg ggtgaccgca ctttctggtt gacgggtcag catcaatttt
+      481 gattgttgga caaaggccta aggaatgtgg catctccgga tgtgttatag acttaggttg
+      541 gatacaatga ttgggattga ggaactcagt gtgccttcat ggttggggct taggctcaca
+      601 ctacacactt aggatgctgg cataatggct ttaatcgacc cgtcttgaaa cacggaccaa
+      661 ggagtctaac atgcctgcga gtgt
+//
+

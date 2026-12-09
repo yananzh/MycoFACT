@@ -1,0 +1,62 @@
+LOCUS       KC584174                 580 bp    DNA     linear   PLN 27-DEC-2017
+DEFINITION  Alternaria multiformis strain CBS 102060 glyceraldehyde-3-phosphate
+            dehydrogenase (GAPDH) gene, partial cds.
+ACCESSION   KC584174
+VERSION     KC584174.1
+KEYWORDS    .
+SOURCE      Alternaria multiformis
+  ORGANISM  Alternaria multiformis
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Dothideomycetes; Pleosporomycetidae; Pleosporales; Pleosporineae;
+            Pleosporaceae; Alternaria; Alternaria sect. Ulocladioides.
+REFERENCE   1  (bases 1 to 580)
+  AUTHORS   Woudenberg,J.H., Groenewald,J.Z., Binder,M. and Crous,P.W.
+  TITLE     Alternaria redefined
+  JOURNAL   Stud. Mycol. 75 (1), 171-212 (2013)
+   PUBMED   24014900
+REFERENCE   2  (bases 1 to 580)
+  AUTHORS   Woudenberg,J.H.C., Groenewald,J.Z. and Crous,P.W.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (04-FEB-2013) Evolutionary Phytopathology, CBS-KNAW,
+            Uppsalalaan 8, Utrecht, Utrecht 3584CT, Netherlands
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: Bionumerics v. 4.61
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..580
+                     /organism="Alternaria multiformis"
+                     /mol_type="genomic DNA"
+                     /strain="CBS 102060"
+                     /isolation_source="soil"
+                     /culture_collection="CBS:102060"
+                     /type_material="culture from holotype of Alternaria
+                     multiformis"
+                     /db_xref="taxon:445261"
+                     /geo_loc_name="Canada"
+     gene            <1..>580
+                     /gene="GAPDH"
+     mRNA            join(<1..22,79..142,256..>580)
+                     /gene="GAPDH"
+                     /product="glyceraldehyde-3-phosphate dehydrogenase"
+     CDS             join(<1..22,79..142,256..>580)
+                     /gene="GAPDH"
+                     /codon_start=3
+                     /product="glyceraldehyde-3-phosphate dehydrogenase"
+                     /protein_id="AGN53560.1"
+                     /translation="RIVFRNAIEHNDVDIVAVNDPFIEPHYAAYMLKYDSTHGQFKGE
+                     IKVDGNNLTVNGKTIRFHMEKDPANIPWSETGAYYVVESTGVFTTTEKAKAHLKGGAK
+                     KVVISAPSADAPMFVMGVNHETYKSDIEVLSNAS"
+ORIGIN      
+        1 gccgtatcgt cttccgcaat gcgtaagctt cacccgctcc attgattcaa ttgtatcaaa
+       61 gctaaccgca tgtcacagta tcgagcacaa cgacgtcgac attgtcgccg taaacgaccc
+      121 cttcatcgag ccccactacg ctgtaagctt ccccaagcac tcaaactata gccatagcca
+      181 tccaaatcgc gacatcagtc cttgcgatgc gctagggcta ctccacggtt gcagattgca
+      241 ggctaacaca tccaggccta catgctcaag tatgacagca cacacggcca gttcaagggc
+      301 gagatcaagg ttgacggtaa caacctgacc gtcaacggca agaccatccg tttccacatg
+      361 gagaaggacc ccgccaacat cccatggagc gagaccggcg cttactacgt cgttgagtcc
+      421 accggtgtct tcaccactac cgagaaggcc aaggctcact tgaagggtgg agccaagaag
+      481 gtcgtcatct ctgctccctc tgctgacgcc cccatgttcg tcatgggtgt caaccacgag
+      541 acttacaagt ccgacattga ggttctctca aacgcctctt
+//
+

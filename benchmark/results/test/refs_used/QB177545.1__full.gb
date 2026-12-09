@@ -1,0 +1,53 @@
+LOCUS       QB177545                 736 bp    DNA     linear   PLN 27-OCT-2026
+DEFINITION  Monosporascus cannonballus strain ZJUP1220-2 beta-tubulin gene,
+            partial cds.
+ACCESSION   QB177545
+VERSION     QB177545.1
+KEYWORDS    .
+SOURCE      Monosporascus cannonballus
+  ORGANISM  Monosporascus cannonballus
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Xylariomycetidae; Xylariales; Xylariales incertae
+            sedis; Monosporascus.
+REFERENCE   1  (bases 1 to 736)
+  AUTHORS   Feng,X.X.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (10-OCT-2026) College of Agriculture Biotechnology,
+            Zhejiang University, No. 866 Yuhangtang Road, Hangzhou, Zhejiang
+            310058, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..736
+                     /organism="Monosporascus cannonballus"
+                     /mol_type="genomic DNA"
+                     /strain="ZJUP1220-2"
+                     /db_xref="taxon:155416"
+                     /geo_loc_name="China: Zhejiang"
+                     /collection_date="2023"
+     mRNA            join(<177..226,346..387,450..504,578..>736)
+                     /product="beta-tubulin"
+     CDS             join(<177..226,346..387,450..504,578..>736)
+                     /codon_start=1
+                     /product="beta-tubulin"
+                     /protein_id="YHC42176.1"
+                     /translation="VHLQTGQCGNQIGAAFWQTISGEHGLDRNGVYSGASELQLERMS
+                     VYFNEASGNKYVPRAVLVDLEPGTMDAVRAGPFGELFRPDNFVFGQSGAGNNWAKGHY
+                     "
+ORIGIN      
+        1 taagtcctcc atctctgttt acgacgcgtc tctaaaaaac cctctgccct gatacaagcc
+       61 cctcccatcc ggcaccaggt ctttcttcga gttagacctc gatatacttc gacacattat
+      121 taccgtctag agaaaacttg atgggaatgc cactaaccgc gtctttccgt gtataggttc
+      181 accttcagac cggccaatgc ggtaaccaga ttggcgctgc tttctggtgc gtatcttaga
+      241 cggccgtcct ccgattcact tactcggact cgcctctacc ttacgagcta ctggaactgc
+      301 gctatattag acctgtcact gactttcttt ttcttaacca tctaggcaaa ccatctctgg
+      361 cgagcacggt ctcgaccgca acggtgtgta tgtaacgcgt ctttcccatc gtggcgcctt
+      421 ggtgaattaa gcttaccact gccaaacagc tacagtggtg cctccgagct ccagctcgag
+      481 cgcatgagcg tctacttcaa cgaggtaagt gatcatacct tactattttc gcacgctaga
+      541 ccgacatcct ggaagctctg acaatttcta tttgtaggca tctggcaaca agtatgtccc
+      601 tcgtgccgtt ctcgttgatc ttgagcccgg tacgatggac gctgtccgtg ccggcccctt
+      661 cggcgagctc ttccgccccg acaacttcgt cttcggacaa tccggtgctg gcaacaactg
+      721 ggccaagggt cattac
+//
+

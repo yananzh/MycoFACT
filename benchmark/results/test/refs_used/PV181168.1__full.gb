@@ -1,0 +1,67 @@
+LOCUS       PV181168                 619 bp    DNA     linear   PLN 06-FEB-2026
+DEFINITION  Penicillium expansum strain DAOMC213367 calmodulin (cmdA) gene,
+            partial cds.
+ACCESSION   PV181168
+VERSION     PV181168.1
+KEYWORDS    .
+SOURCE      Penicillium expansum
+  ORGANISM  Penicillium expansum
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Eurotiomycetes; Eurotiomycetidae; Eurotiales; Aspergillaceae;
+            Penicillium.
+REFERENCE   1  (bases 1 to 619)
+  AUTHORS   Visagie,C.M., Houbraken,J., Overy,D.P., Sklenar,F., Bensch,K.,
+            Frisvad,J.C., Mack,J., Perrone,G., Samson,R.A., van Vuuren,N.I.,
+            Yilmaz,N. and Hubka,V.
+  TITLE     From chaos to tranquillity: a modern approach to the
+            identification, nomenclature and phylogeny of Aspergillus,
+            Penicillium and other Eurotiales, including an updated accepted
+            species list
+  JOURNAL   Stud Mycol 112 (1), 117-260 (2025)
+  REMARK    DOI: 10.3114/sim.2025.112.04
+REFERENCE   2  (bases 1 to 619)
+  AUTHORS   Visagie,C., Houbraken,J., Hubka,V. and Overy,D.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (13-FEB-2025) Department of Biochemistry, Genetics and
+            Microbiology, University of Pretoria, Forestry and Agricultural
+            Biotechnology Institute (FABI), Private bag X20, Hatfield,
+            Pretoria, Gauteng 0028, South Africa
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..619
+                     /organism="Penicillium expansum"
+                     /mol_type="genomic DNA"
+                     /strain="DAOMC213367"
+                     /isolate="CCFC007581"
+                     /culture_collection="DAOMC:213367"
+                     /db_xref="taxon:27334"
+                     /geo_loc_name="Canada: Agassiz"
+     gene            <1..>619
+                     /gene="cmdA"
+     mRNA            join(<1..33,111..126,228..353,409..>619)
+                     /gene="cmdA"
+                     /product="calmodulin"
+     CDS             join(<1..33,111..126,228..353,409..>619)
+                     /gene="cmdA"
+                     /codon_start=1
+                     /product="calmodulin"
+                     /protein_id="XVC08347.1"
+                     /translation="VSEYKEAFSLFDKDGDGQITTKELGTVMRSLGQNPSESELQDMI
+                     NEVDADNNGTIDFPEFLTMMARKMKDTDSEEEIREAFKVFDRDNNGFISAAELRHVMT
+                     SIGEKLTDDEVDEMIREADQDGDGRI"
+ORIGIN      
+        1 gtgtctgagt acaaggaggc tttctccctg tttgtgagtg attctaaata cagttcgaag
+       61 acgtggttgt cgaaaacatg ctgaccggag tttgttttgt tgcgaaatag gacaaggatg
+      121 gcgatggtac gtggtggtcg cgcccgacag ctcagtcgag gccacaacag tctcctctgc
+      181 gatggaactt cgagagaaat tattctaaca tataatccta ccaataggac aaattaccac
+      241 caaggagctt ggcaccgtca tgcgctcgct gggccagaac ccctccgagt ctgagttgca
+      301 ggacatgatc aacgaggttg acgccgacaa caacggcacc attgacttcc ctggtacttg
+      361 accataaccc actgatatag atgagagacg gctactgacc cgcgctagaa ttcctcacca
+      421 tgatggctcg taagatgaag gacaccgatt ccgaggagga gatccgcgag gcattcaagg
+      481 tcttcgatcg cgataacaac ggtttcattt ccgccgccga gctgcgccac gtcatgactt
+      541 ccatcggtga gaagctgacc gatgacgagg tggatgagat gatccgcgag gcggaccagg
+      601 atggtgatgg acggatcga
+//
+

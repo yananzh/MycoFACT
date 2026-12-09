@@ -1,0 +1,69 @@
+LOCUS       MH873378                 915 bp    DNA     linear   PLN 08-JUL-2026
+DEFINITION  Golubevia pallescens culture CBS:606.83 strain CBS 606.83 large
+            subunit ribosomal RNA gene, partial sequence.
+ACCESSION   MH873378
+VERSION     MH873378.1
+DBLINK      BioProject: PRJNA422523
+KEYWORDS    .
+SOURCE      Golubevia pallescens (Tilletiopsis pallescens)
+  ORGANISM  Golubevia pallescens
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Ustilaginomycotina;
+            Exobasidiomycetes; Golubeviales; Golubeviaceae; Golubevia.
+REFERENCE   1  (bases 1 to 915)
+  AUTHORS   Vu,D., Groenewald,M., de Vries,M., Gehrmann,T., Stielow,B.,
+            Eberhardt,U., Al-Hatmi,A., Groenewald,J.Z., Cardinali,G.,
+            Houbraken,J., Boekhout,T., Crous,P.W., Robert,V. and Verkley,G.J.M.
+  TITLE     Large-scale generation and analysis of filamentous fungal DNA
+            barcodes boosts coverage for kingdom fungi and reveals thresholds
+            for fungal species and higher taxon delimitation
+  JOURNAL   Stud. Mycol. 92, 135-154 (2019)
+   PUBMED   29955203
+REFERENCE   2  (bases 1 to 915)
+  AUTHORS   Vu,D., Groenewald,M., De Vries,M., Gehrmann,T., Stielow,B.,
+            Eberhard,U., Al-Hatmi,A.M., Groenewald,J.Z., Cardinali,G.,
+            Boekhout,T., Crous,P., Robert,V. and Verkleij,G.J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (15-DEC-2017) Bioinformatics group, Westerdijk Fungal
+            Biodiversity Institute, Upsalalaan, Utrecht 3584CT, Netherlands
+COMMENT     This submission replaces the Targeted Locus Study (TLS) project
+            KBUW00000000, which included the individual sequences
+            KBUW01000001-KBUW01024118.
+            
+            ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..915
+                     /organism="Golubevia pallescens"
+                     /mol_type="genomic DNA"
+                     /strain="CBS 606.83"
+                     /culture_collection="CBS:606.83"
+                     /type_material="culture from type material of Tilletiopsis
+                     pallescens"
+                     /db_xref="taxon:58918"
+                     /geo_loc_name="Japan"
+                     /identified_by="R.J. Bandoni, Nov 1968"
+                     /note="CBS sequencing project; Other collections:ATCC
+                     24345;UBC 8007; Type status: Type of Tilletiopsis
+                     pallescens Gokhale"
+     rRNA            <1..>915
+                     /product="large subunit ribosomal RNA"
+ORIGIN      
+        1 tgraacttaa gcatatcaat aagcggagra aagaaactaa cmaggattcc cctagtaacg
+       61 gcgagtgaag cgggaagagc tcaaatttga aagctggcgt cttcgacgtc cgcattgtaa
+      121 tctcgagaag tgttttccgt gttggaccat gtacaagttc cctggaacag gacgtcatag
+      181 agggtgagaa tcccgtactt gacatggatg cccaatgctt tgtgatacgc tctccacgag
+      241 tcgagttgtt tgggaatgca sctcaaaatg gggtggtaaa ttccatctaa agctaaatat
+      301 tggggagaga ccgatagcga acaagtaccg tgagggaaag atgaaaagca ctttggaaag
+      361 agagttaaac agtacgtgaa attgtcgaaa gggaagcgct tgaagtcaga catgctgctg
+      421 agactcagcc ttggttttcc ttggtgtatt tctcagttgg caggccagca tcagttttgg
+      481 ctgttggata agggtaggag gaatgtggca tcctcggatg tgttatagcc tcttactgga
+      541 tacaacggct gggactgagg aacgcagtgt gccttcgggc gggtcttcgg acaccttcwc
+      601 acttaggatg ctggcgtaat ggctttaagc gacccgtctt gaaacacgga ccaaggagtc
+      661 taacatgttt gcgagtcttt gggtggtaaa cccgcaggcg caatgaaagt gaatgcaggt
+      721 gggatccgta aggagcacca tcgaccgaac ctgatctctt gtgacggttt tgagtaagag
+      781 cacatatgtt gggacccgaa agatggtgaa ctatgcctga gtagggcgaa gccagaggaa
+      841 actctggtgg aggctctagc ggttctgacg tgcaaatcga tcgtcaaact tgggtatagg
+      901 ggcgaaagac taatc
+//
+

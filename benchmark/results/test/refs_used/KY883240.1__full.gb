@@ -1,0 +1,73 @@
+LOCUS       KY883240                1061 bp    DNA     linear   PLN 31-MAR-2018
+DEFINITION  Microascus anfractus culture CGMCC:3.17950 RNA polymerase II second
+            largest subunit (RPB2) gene, partial cds.
+ACCESSION   KY883240
+VERSION     KY883240.1
+KEYWORDS    .
+SOURCE      Microascus anfractus
+  ORGANISM  Microascus anfractus
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Hypocreomycetidae; Microascales; Microascaceae;
+            Microascus.
+REFERENCE   1  (bases 1 to 1061)
+  AUTHORS   Zhang,Z.F. and Cai,L.
+  TITLE     Molecular data revealed that fungi in caves originated from
+            external environment
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 1061)
+  AUTHORS   Zhang,Z.F. and Cai,L.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (30-MAR-2017) State Key Laboratory of Mycology, Institute
+            of microbiology, chinese academy of science, No. 3 1st Beichen West
+            Rd., Chaoyang District, Beijing, Beijing 100101, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..1061
+                     /organism="Microascus anfractus"
+                     /mol_type="genomic DNA"
+                     /strain="LC5843"
+                     /isolation_source="Plant debris"
+                     /culture_collection="CGMCC:3.17950"
+                     /db_xref="taxon:1857826"
+                     /geo_loc_name="China"
+                     /collected_by="Z.F. Zhang"
+     gene            <1..>1061
+                     /gene="RPB2"
+     mRNA            <1..>1052
+                     /gene="RPB2"
+                     /product="RNA polymerase II second largest subunit"
+     CDS             <1..>1052
+                     /gene="RPB2"
+                     /codon_start=3
+                     /product="RNA polymerase II second largest subunit"
+                     /protein_id="AVN99613.1"
+                     /translation="RRMNTELSSYMKMCIQNNRNFQISQGIRITTLTNGMKYSLATGN
+                     WGDQKKAMNSTAGVSQVLNRYTFSSTLSHLRRTNTPIGRDGKLAKPRQLHNTHWGLVC
+                     PAETPEGQACGLVKNLSLMCFVSVGTPTDPIEEFMIDREMEIVEEYEPLRFPNATKVF
+                     VNGAWVGVHQEPQRLMEEMIKARRVNSFPAEVSLVRDIRDREFKVFSDAGRVMRPVFV
+                     VNRETNEYEGVQKGTLVLSKEQVAQLTEERDLPTEQRKLKWEDLVRSGAIEYLDAEEE
+                     ETAMICMTPEDLELFRKTKVEQQEVPAPNVIDEPNRRLKTDLNPTTYTYTHCEIHPSM
+                     ILGICASIIPFPDHNQ"
+ORIGIN      
+        1 tgaggcggat gaacacggaa ctctcctcgt acatgaagat gtgcatccag aataacagga
+       61 acttccagat atcgcaaggc atccgcatca cgaccttgac taatggtatg aagtattcgc
+      121 tcgcgacggg caactgggga gaccagaaga aggccatgaa ctccacggcc ggtgtctccc
+      181 aggtgctcaa ccgttatacc ttctcttcga cgctctctca tcttcgccgc accaacacgc
+      241 ccataggcag ggatggcaag ttggccaagc cccgacagct ccacaacacc cactgggggc
+      301 tggtgtgtcc cgcggaaacg cccgagggcc aggcctgtgg tcttgtcaag aacctgtccc
+      361 tgatgtgttt cgtcagcgtc gggaccccga cggatcccat cgaagagttc atgattgaca
+      421 gggagatgga gatcgtggag gagtacgagc ctcttcggtt cccgaatgcc accaaggtct
+      481 ttgtcaacgg cgcgtgggtc ggtgtccacc aggagccgca acgcctgatg gaagagatga
+      541 tcaaggcaag gcgggtcaac tcattccccg cggaggtgtc tttggtgcga gatatcagag
+      601 atcgggagtt caaggtcttc tctgatgccg gtcgtgtcat gcgacctgtt ttcgtggtca
+      661 accgggagac caatgaatac gaaggcgtcc agaaggggac tttggtccta tccaaggagc
+      721 aggtcgcgca gctgacggaa gaacgcgatc tacccacgga gcagcggaag ctgaagtggg
+      781 aagacctcgt caggtccggt gccattgagt atctcgacgc tgaggaggag gagacggcga
+      841 tgatctgcat gacgccggaa gacctggagc tgttccgcaa gacgaaggtt gagcagcaag
+      901 aagtccccgc gcccaacgtc atcgacgaac ccaacaggag gctgaagacg gacctaaacc
+      961 cgacaactta cacatatacc cactgtgaaa ttcatccgag catgatcctt ggcatctgtg
+     1021 caagtatcat ccctttcccc gaccacaacc aggtgagccg a
+//
+

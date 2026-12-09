@@ -1,0 +1,60 @@
+LOCUS       OM687474                 732 bp    DNA     linear   PLN 14-DEC-2022
+DEFINITION  Fusarium pernambucanum strain CZ1-1 calmodulin (CAM) gene, partial
+            cds.
+ACCESSION   OM687474
+VERSION     OM687474.1
+KEYWORDS    .
+SOURCE      Fusarium pernambucanum
+  ORGANISM  Fusarium pernambucanum
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Hypocreomycetidae; Hypocreales; Nectriaceae;
+            Fusarium; Fusarium incarnatum-equiseti species complex.
+REFERENCE   1  (bases 1 to 732)
+  AUTHORS   Huang,S.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (14-FEB-2022) Guangxi Academy of Agricultural Sciences,
+            Institute of Plant Protection, No.174 East University Road,
+            Xixiangtang District, Nanning, Guangxi 530007, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..732
+                     /organism="Fusarium pernambucanum"
+                     /mol_type="genomic DNA"
+                     /strain="CZ1-1"
+                     /isolation_source="leaf"
+                     /host="banana"
+                     /db_xref="taxon:2562765"
+                     /geo_loc_name="China"
+                     /collection_date="05-Oct-2019"
+                     /collected_by="Suiping Huang"
+     gene            complement(<1..>641)
+                     /gene="CAM"
+     mRNA            complement(join(<1..11,78..290,345..470,626..>641))
+                     /gene="CAM"
+                     /product="calmodulin"
+     CDS             complement(join(<1..11,78..290,345..470,626..>641))
+                     /gene="CAM"
+                     /codon_start=1
+                     /product="calmodulin"
+                     /protein_id="WAL01554.1"
+                     /translation="DKDGDGQITTKELGTVMRSLGQNPSESELQDMINEVDADNNGTI
+                     DFPEFLTMMARKMKDTDSEEEIREAFKVFDRDNNGFISAAELRHVMTSIGEKLTDDEV
+                     DEMIREADQDGDGRIDYNEF"
+ORIGIN      
+        1 gaactcgttg tctgtagatt ctgttagcaa caggatacct gtaacatctt gattatccat
+       61 tgcggaaagc aactcacagt cgattcggcc atcaccgtcc tggtcagcct cccggatcat
+      121 ctcatcaacc tcatcatcag tgagcttctc gccgatggag gtcatgacat gtcggagttc
+      181 ggcagcagag ataaagccgt tgttgtcacg gtcgaacacc ttgaaagcct cgcggatctc
+      241 ctcctcggag tcggtatcct tcatcttgcg cgccatcatg gtaaggaact cttttctcca
+      301 ttattagtgt catagttctt cagccgatct aagaaataac gcaccaggga agtcgatagt
+      361 gccattgttg tcggcgtcaa cctcgttgat catgtcctga agctcggact cagaggggtt
+      421 ctgaccgaga gagcgcatga cggtgccgag ctccttagta gtgatctggc ctgtaacaaa
+      481 tgtttagccc atgttcatca agaacgtagc cctcgaaaga atgtgaatgc gagtatggac
+      541 aatgattcga tgctttattt gggtttattt ggatatcggc tcgggccagt gaaggctcgt
+      601 cgcgaaaaag gggagcataa ctcaccatcg ccatccttgt cctgaacaat gaaattagca
+      661 acagcttcag ggaaaggtgt aggtgcgcct agattgactt acaaagaggg agaaggcctc
+      721 ctttgaaact ca
+//
+

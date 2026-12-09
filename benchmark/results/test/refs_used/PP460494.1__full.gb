@@ -1,0 +1,60 @@
+LOCUS       PP460494                 547 bp    DNA     linear   PLN 17-MAR-2024
+DEFINITION  Lasiodiplodia laeliocattleyae strain COUFAL0524 translation
+            elongation factor 1-alpha (tef1) gene, partial cds.
+ACCESSION   PP460494
+VERSION     PP460494.1
+KEYWORDS    .
+SOURCE      Lasiodiplodia laeliocattleyae
+  ORGANISM  Lasiodiplodia laeliocattleyae
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Dothideomycetes; Dothideomycetes incertae sedis; Botryosphaeriales;
+            Botryosphaeriaceae; Lasiodiplodia.
+REFERENCE   1  (bases 1 to 547)
+  AUTHORS   Franca,K.R.S., Ferro,M.M.M., Feijo,F.M., Silva,S.J.C., Melo,M.P.,
+            Lima,G.S.A. and Assuncao,I.P.
+  TITLE     Lasiodiplodia hormozganensis and Lasiodiplodia laeliocattleyae
+            causing crown rot disease on banana fruits in Brazil
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 547)
+  AUTHORS   Franca,K.R.S., Ferro,M.M.M., Feijo,F.M., Silva,S.J.C., Melo,M.P.,
+            Lima,G.S.A. and Assuncao,I.P.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (07-MAR-2024) Setor de Fitossanidade/Centro de
+            Engenharias e Ciencias Agrarias, Universidade Federal de Alagoas,
+            BR 104, Km 85, s/n, Rio Largo, Alagoas 57.100-000, Brazil
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..547
+                     /organism="Lasiodiplodia laeliocattleyae"
+                     /mol_type="genomic DNA"
+                     /strain="COUFAL0524"
+                     /host="Musa sp."
+                     /db_xref="taxon:1871264"
+                     /geo_loc_name="Brazil"
+     gene            <1..>547
+                     /gene="tef1"
+     mRNA            join(<1..59,310..>547)
+                     /gene="tef1"
+                     /product="translation elongation factor 1-alpha"
+     CDS             join(<1..59,310..>547)
+                     /gene="tef1"
+                     /codon_start=1
+                     /product="translation elongation factor 1-alpha"
+                     /protein_id="WWZ69569.1"
+                     /translation="GHLIYKCGGIDKRTIEKFEKEAAELGKGSFKYAWVLDKLKAERE
+                     RGITIDIALWKFETPKYYVTVIDAPGHRDFIKNMITGTSQADCAILIIAAGTGEF"
+ORIGIN      
+        1 ggtcacttga tctacaagtg cggcggtatt gacaagcgta ccattgagaa gttcgagaag
+       61 tgagtgaaga ttttccccaa ccccgcttgg ctctgcagcg ctgcggcgca cagtccgcct
+      121 tatcgctttg gtgaggggca tttttcatgg tggggtttgg cccgcgctag cctcgtctgg
+      181 gttcggcaaa atgaccgcac ttggtttttt tgcgaccggc gtctggccga cgcgcctccc
+      241 cactagcgaa aaatgctctg accactcatg taccgtcgta cgagcaaagg ctaacgtgcc
+      301 ccactacagg gaagccgctg agctcggcaa gggttccttc aagtacgcct gggttcttga
+      361 caagctcaag gccgagcgtg agcgtggtat caccatcgac attgccctct ggaagttcga
+      421 gaccccgaag tactatgtca ccgtcatcga cgcccccggt caccgtgact tcatcaagaa
+      481 catgatcact ggtacctcgc aggccgactg cgccattctc atcattgccg ccggtactgg
+      541 tgagttc
+//
+

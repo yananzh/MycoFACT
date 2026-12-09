@@ -1,0 +1,73 @@
+LOCUS       PQ117717                1193 bp    DNA     linear   PLN 15-FEB-2025
+DEFINITION  Thaxterogaster fulvo-ochrascens voucher KUN-HKAS 135893 translation
+            elongation factor 1-alpha (tef1) gene, partial cds.
+ACCESSION   PQ117717
+VERSION     PQ117717.1
+KEYWORDS    .
+SOURCE      Thaxterogaster fulvo-ochrascens
+  ORGANISM  Thaxterogaster fulvo-ochrascens
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Cortinariaceae; Thaxterogaster.
+REFERENCE   1  (bases 1 to 1193)
+  AUTHORS   Wang,Z.-R., Zhou,S.-Y., Liu,F.-F. and Yang,Z.L.
+  TITLE     The genus Thaxterogaster (Cortinariaceae): phylogeny and species
+            diversity in Western China
+  JOURNAL   Mycology (2025) In press
+  REMARK    Publication Status: Available-Online prior to print
+            DOI: 10.1080/21501203.2024.2441178
+REFERENCE   2  (bases 1 to 1193)
+  AUTHORS   Wang,Z.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (31-JUL-2024) Yunnan Key Laboratory for Fungal Diversity
+            and Green Development, Kunming Institute of Botany, Chinese Academy
+            of Science, Lanhei street, Kunming 650201, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..1193
+                     /organism="Thaxterogaster fulvo-ochrascens"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="KUN-HKAS 135893"
+                     /db_xref="taxon:165395"
+                     /geo_loc_name="China"
+     gene            <1..>1193
+                     /gene="tef1"
+     mRNA            join(<1..183,231..367,421..738,791..1082,1132..>1193)
+                     /gene="tef1"
+                     /product="translation elongation factor 1-alpha"
+     CDS             join(<1..183,231..367,421..738,791..1082,1132..>1193)
+                     /gene="tef1"
+                     /codon_start=1
+                     /product="translation elongation factor 1-alpha"
+                     /protein_id="XEW91561.1"
+                     /translation="IKNMITGTSQADCAILIIAGGTGEFEAGISKDGQTREHALLAFT
+                     LGVRQLIVAVNKMDTTKWSEDRFHEIVKETSGFIKKVGYNPKSVAFVPISGWHGDNML
+                     EESPNMPWYKGWTKETKSGASKGKTLLDAIDAIEPPVRPSDKPLRLPLQDVYKIGGIG
+                     TVPVGRVETGIIKAGMVVTFAPTNVTTEVKSVEMHHEQLEQGNPGDNVGFNIKNVSVK
+                     DIRRGNVASDSKNDPAKEAASFNAQVIVLNHPGQIGAGYAPVLDCHTAHIACKFAELI
+                     EKIDRRTGKSIENAPKFVKSGDACIVKLVPSKPMCVESYNEYPPLGRFAVRDMR"
+ORIGIN      
+        1 atcaagaaca tgatcactgg aacttcccag gctgattgtg ccatcctcat tattgccggt
+       61 ggtactggtg aattcgaagc tggtatctca aaggatggcc agactcgaga gcatgctctc
+      121 cttgccttta ctctcggtgt ccgacagctc atcgtcgccg ttaacaagat ggacactacc
+      181 aaggtcaaat attttctttc ttgacaatgt cgattctcaa ttggtcacag tggagtgagg
+      241 accgattcca cgaaattgtc aaggagacct ccggcttcat caagaaggtc ggctacaacc
+      301 ctaagtctgt cgcttttgtg cccatctctg gctggcacgg tgacaacatg ttggaggagt
+      361 cccccaagtc agcattcatt tactatattt gcagcttatt ctcacacata tcattaatag
+      421 catgccatgg tacaagggct ggaccaagga gaccaagagc ggtgcttcca agggcaagac
+      481 ccttctcgat gccatcgatg ccattgaacc cccagtccgt ccttctgaca agcctctccg
+      541 tctccctctc caggatgtct acaaaatcgg tggtattggg actgtacccg tcggtcgtgt
+      601 tgagactggt atcatcaagg ccggaatggt cgtgaccttc gctcccacaa acgtcaccac
+      661 tgaagtcaag tccgtcgaaa tgcaccacga acagcttgaa caaggtaatc ccggtgacaa
+      721 cgtcggcttc aacatcaagt aagacctctg ttgttggcat atattttatt cgttacttat
+      781 tgttgtaaag gaacgtatcc gtcaaggata tccgtcgtgg aaatgtcgcc tctgattcca
+      841 agaacgaccc tgctaaggag gctgcttctt tcaacgccca ggtcatcgtt ctcaatcacc
+      901 ccggacagat tggtgccggt tacgcccccg tcctcgattg ccacactgct cacattgcct
+      961 gcaaattcgc tgaacttatc gagaagatcg atcgccgaac gggtaaatca atcgaaaacg
+     1021 cgcccaaatt tgtcaaatct ggtgatgctt gcattgtcaa gcttgttcca agcaagccca
+     1081 tggtatttaa ataaaatttc tgtttttgac tgctactaat gctcctacta gtgtgttgag
+     1141 tcttacaacg agtaccctcc tcttggtcgt tttgccgtcc gtgatatgag aca
+//
+

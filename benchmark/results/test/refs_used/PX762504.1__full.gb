@@ -1,0 +1,53 @@
+LOCUS       PX762504                 639 bp    DNA     linear   PLN 01-NOV-2026
+DEFINITION  Leucoagaricus candidus isolate FJAU77743 RNA polymerase II second
+            largest subunit (rpb2) gene, partial cds.
+ACCESSION   PX762504
+VERSION     PX762504.1
+KEYWORDS    .
+SOURCE      Leucoagaricus candidus
+  ORGANISM  Leucoagaricus candidus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Leucoagaricus.
+REFERENCE   1  (bases 1 to 639)
+  AUTHORS   Bau,T.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (24-DEC-2025) Mycology, Jilin Agricultural University,
+            No. 2888, Xincheng Street, Changchun, Jilin 130000, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..639
+                     /organism="Leucoagaricus candidus"
+                     /mol_type="genomic DNA"
+                     /isolate="FJAU77743"
+                     /db_xref="taxon:2926033"
+     gene            <1..>639
+                     /gene="rpb2"
+     mRNA            <1..>636
+                     /gene="rpb2"
+                     /product="RNA polymerase II second largest subunit"
+     CDS             <1..>636
+                     /gene="rpb2"
+                     /codon_start=1
+                     /product="RNA polymerase II second largest subunit"
+                     /protein_id="YEV59180.1"
+                     /translation="CISVGSYSAPVIEFLEEWGLESLEENAHSASPCTKVFVNGVWMG
+                     VHRDPANLVKTIKKLRRKDDISPEVSVVRDIREKELRIYTDAGRVCRPLFIVENQQLL
+                     LQKKHIRWLNSGSDEEGNEYKWEQMVKGGIIELLDAEEEETVMISMTPEDLENSRLQA
+                     AGVDPHANDGDFDPAARLKAGTHAHTWTHCEIHPSMILGICASIIPFPDHNQ"
+ORIGIN      
+        1 tgcatatctg tcggttcata ttccgccccg gttatcgagt tcctggagga gtggggtctc
+       61 gaatcactcg aggagaacgc acactccgcg tcaccgtgca ccaaagtttt tgtcaatggt
+      121 gtctggatgg gtgttcaccg tgaccccgcc aatcttgtca aaacgatcaa gaagttgaga
+      181 cgaaaggatg atatcagtcc agaggtttca gttgttcgcg atattcgaga aaaagaactc
+      241 aggatatata ctgatgctgg acgcgtgtgt cgaccgcttt ttattgtcga aaatcaacaa
+      301 ttactccttc aaaagaaaca catccgttgg ctgaatagtg gttccgatga agaaggaaat
+      361 gagtacaagt gggagcaaat ggttaagggc ggcataattg agctattgga tgctgaagaa
+      421 gaggagactg ttatgatttc catgactccc gaagacttgg agaattcgcg cctgcaagcc
+      481 gctggagttg acccgcacgc caatgacggg gacttcgatc ctgcagcacg tctcaaggct
+      541 ggcacccatg cgcatacctg gacgcactgt gaaattcatc ctagcatgat tcttggcatt
+      601 tgcgcaagta ttataccttt ccctgatcac aatcaagta
+//
+

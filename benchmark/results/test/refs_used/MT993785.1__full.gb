@@ -1,0 +1,60 @@
+LOCUS       MT993785                 450 bp    DNA     linear   PLN 23-NOV-2026
+DEFINITION  Amanita australis isolate JAC12865 beta-tubulin (Btub) gene,
+            partial cds.
+ACCESSION   MT993785
+VERSION     MT993785.1
+KEYWORDS    .
+SOURCE      Amanita australis
+  ORGANISM  Amanita australis
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 450)
+  AUTHORS   Cooper,J.A., Ridley,G. and Park,D.
+  TITLE     Saproamanita galerumgandalfi (Agaricales, Amanitaceae): a
+            distinctive new species from New Zealand
+  JOURNAL   MycoKeys (2020) In press
+REFERENCE   2  (bases 1 to 450)
+  AUTHORS   Cooper,J.A.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (08-SEP-2020) Systematics, Landcare Research, Gerald
+            Street, Lincoln, Canterbury 7640, New Zealand
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..450
+                     /organism="Amanita australis"
+                     /mol_type="genomic DNA"
+                     /isolate="JAC12865"
+                     /host="Kunzea ericoides"
+                     /specimen_voucher="PDD:96969"
+                     /db_xref="taxon:700565"
+                     /geo_loc_name="New Zealand"
+                     /lat_lon="43.383 S 172.194 E"
+                     /collection_date="08-Jun-2013"
+                     /collected_by="J.A. Cooper"
+                     /identified_by="J.A. Cooper"
+     gene            <1..>450
+                     /gene="Btub"
+     mRNA            join(<1..19,150..379,431..>450)
+                     /gene="Btub"
+                     /product="beta-tubulin"
+     CDS             join(<1..19,150..379,431..>450)
+                     /gene="Btub"
+                     /codon_start=1
+                     /product="beta-tubulin"
+                     /protein_id="QTC86112.1"
+                     /translation="NNWAKGHYTEGAELVDAVLDVVRKEAEGTDCLQGFQITHSLGGG
+                     TGAGMGTLLISKIREEYPDRMMCTYSVVPSPKVSDTVVEPYNATLS"
+ORIGIN      
+        1 aacaaytggg caaaaggacg tgagtagttt tttctttagg ctttgatctg atagccgtaa
+       61 tttttcacgt tcacgcgtac acgtgttgga cgcgacgttg ggcattgttt acttttgatt
+      121 gacaaacgtt ctaattctgg aaatcacaga ctatactgag ggtgccgagc tcgtcgatgc
+      181 ggtgctggac gtcgtacgaa aggaggctga gggaaccgat tgtcttcaag gtttccagat
+      241 tacccactct ttgggtggtg gtaccggtgc tggtatgggt acccttctga tttcaaagat
+      301 tcgggaggag tatcccgacc gaatgatgtg cacatattct gtcgttccca gtcccaaagt
+      361 atccgacacc gttgttgagg tttgtgctct gatcatgttt aaattatagt tttattgaca
+      421 catataacag ccgtacaacg ctacrctctc
+//
+

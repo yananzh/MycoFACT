@@ -1,0 +1,61 @@
+LOCUS       PV461836                 499 bp    DNA     linear   PLN 16-APR-2025
+DEFINITION  Ilyonectria ilicicola isolate LGF34-2-5 histone H3 gene, partial
+            cds.
+ACCESSION   PV461836
+VERSION     PV461836.1
+KEYWORDS    .
+SOURCE      Ilyonectria ilicicola
+  ORGANISM  Ilyonectria ilicicola
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Hypocreomycetidae; Hypocreales; Nectriaceae;
+            Ilyonectria.
+REFERENCE   1  (bases 1 to 499)
+  AUTHORS   Mao,Z., Huang,S.G., Long,Y.J., Qi,K.Y., Zhang,T., Wang,C., Wang,Y.
+            and Chen,Z.J.
+  TITLE     Identification of Pathogens Causing Root Rot on Sanqi (Panax
+            notoginseng) Cultivating Under Forest in Wenshan, China
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 499)
+  AUTHORS   Mao,Z., Huang,S.G., Long,Y.J., Qi,K.Y., Zhang,T., Wang,C., Wang,Y.
+            and Chen,Z.J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (08-APR-2025) Wenshan Sanqi Institute of Science and
+            Technology, Wenshan University, Sanqi Industrial Zone, Wenshan,
+            Yunnan 663000, P. R. China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..499
+                     /organism="Ilyonectria ilicicola"
+                     /mol_type="genomic DNA"
+                     /isolate="LGF34-2-5"
+                     /isolation_source="tuber"
+                     /host="Sanqi (Panax notoginseng)"
+                     /specimen_voucher="MHWSUMG34"
+                     /db_xref="taxon:2005708"
+                     /geo_loc_name="China"
+                     /lat_lon="23.01 N 104.52 E"
+                     /collection_date="08-Oct-2023"
+                     /collected_by="S. G. Huang"
+     mRNA            join(<1..36,145..281,346..>499)
+                     /product="histone H3"
+     CDS             join(<1..36,145..281,346..>499)
+                     /codon_start=3
+                     /product="histone H3"
+                     /protein_id="XRB80607.1"
+                     /translation="KAPRKQLASKAARKSAPSTGGVKKPHRYKPGTVALREIRRYQKS
+                     TELLIRKLPFQRLVREIAQDFKSDLRFQSSAIGALQESVESYLVSLFEDTNLCAIHAK
+                     RVTIQS"
+ORIGIN      
+        1 gcaaggcccc ccgcaagcag cttgcctcca aggctggtga gttctctcct gtgtcgacct
+       61 gacctgaccg ccccgccttc ggctcgacgc gtctcgcaac atcgcacata cccgacagca
+      121 tcctcacata ctgacatcac acagcccgca agagcgcccc ctctaccggt ggtgtcaaga
+      181 agcctcaccg ctacaagccc ggtaccgtcg ctctccgtga gattcgacga taccagaagt
+      241 cgaccgagct cctcatccgc aagctcccct tccagcgtct ggtaagcatc agtcatatcc
+      301 acacacgtgt cgcactaagc atcgtctcta acacgcccaa cacaggtccg tgagatcgcc
+      361 caagacttca agagcgacct tcgcttccag tcctcggcca tcggcgccct ccaggagtcc
+      421 gtcgagtctt acctcgtctc cctcttcgag gacaccaacc tgtgcgccat ccacgccaag
+      481 cgtgtcacca tccagtcca
+//
+

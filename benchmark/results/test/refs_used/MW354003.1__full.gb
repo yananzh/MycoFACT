@@ -1,0 +1,47 @@
+LOCUS       MW354003                 431 bp    DNA     linear   PLN 02-NOV-2021
+DEFINITION  Alternaria interrupta strain EGS 45.011 histone gene, partial cds.
+ACCESSION   MW354003
+VERSION     MW354003.1
+KEYWORDS    .
+SOURCE      Alternaria interrupta
+  ORGANISM  Alternaria interrupta
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Dothideomycetes; Pleosporomycetidae; Pleosporales; Pleosporineae;
+            Pleosporaceae; Alternaria.
+REFERENCE   1  (bases 1 to 431)
+  AUTHORS   Orina,A.S.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (09-DEC-2020) Laboratory of Mycology and Phytopathology,
+            All-Russian Institute of Plant Protection (Vizr), Pushkin,
+            Podbelskogo Shosse, 3, Saint-Petersburg 196608, Russian Federation
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..431
+                     /organism="Alternaria interrupta"
+                     /mol_type="genomic DNA"
+                     /strain="EGS 45.011"
+                     /isolation_source="Citrus reticulata x C. paradisi"
+                     /db_xref="taxon:2563005"
+                     /geo_loc_name="Israel"
+     mRNA            join(<21..50,113..>431)
+                     /product="histone"
+     CDS             join(<21..50,113..>431)
+                     /codon_start=2
+                     /product="histone"
+                     /protein_id="UDP03568.1"
+                     /translation="STGGKAPRKQLASKAARKSAPSTGGVKKPHRYKPGTVALREIRR
+                     YQKSTELLIRKLPFQRLVREIAQDFKSDLRFQSSAIGALQESVEAYLVSLFEDTNLCA
+                     IHAKRVTIQSKDIQ"
+ORIGIN      
+        1 actaagcaga ccgcccgcag gtccactggt ggcaaagccc cccgcaagca gttagtctag
+       61 ccctcagctc tgcctttctc atcgcatcgc aacatactaa catcacttca aggctcgcat
+      121 ccaaggcagc tcgtaagagt gcgccgtcta ccggtggtgt caagaagcct caccgctaca
+      181 agcccggaac cgtcgctctc cgtgagatcc gtcgctacca gaagtcgact gagctcctca
+      241 tccgcaagct gcccttccag cgtcttgttc gtgagattgc ccaggacttc aagtccgatc
+      301 tccgcttcca gtcctccgcc atcggtgctc ttcaggagtc cgtcgaggcc tacctcgtct
+      361 ccctcttcga ggacaccaac ctctgcgcca tccacgccaa gcgtgtcacc atccagagca
+      421 aggacatcca g
+//
+

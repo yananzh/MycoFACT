@@ -1,0 +1,67 @@
+LOCUS       KT353225                 781 bp    DNA     linear   PLN 01-NOV-2015
+DEFINITION  Scedosporium apiospermum isolate IHEM 14268 actin (ACT) gene,
+            partial cds.
+ACCESSION   KT353225
+VERSION     KT353225.1
+KEYWORDS    .
+SOURCE      Scedosporium apiospermum (Pseudallescheria apiosperma)
+  ORGANISM  Scedosporium apiospermum
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Hypocreomycetidae; Microascales; Microascaceae;
+            Scedosporium.
+REFERENCE   1  (bases 1 to 781)
+  AUTHORS   Matray,O., Mouhajir,A., Giraud,S., Godon,C., Gargala,G., Labbe,F.,
+            Rougeron,A., Ballet,J.J., Zouhair,R., Bouchara,J.P. and Favennec,L.
+  TITLE     Semi-automated repetitive sequence-based PCR amplification for
+            species of the Scedosporium apiospermum complex
+  JOURNAL   Med. Mycol. (2015) In press
+   PUBMED   26486722
+  REMARK    Publication Status: Available-Online prior to print
+REFERENCE   2  (bases 1 to 781)
+  AUTHORS   Mouhajir,A., Giraud,S., Zouhair,R. and Bouchara,J.-P.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (29-JUL-2015) Groupe d'Etude des Interactions
+            Hote-Pathogene, UPRES EA 3142, University of Angers, Institut de
+            Biologie Sante-Chu Allee du Pont Centre Hospitalier Universitaire
+            d'Angers 4, rue Larrey, Angers 49933, France
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..781
+                     /organism="Scedosporium apiospermum"
+                     /mol_type="genomic DNA"
+                     /isolate="IHEM 14268"
+                     /db_xref="taxon:563466"
+     gene            <1..>781
+                     /gene="ACT"
+     mRNA            join(<1..570,672..>781)
+                     /gene="ACT"
+                     /product="actin"
+     CDS             join(<1..570,672..>781)
+                     /gene="ACT"
+                     /codon_start=1
+                     /product="actin"
+                     /protein_id="ALL26710.1"
+                     /translation="INPKSNREKMTQIVFETFNAPAFYVSIQAVLSLYASGRTTGIVL
+                     DSGDGVTHVVPIYEGFALPHAIARIDMAGRDLTDYLMKILAERGYSFSTTAEREIVRD
+                     IKEKLCYVALDFEQEIQTAAQSSSLEKSYELPDGQVITIGNERFRAPEALFQPSVLGL
+                     ESGGIHVTTWQSIMKCDVDVRKDLYGNIVMSGGTTMYPGLSDRMQKEITALAPSSMKV
+                     KIIAPPER"
+ORIGIN      
+        1 atcaacccca agtccaaccg tgagaagatg acccagatcg tcttcgagac cttcaacgcc
+       61 cccgccttct acgtctccat ccaggccgtc ctgtctctgt acgcctccgg tcgtaccacc
+      121 ggtattgtgc tcgactccgg tgatggtgtg acccacgttg tccccatcta cgagggtttc
+      181 gcgcttcccc acgccattgc ccgtatcgac atggccggtc gtgacttgac tgactacctc
+      241 atgaagatct tggctgagcg aggctactcc ttctccacca cggccgagcg tgaaatcgtc
+      301 cgtgatatca aggagaagct ctgctacgtc gcccttgact ttgagcagga gatccagact
+      361 gctgcccaga gctccagctt ggagaagtct tacgagcttc ccgatggtca ggtcatcacc
+      421 atcggcaacg agcgattccg tgcccccgaa gccctcttcc agccctctgt cctcggtctt
+      481 gagagcggtg gtatccacgt taccacttgg cagtcgatca tgaagtgtga cgtcgacgtt
+      541 cgaaaggatc tctacggcaa catcgtcatg gtatgttatt cctggtgtcg aggacgagtt
+      601 ttctcctgtc caccatcact tctttctcta tctctctaga tggatcgtgc taacaaatgt
+      661 tgctttaata gtctggtggt actaccatgt accctggtct ctccgaccgt atgcagaagg
+      721 agatcactgc tcttgctcct tcttcgatga aggtcaagat cattgctcct cccgagcgaa
+      781 a
+//
+

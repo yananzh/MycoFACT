@@ -1,0 +1,85 @@
+LOCUS       PZ284442                1997 bp    DNA     linear   PLN 16-JUN-2026
+DEFINITION  Aspergillus nightingaleae strain MST-F29378 beta-tubulin gene,
+            complete cds.
+ACCESSION   PZ284442
+VERSION     PZ284442.1
+KEYWORDS    .
+SOURCE      Aspergillus nightingaleae
+  ORGANISM  Aspergillus nightingaleae
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Eurotiomycetes; Eurotiomycetidae; Eurotiales; Aspergillaceae;
+            Aspergillus.
+REFERENCE   1  (bases 1 to 1997)
+  AUTHORS   Tan,Y.P. and Minns,S.A.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (10-APR-2026) Queensland Department of Primary
+            Industries, Queensland Plant Pathology Herbarium, 41 Boggo Road,
+            Dutton Park, Queensland 4102, Australia
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: SPAdes v. 4.3
+            Sequencing Technology :: Illumina
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..1997
+                     /organism="Aspergillus nightingaleae"
+                     /mol_type="genomic DNA"
+                     /strain="MST-F29378"
+                     /isolation_source="soil"
+                     /type_material="holotype of Aspergillus nightingaleae"
+                     /db_xref="Fungorum:905427"
+                     /db_xref="taxon:3724818"
+                     /geo_loc_name="Australia"
+                     /collection_date="2000"
+     mRNA            join(<1..12,140..163,261..286,400..441,532..586,654..1109,
+                     1163..1497,1554..1913,1964..>1997)
+                     /product="beta-tubulin"
+     CDS             join(1..12,140..163,261..286,400..441,532..586,654..1109,
+                     1163..1497,1554..1913,1964..1997)
+                     /codon_start=1
+                     /product="beta-tubulin"
+                     /protein_id="YEP44267.1"
+                     /translation="MREIVHLQTGQCGNQIGAAFWQTISGEHGLDGSGHYNGSSDLQL
+                     ERMNVYFNEASGDKYVPRAVLVDLEPGTMDAVRAGPFGELFRPDNFVFGQSGAGNNWA
+                     KGHYTEGAELVDQVIDVVRREAEGCDCLQGFQVTHSLGGGTGAGMGTLLISKIREEFP
+                     DRMMATFSVVPSPKVSDTVVEPYNATLSVHQLVEHSDETFCIDNEALYDICMRTLKLS
+                     NPSYGDLNHLVSAVMSGVTTCLRFPGQLNSDLRKLAVNMVPFPRLHFFMVGFAPLTSR
+                     GAHSFRAVSVPELTQQMFDPKNMMAASDFRNGRYLTCSAIFRGKVSMKEVEDQMRNIQ
+                     SKNQSYFVEWIPNNIQTALCSIPPRGLKMSSTFIGNSTSIQELFKRVGDQFTAMFRRK
+                     AFLHWYTGEGMDEMEFTEAESNMNDLVSEYQQYQDASISEGEEEYGEEEPLEAEE"
+ORIGIN      
+        1 atgcgtgaaa tcgtatgttg tgcctaaacc cccctgttcc cgtcaggaga cgcgtcgatt
+       61 tggtttctcc ctgaatagag ggaccccact tgttcctcaa gaatgcggac cagctaactt
+      121 gttcttaatc tttctacagg ttcaccttca gaccggtcag tgtgtaagta ctgcccatcc
+      181 gtgggtgagg gattgtaatg ggagaagcgt agggatggcg tttgcattga acagagacta
+      241 aactcgattc ttgctgctag ggtaaccaaa ttggtgctgc tttctggtat gtctcgacct
+      301 caatgcttgg atgatgggaa attaggacct gtcatcgcag caggctgtcc tccatgggtt
+      361 cagcttcgct gtcatgggta tcagctaaca aatttacagg cagaccatct ctggtgagca
+      421 cggccttgac ggctctggcc agtaagttcg accttcatcc tcccaattga gaaagcgggg
+      481 gaaacacgaa aggcaagcag gaggatgacg cgtgtctgat tgggataata gctacaatgg
+      541 ctcctccgat ctccagctgg agcgtatgaa cgtctatttc aacgaggtgc gtggatgaaa
+      601 ctcccgactc tacactactt cggcaacttt ctcacgatct gactcgctac taggccagcg
+      661 gtgacaagta tgttcctcgt gctgtcctgg tcgatctcga gcccggtacc atggacgctg
+      721 tccgtgccgg tcccttcggc gagctcttcc gccccgacaa cttcgtcttt ggccagtctg
+      781 gtgctggtaa caactgggcc aagggtcact acaccgaggg agccgagctg gtcgaccaag
+      841 ttatcgatgt cgtccgtcgt gaggccgaag gctgtgactg cctccagggc ttccaagtca
+      901 cccactctct cggtggtggt accggtgccg gtatgggtac ccttctgatc tccaagatcc
+      961 gtgaggagtt ccccgaccgt atgatggcga ccttctctgt tgttccctcc cccaaggttt
+     1021 ccgacacggt tgttgagcct tacaacgcta ccctctccgt tcatcagctc gttgagcact
+     1081 ccgatgagac cttctgtatc gacaatgagg tatgggtgga ttgattgtcc agaagacaac
+     1141 gcggagactg actagttcgc aggctctgta cgacatttgc atgcgcaccc ttaagctctc
+     1201 caacccctcc tacggtgacc tgaaccacct ggtctccgcc gtcatgtccg gtgtcaccac
+     1261 ttgccttcgt ttccctggtc agctcaactc tgatctgcgc aagctggccg ttaacatggt
+     1321 ccccttccct cgtctgcact tcttcatggt cggcttcgct cctctgacca gccgtggtgc
+     1381 tcactctttc cgtgccgtct ccgttcccga gttgacccag cagatgttcg acccgaagaa
+     1441 catgatggct gcttctgact tccgcaatgg acgttacctc acctgctctg ccattttgta
+     1501 tgttgctaga cccacgaaaa ttacgcgcga tctcactact gaccataatt tagccgtggt
+     1561 aaggtttcca tgaaggaggt cgaggaccag atgcgcaaca tccagtccaa gaaccagagc
+     1621 tacttcgttg agtggattcc caacaacatc cagaccgctc tctgctccat tcccccccgt
+     1681 ggcctcaaga tgtcctccac cttcattggt aactccacct ccatccagga gctgttcaag
+     1741 cgtgtcggtg atcagttcac tgctatgttc cgtcgcaagg ctttcttgca ctggtacact
+     1801 ggtgagggta tggacgagat ggagttcact gaggctgaga gcaacatgaa cgatctggtc
+     1861 tccgaatacc agcagtacca ggacgcctcc atctccgagg gtgaggagga atagtaagtt
+     1921 ttcccagacg tttttgcaga gtacgtatgc tgactctcca cagcggcgag gaggagcccc
+     1981 ttgaggctga ggagtaa
+//
+

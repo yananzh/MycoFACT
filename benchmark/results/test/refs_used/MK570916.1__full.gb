@@ -1,0 +1,58 @@
+LOCUS       MK570916                 441 bp    DNA     linear   PLN 01-JUL-2019
+DEFINITION  Amanita bweyeyensis voucher JD 1304 beta-tubulin (Btub) gene,
+            partial cds.
+ACCESSION   MK570916
+VERSION     MK570916.1
+KEYWORDS    .
+SOURCE      Amanita bweyeyensis
+  ORGANISM  Amanita bweyeyensis
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 441)
+  AUTHORS   Fraiture,A., Amalfi,M., Raspe,O., Kaya,E., Akata,I. and Degreef,J.
+  TITLE     Two new species of Amanitasect.Phalloideae from Africa, one of
+            which is devoid of amatoxins and phallotoxins
+  JOURNAL   MycoKeys 53, 93-125 (2019)
+   PUBMED   31217724
+REFERENCE   2  (bases 1 to 441)
+  AUTHORS   Fraiture,A., Amalfi,M., Raspe,O., Kaya,E., Akata,I. and Degreef,J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (26-FEB-2019) Meise Botanic Garden, 38 Nieuwelaan, Meise
+            1860, Belgium
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: Geneious Pro v. 6.0.6
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..441
+                     /organism="Amanita bweyeyensis"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="JD 1304"
+                     /type_material="holotype of Amanita bweyeyensis"
+                     /db_xref="taxon:2591480"
+                     /geo_loc_name="Rwanda"
+                     /collected_by="Jerome Degreef"
+     gene            <1..>441
+                     /gene="Btub"
+     mRNA            join(<1..21,141..370,422..>441)
+                     /gene="Btub"
+                     /product="beta-tubulin"
+     CDS             join(<1..21,141..370,422..>441)
+                     /gene="Btub"
+                     /codon_start=3
+                     /product="beta-tubulin"
+                     /protein_id="QDF59335.1"
+                     /translation="NNWAKGHYTEGAELVDAVLDVVRKEAEGTDCLQGFQITHSLGGG
+                     TGAGMGTLLISKIREEYPDRMMCTYSVVPSPKVSDTVVEPYNATLS"
+ORIGIN      
+        1 gtaacaaytg ggcaaaagga cgtgagtggg gtttcgtttt ggctatgatc tgatagccgc
+       61 attattttgg cacacacacg tgttgaacgc gtcgcattgt ttgcatctga ttgacaaaca
+      121 ttctaattct ggattttcag actacacgga aggtgccgag ctcgtggacg ccgtccttga
+      181 tgttgtacgg aaggaggccg agggaaccga ctgtcttcaa ggtttccaga tcactcactc
+      241 tttgggaggt ggtaccggtg ctggaatggg taccctcctg atttcaaaaa ttcgcgagga
+      301 ataccccgat cggatgatgt gcacttactc cgttgttccc agccccaaag tatcagatac
+      361 ggttgtcgag gttcgtattt ggagtctttc aaacaatcac tttatccata tgattttaca
+      421 gccatacaat gctacrctct c
+//
+

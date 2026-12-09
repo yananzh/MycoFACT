@@ -1,0 +1,48 @@
+LOCUS       LT715899                 549 bp    DNA     linear   PLN 02-MAY-2018
+DEFINITION  Exserohilum mcginnisii partial GAPDH gene for Glyceraldehyde
+            3-phosphate dehydrogenase, strain CBS 128056.
+ACCESSION   LT715899
+VERSION     LT715899.1
+KEYWORDS    .
+SOURCE      Exserohilum mcginnisii
+  ORGANISM  Exserohilum mcginnisii
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Dothideomycetes; Pleosporomycetidae; Pleosporales; Pleosporineae;
+            Pleosporaceae; Exserohilum.
+REFERENCE   1
+  AUTHORS   Hernandez-Restrepo,M., Madrid,H., Tan,Y.P., da Cunha,K.C., Gene,J.,
+            Guarro,J. and Crous,P.W.
+  TITLE     Multi-locus phylogeny and taxonomy of Exserohilum
+  JOURNAL   Persoonia 0 (2018) In press
+  REMARK    DOI: 10.3767/persoonia.2018.41.05
+REFERENCE   2
+  AUTHORS   Madrid,H.M., Restrepo,M.H., Tan,Y.P., da Cunha,K.C., Shivas,R. and
+            Crous,P.
+  TITLE     A phylogenetic and taxonomic revision of Exserohilum
+  JOURNAL   Unpublished
+REFERENCE   3  (bases 1 to 549)
+  AUTHORS   Da Cunha,K.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (17-JAN-2017) Dermatology, Cassia, Rue
+            Gabrielle-Perret-Gentil 4, 1205 Geneva, SWITZERLAND
+FEATURES             Location/Qualifiers
+     source          1..549
+                     /organism="Exserohilum mcginnisii"
+                     /mol_type="genomic DNA"
+                     /strain="CBS 128056"
+                     /db_xref="taxon:91494"
+     gene            <1..>549
+                     /gene="GAPDH"
+ORIGIN      
+        1 ttcggtcgca ttggccgtat cgtcttccgc aatgcgtagg tgccctcgat tccattgatg
+       61 caattcccat caaactgact ccatctcaca ggatcgagca caacgacgtc gacattgtcg
+      121 ccgtaaacga ccccttcatt gagccccact acgctgtagg catttcccta aagcaaattc
+      181 tttcgtcagg accgtggact gacgtttcta taggcataca tgctcaagta tgacagcaca
+      241 cacggccagt tcaagggcga catcaaggtt gacggcaaca acctgaccgt caacggcaag
+      301 accatccgct tccacatgga gaaggacccc gccaacatcc catggagcga gactggtgct
+      361 tactacgtcg tcgagtccac cggtgtcttc accaccaccg agaaggccaa ggctcacttg
+      421 aagggtggag ccaagaaggt tgtcatctct gctccctccg ctgatgcccc catgttcgtc
+      481 atgggtgtca accacgagaa ctacaagtcc gacattgagg tcctttccaa cgcctcttgc
+      541 acaaccaac
+//
+

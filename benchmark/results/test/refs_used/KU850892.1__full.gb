@@ -1,0 +1,60 @@
+LOCUS       KU850892                 694 bp    DNA     linear   PLN 06-JUL-2017
+DEFINITION  Stemphylium lycii strain CBS 125240 calmodulin gene, partial cds.
+ACCESSION   KU850892
+VERSION     KU850892.1
+KEYWORDS    .
+SOURCE      Stemphylium lycii
+  ORGANISM  Stemphylium lycii
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Dothideomycetes; Pleosporomycetidae; Pleosporales; Pleosporineae;
+            Pleosporaceae; Stemphylium.
+REFERENCE   1  (bases 1 to 694)
+  AUTHORS   Woudenberg,J.H.C., Hanse,B., van Leeuwen,G.C.M., Groenewald,J.Z.
+            and Crous,P.W.
+  TITLE     Stemphylium revisited
+  JOURNAL   Stud. Mycol. 87, 77-103 (2017)
+   PUBMED   28663603
+REFERENCE   2  (bases 1 to 694)
+  AUTHORS   Woudenberg,J.H.C., Hanse,B., van Leeuwen,G.C.M., Crous,P.W. and
+            Groenewald,J.Z.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (26-FEB-2016) Evolutionary Phytopathology, CBS-KNAW
+            Fungal Biodiversity Centre, Uppsalalaan 8, Utrecht 3584CT, The
+            Netherlands
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: Bionumerics v. 4.61
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..694
+                     /organism="Stemphylium lycii"
+                     /mol_type="genomic DNA"
+                     /strain="CBS 125240"
+                     /host="Cucurbita moschata"
+                     /culture_collection="CBS:125240"
+                     /db_xref="taxon:913271"
+                     /geo_loc_name="China"
+     mRNA            join(<112..127,240..365,422..634,685..>694)
+                     /product="calmodulin"
+     CDS             join(<112..127,240..365,422..634,685..>694)
+                     /codon_start=1
+                     /product="calmodulin"
+                     /protein_id="ART84499.1"
+                     /translation="DKDGDGQITTKELGTVMRSLGQNPSESELQDMINEVDADNNGTI
+                     DFPEFLTMMARKMKDTDSEEEIREAFKVFDRDNNGFISAAELRHVMTSIGEKLTDDEV
+                     DEMIREADQDGDGRIDYNE"
+ORIGIN      
+        1 aggcattctc cctcttcgta agtagcttcc cgtctgcttg acgcgcggct gcctagagcc
+       61 ttgtcgtcaa caccaccatg accatcctgc taacacatgt tctctctata ggacaaggat
+      121 ggcgatggtt agtagcctct tctcgaattc acgcccgcgc actctgcccg aagccagctc
+      181 ctgatgctca gtctgcacgc gtctcacacc agacaatcgc tgaccatgtt gcgccgcagg
+      241 tcaaatcacc accaaggagc tcggtaccgt catgcgctcg ctcggccaaa atcccagcga
+      301 gtctgagcta caggacatga tcaacgaggt cgacgccgac aacaacggca ccattgactt
+      361 cccaggtacc tcaattctcc cctgtccggc tcaccaaccc cttactaacc ccacactcca
+      421 gagttcctca ccatgatggc ccgcaagatg aaggacaccg actccgagga ggagatccgg
+      481 gaagccttca aggtctttga ccgcgacaac aacggtttca tctccgccgc cgaactgcgt
+      541 cacgtcatga cttctattgg cgagaaattg accgatgacg aggttgacga gatgatccgg
+      601 gaggctgacc aggacggtga cggccgcatc gactgtaggt gcttagaaat tgccttggct
+      661 tcttcaaata ctaactccac ccagacaacg agtt
+//
+

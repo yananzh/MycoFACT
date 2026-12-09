@@ -1,0 +1,54 @@
+LOCUS       EU021677                 791 bp    DNA     linear   PLN 29-JUN-2015
+DEFINITION  Aspergillus ostianus strain NRRL 422 calmodulin gene, partial cds.
+ACCESSION   EU021677
+VERSION     EU021677.1
+KEYWORDS    .
+SOURCE      Aspergillus ostianus
+  ORGANISM  Aspergillus ostianus
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Eurotiomycetes; Eurotiomycetidae; Eurotiales; Aspergillaceae;
+            Aspergillus; Aspergillus subgen. Circumdati.
+REFERENCE   1  (bases 1 to 791)
+  AUTHORS   Peterson,S.W.
+  TITLE     Phylogenetic analysis of Aspergillus species using DNA sequences
+            from four loci
+  JOURNAL   Mycologia 100 (2), 205-226 (2008)
+   PUBMED   18595197
+REFERENCE   2  (bases 1 to 791)
+  AUTHORS   Peterson,S.W.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (06-JUL-2007) Microbial Genomics and Bioprocessing
+            Research Unit, National Center for Agricultural Utilization
+            Research, 1815 North University Street, Peoria, IL 61603, USA
+FEATURES             Location/Qualifiers
+     source          1..791
+                     /organism="Aspergillus ostianus"
+                     /mol_type="genomic DNA"
+                     /strain="NRRL 422"
+                     /db_xref="taxon:138279"
+     mRNA            join(<1..33,153..168,314..439,513..725,781..>791)
+                     /product="calmodulin"
+     CDS             join(<1..33,153..168,314..439,513..725,781..>791)
+                     /codon_start=1
+                     /product="calmodulin"
+                     /protein_id="ABW17527.1"
+                     /translation="VSEYKEAFSLFDKDGDGQITTKELGTVMRSLGQNPSESELQDMI
+                     NEVDADNNGTIDFPEFLTMMARKMKDTDSEEEIREAFKVFDRDNNGFISAAELRHVMT
+                     SIGEKLTDDEVDEMIREADQDGDGRIDYNEF"
+ORIGIN      
+        1 gtctccgaat acaaggaggc cttctccctg ttcgtaagtg atccattctt tctgatgtaa
+       61 tgatggggac acgaagcgat cttgctttgt tttttacgcc ctcagcctta tgggaatatc
+      121 ccaagctcac atgagatttt gcctcttcac aggacaagga tggcgatggt tagtgctatt
+      181 tcgattccct tccagttcat cgactcacgc gaccggctat tttccgtcga tatggatctt
+      241 tttttttttc accctgttgc ttccgccgac cgatttgcga ccaggacgct aattttgtga
+      301 attcacgctg caggccagat caccaccaag gagttgggca ctgttatgcg ctcgctgggc
+      361 cagaacccct ccgagtctga gttgcaggac atgatcaacg aggttgacgc cgacaacaat
+      421 ggcaccattg atttccccgg tatgcgatga tggacacaac cgatatccgg aaagggaaac
+      481 gatcctgaaa cccagctgct aacctcacgc agagttcctg acgatgatgg cccgaaagat
+      541 gaaggatacc gattctgagg aggaaatccg ggaagctttc aaggtcttcg atcgcgataa
+      601 caacggtttc atctcggccg cggagctgcg tcacgtcatg acctccatcg gcgagaagct
+      661 caccgacgac gaggtcgatg agatgattcg cgaggcggac caggatggcg acggccggat
+      721 tgactgtatg ttgtgacctt tggatgtcct ttctgaactt caactaatca gatcctccag
+      781 acaacgagtt c
+//
+

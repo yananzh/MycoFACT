@@ -1,0 +1,57 @@
+LOCUS       PP910104                 740 bp    DNA     linear   PLN 30-JUN-2024
+DEFINITION  Colletotrichum scovillei strain KOR23f beta-tubulin 2 (tub2) gene,
+            partial cds.
+ACCESSION   PP910104
+VERSION     PP910104.1
+KEYWORDS    .
+SOURCE      Colletotrichum scovillei
+  ORGANISM  Colletotrichum scovillei
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Hypocreomycetidae; Glomerellales; Glomerellaceae;
+            Colletotrichum; Colletotrichum acutatum species complex.
+REFERENCE   1  (bases 1 to 740)
+  AUTHORS   Zambounis,A., Nifakos,K., Tsalgatidou,P.C., Katinakis,P. and
+            Venieraki,A.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (12-JUN-2024) Institute of Plant Breeding and Genetic
+            Resources, Hellenic Agricultural Organization Demeter,
+            ELGO-DEMETER, Thermi Rd, Thessaloniki 570 01, Greece
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..740
+                     /organism="Colletotrichum scovillei"
+                     /mol_type="genomic DNA"
+                     /strain="KOR23f"
+                     /host="Olea europaea"
+                     /db_xref="taxon:1209932"
+                     /geo_loc_name="Greece"
+     gene            <1..>740
+                     /gene="tub2"
+     mRNA            join(<188..211,272..297,368..409,470..524,594..>740)
+                     /gene="tub2"
+                     /product="beta-tubulin 2"
+     CDS             join(<188..211,272..297,368..409,470..524,594..>740)
+                     /gene="tub2"
+                     /codon_start=1
+                     /product="beta-tubulin 2"
+                     /protein_id="XCA46487.1"
+                     /translation="VHLQTGQCGNQIGAAFWQNISGEHGLDSNGVYNGTSELQLERMS
+                     VYFNEASGNKYVPRAVLVDLEPGTMDAVRAGPFGQLFRPDNFVFGQSGAGNNWA"
+ORIGIN      
+        1 gtcgctctct cccatcacca acaattctgc gacgcgtcgg aatggccact atttcggggt
+       61 agcccctgag cgtaccccgc cgatattccc acccaagcca tgctcgccaa acatggcccg
+      121 acttgcatct ccaacgctcc tgtcgtggga aacattccgc tgaccattga ttgttttctc
+      181 gcaataggtt caccttcaga ccggccagtg cgtaagtatc tcctgatctc aacccaacaa
+      241 gccagagtgc ggggctaact tctttgaaca gggtaaccag attggtgctg ccttctggtg
+      301 cgtagccaac cgccagcgac gcggcgattc cgacatttga cacgatctcg tactgacctt
+      361 ggtacaggca aaacatctct ggcgagcacg gtctcgacag caatggcgtg tatgtcactc
+      421 gtcctccagt gtggcttccc cgtggaccca gcagctaatc ataccatagg tacaacggca
+      481 cttccgagct ccagctcgag cgcatgagcg tctacttcaa cgaagtttgt tatcctagcc
+      541 ccccagtgtg caggcaatcc tattgacgaa tgctgacctt ctcacccaac caggcctccg
+      601 gcaacaagta cgttccccgc gccgtcctcg tcgacttgga gcccggtacc atggacgccg
+      661 tccgtgccgg tccctttggc cagcttttcc gccccgacaa cttcgtcttt ggccagtccg
+      721 gtgccggcaa caactgggcc
+//
+

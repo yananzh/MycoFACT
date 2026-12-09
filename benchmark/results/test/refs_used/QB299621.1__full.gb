@@ -1,0 +1,71 @@
+LOCUS       QB299621                 928 bp    DNA     linear   PLN 11-NOV-2026
+DEFINITION  Scopulariopsis brevicaulis isolate BMU03916 RNA polymerase II
+            second largest subunit (RPB2) gene, partial cds.
+ACCESSION   QB299621
+VERSION     QB299621.1
+KEYWORDS    .
+SOURCE      Scopulariopsis brevicaulis (arsenic fungus)
+  ORGANISM  Scopulariopsis brevicaulis
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Hypocreomycetidae; Microascales; Microascaceae;
+            Scopulariopsis.
+REFERENCE   1  (bases 1 to 928)
+  AUTHORS   Liu,S., Xu,F. and Song,Y.
+  TITLE     Optimizing therapy for refractory cutaneous Scopulariopsis
+            brevicaulis infection: clinical response, antifungal
+            susceptibility, and systematic evidence
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 928)
+  AUTHORS   Liu,S., Xu,F. and Song,Y.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (06-NOV-2026) Dermatology and Venereology, Peking
+            University First Hospital, Xishiku Street 8, Beijing 100034, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..928
+                     /organism="Scopulariopsis brevicaulis"
+                     /mol_type="genomic DNA"
+                     /isolate="BMU03916"
+                     /isolation_source="nail"
+                     /db_xref="taxon:561152"
+                     /geo_loc_name="China: Beijing"
+                     /collection_date="Feb-2006"
+                     /note="clinical diagnosis: Onychomycosis"
+     gene            <1..>928
+                     /gene="RPB2"
+     mRNA            join(<1..860,915..>928)
+                     /gene="RPB2"
+                     /product="RNA polymerase II second largest subunit"
+     CDS             join(<1..860,915..>928)
+                     /gene="RPB2"
+                     /note="RNA polymerase II subunit 2"
+                     /codon_start=3
+                     /product="RNA polymerase II second largest subunit"
+                     /protein_id="YHH29170.1"
+                     /translation="NRYTFSSTLSHLRRTNTPIGRDGKLAKPRQLHNTHWGLVCPAET
+                     PEGQACGLVKNLSLMCFVSVGTPSDPIIEFMIDQDMEVVEEYEPLRFPNATKVFVNGV
+                     WVGITQDPGHLVTAMLNARRRISLPSEVSLVRDIRDREFKIFSDAGRVMRPAFVVHRE
+                     DNEALDVKKGTLVLTKKQVNIMTEERDLPPSERTIGWHELVETGAVEYLDAEEEETAM
+                     ICMTPQDLDEYRMVQAGLDVEQDISEEPNKRLKTKMNPTTHTYTHCEIHPSMILGICA
+                     SIIPFPDHNQSPRNT"
+ORIGIN      
+        1 tcaaccgtta cactttctcg tccactctct ctcatcttcg ccgtaccaac acgccgattg
+       61 gcagggatgg caagctagcc aaaccacgac aacttcacaa cactcactgg gggctggtgt
+      121 gccctgccga aacgcccgag ggccaggcct gtggcctagt gaagaacttg tcattgatgt
+      181 gtttcgtcag tgtgggaacg ccttcggacc ccatcatcga gttcatgatc gatcaggaca
+      241 tggaagtggt agaggaatac gagcctctcc gattccctaa cgctactaag gttttcgtca
+      301 acggcgtgtg ggtcggcatt acccaagatc cgggtcacct ggtgactgcg atgctcaacg
+      361 cacggcggcg gatttccttg cctagtgagg tgtccctagt gcgagacatt agagacaggg
+      421 agttcaagat cttctcggac gccgggcgtg tcatgcggcc cgcgttcgtg gtgcatcggg
+      481 aggataacga agccttagat gtcaagaagg gaactcttgt ccttaccaag aaacaggtca
+      541 acataatgac ggaggagcgc gatctgccgc cgagcgaacg gactataggg tggcacgagc
+      601 ttgtcgaaac aggcgctgtc gaatatcttg atgccgagga agaggagacg gcgatgatct
+      661 gcatgacgcc gcaggacttg gacgagtatc gcatggtcca ggccggcctg gatgttgaac
+      721 aggatatcag cgaggaacct aataagcgac taaagacgaa gatgaacccg acgacccata
+      781 catacacaca ctgcgagatc catccaagca tgatccttgg catttgcgcc agcatcattc
+      841 cgttccctga tcacaaccag gtgagcgcct tcccctcccc tttctaaatg ctaaactaac
+      901 ccgcttccgc atagtccccc cgtaacac
+//
+

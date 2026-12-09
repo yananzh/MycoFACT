@@ -1,0 +1,44 @@
+LOCUS       AB177602                 566 bp    DNA     linear   PLN 01-DEC-2026
+DEFINITION  Exobasidium sp. IFO 9962 gene for large subunit ribosomal RNA,
+            partial sequence, strain:IFO 9962.
+ACCESSION   AB177602
+VERSION     AB177602.1
+KEYWORDS    .
+SOURCE      Exobasidium sp. IFO 9962
+  ORGANISM  Exobasidium sp. IFO 9962
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Ustilaginomycotina;
+            Exobasidiomycetes; Exobasidiales; Exobasidiaceae; Exobasidium.
+REFERENCE   1
+  AUTHORS   Nagao,H. and Kasuya,T.
+  TITLE     The Host-Pathogen Association of Exobasidium in Japan Inferred from
+            Molecular Phylogeny of ITS and Large Subunit rDNA Sequences
+  JOURNAL   The Hiyoshi review of natural science 70, 1-21 (2023)
+REFERENCE   2  (bases 1 to 566)
+  AUTHORS   Nagao,H.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (16-APR-2004) Contact:Hideyuki Nagao National Institute
+            of Agrobiological Science, Microorganism Genebank; 2-1-2,
+            Kannondai, Tsukuba, Ibaraki 305-8602, Japan
+FEATURES             Location/Qualifiers
+     source          1..566
+                     /organism="Exobasidium sp. IFO 9962"
+                     /mol_type="genomic DNA"
+                     /strain="IFO 9962"
+                     /db_xref="taxon:274489"
+                     /geo_loc_name="Japan"
+     rRNA            <1..>566
+                     /product="large subunit ribosomal RNA"
+                     /note="large S rRNA"
+ORIGIN      
+        1 cggcgagtga agcgggatga gctcaaattt gaaagctggc agcaatgtcc gcgttgtaat
+       61 ctcgagagtt gttttccgcg ctggaccacg tacaagttcc ttggaatagg atgtcataga
+      121 gggtgaaaat cccgtacttg atgtggacgc ccagtgcttt gtgatacatc ttcgaagagt
+      181 cgagttgttt gggaatgcag ctcaaaatgg gtggtaaatt ccatctaaag ctaaatattg
+      241 gggagagacc gatagcgaac aagtaccgtg agggaaagat gaaaagcact ttggaaagag
+      301 agttaaacag tacgtgaaat tgtcaaaagg gaagcatttg aagtcagacg tgtatttcag
+      361 tattcagcct tgcttttgct tggtgtattt gctgttgtac aggccaacat cagttttgag
+      421 tgacggataa gggtatgggg aatgtggcac cttcgggtgt gttatagccc tgtactggat
+      481 acgtcgtttg ggactgagga acgcagcgcg ccgtaaggca gaccttcggg tactttcgcg
+      541 cttaggatgt tggcgtaatg gcttta
+//
+

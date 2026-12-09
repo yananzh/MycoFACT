@@ -1,0 +1,58 @@
+LOCUS       MK570918                 436 bp    DNA     linear   PLN 01-JUL-2019
+DEFINITION  Amanita marmorata voucher HW SN beta-tubulin (Btub) gene, partial
+            cds.
+ACCESSION   MK570918
+VERSION     MK570918.1
+KEYWORDS    .
+SOURCE      Amanita marmorata
+  ORGANISM  Amanita marmorata
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Amanita.
+REFERENCE   1  (bases 1 to 436)
+  AUTHORS   Fraiture,A., Amalfi,M., Raspe,O., Kaya,E., Akata,I. and Degreef,J.
+  TITLE     Two new species of Amanitasect.Phalloideae from Africa, one of
+            which is devoid of amatoxins and phallotoxins
+  JOURNAL   MycoKeys 53, 93-125 (2019)
+   PUBMED   31217724
+REFERENCE   2  (bases 1 to 436)
+  AUTHORS   Fraiture,A., Amalfi,M., Raspe,O., Kaya,E., Akata,I. and Degreef,J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (26-FEB-2019) Meise Botanic Garden, 38 Nieuwelaan, Meise
+            1860, Belgium
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: Geneious Pro v. 6.0.6
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..436
+                     /organism="Amanita marmorata"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="HW SN"
+                     /db_xref="taxon:235529"
+                     /geo_loc_name="Australia"
+                     /collected_by="H.D. Weatherhead"
+                     /note="authority: Cleland & E.-J. Gilbert 1941"
+     gene            <1..>436
+                     /gene="Btub"
+     mRNA            join(<1..21,135..364,417..>436)
+                     /gene="Btub"
+                     /product="beta-tubulin"
+     CDS             join(<1..21,135..364,417..>436)
+                     /gene="Btub"
+                     /codon_start=3
+                     /product="beta-tubulin"
+                     /protein_id="QDF59337.1"
+                     /translation="NNWAKGHYTEGAELVDAVLDVVRKEAEGTDCLQGFQITHSLGGG
+                     TGAGMGTLLISKIREEYPDRMMCTYSVVPSPKVSDTVVEPYNATLS"
+ORIGIN      
+        1 gtaacaaytg ggcaaaagga cgtgagtggg attttctttt tggctataat ctgatagccg
+       61 cattttttgc acacgtgttg aacgcgtcgc attgtttgta cctgattgac aaacgttcta
+      121 attctggatt gtagactata cggaaggtgc cgagctcgtg gatgccgtcc ttgatgttgt
+      181 acggaaggag gctgagggaa ccgactgtct tcaaggtttc cagatcaccc actctttggg
+      241 aggtggtacc ggtgctggaa tgggtaccct cctgatttca aaaatccgcg aggaataccc
+      301 tgatcggatg atgtgcactt attctgtcgt ccccagtccc aaagtgtcgg atacagttgt
+      361 cgaggttcgt atttggaatc ttttyggaaa tttactttat ccatatgatt cgatagccat
+      421 acaatgctac rctctc
+//
+

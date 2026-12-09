@@ -1,0 +1,72 @@
+LOCUS       MW735672                 905 bp    DNA     linear   PLN 07-NOV-2021
+DEFINITION  Alternaria triticina strain CBS 763.84 translation elongation
+            factor 1-alpha (tef1) gene, partial cds.
+ACCESSION   MW735672
+VERSION     MW735672.1
+KEYWORDS    .
+SOURCE      Alternaria triticina
+  ORGANISM  Alternaria triticina
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Dothideomycetes; Pleosporomycetidae; Pleosporales; Pleosporineae;
+            Pleosporaceae; Alternaria; Alternaria sect. Infectoriae.
+REFERENCE   1  (bases 1 to 905)
+  AUTHORS   Zhao,P., Crous,P., Hou,L., Duan,W., Cai,L., Ma,Z. and Liu,F.
+  TITLE     Fungi of quarantine concern for China I: Dothideomycetes
+  JOURNAL   Persoonia (2022) In press
+  REMARK    Publication Status: Available-Online prior to print
+            DOI: 10.3767/persoonia.2021.47.02
+REFERENCE   2  (bases 1 to 905)
+  AUTHORS   Liu,F.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (09-MAR-2021) State Key Laboratory of Mycology, Institute
+            of Microbiology Chinese Academy of Science, No. 1 Beichen West
+            Road, Beijing, Beijing 100101, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..905
+                     /organism="Alternaria triticina"
+                     /mol_type="genomic DNA"
+                     /strain="CBS 763.84"
+                     /isolation_source="on leaves, leaf sheaths and glumes"
+                     /host="Triticum aestivum"
+                     /culture_collection="CBS:763.84"
+                     /type_material="isotype of Alternaria triticina"
+                     /db_xref="taxon:216836"
+                     /geo_loc_name="India: Delhi"
+     gene            <1..>905
+                     /gene="tef1"
+     mRNA            <1..>905
+                     /gene="tef1"
+                     /product="translation elongation factor 1-alpha"
+     CDS             <1..>905
+                     /gene="tef1"
+                     /codon_start=2
+                     /product="translation elongation factor 1-alpha"
+                     /protein_id="UDY78031.1"
+                     /translation="CAILIIAAGTGEFEAGISKDGQTREHALLAYTLGVKQLIVAINK
+                     MDTTKWSEERYQEIIKETSNFIKKVGYNPKHVPFVPISGFNGDNMIEASSNCPWYKGW
+                     EKETKAKATGKTLLEAIDAIDPPSRPTDKPLRLPLQDVYKIGGIGTVPVGRVETGIIK
+                     AGMVVTFAPAGVTTEVKSVEMHHEQLVEGVPGDNVGFNVKNVSVKEIRRGNVAGDSKN
+                     DPPKGAESFNAQVIVLNHPGQVGAGYAPVLDCHTAHIACKFSELLEKIDRRTGKSVEN
+                     SPKFIKSGDAAIVKMVPSKPMCVEA"
+ORIGIN      
+        1 ctgcgctatt ctcatcattg ccgccggtac tggtgagttc gaggctggta tctccaagga
+       61 tggccagact cgtgagcacg cccttctcgc ctacaccctc ggtgtcaagc agctcatcgt
+      121 tgccatcaac aagatggaca ccaccaagtg gtccgaggag cgttaccagg agatcatcaa
+      181 ggagacctcc aacttcatca agaaggtcgg ctacaacccc aagcacgttc ccttcgtccc
+      241 catctccggc ttcaacggtg acaacatgat tgaggcttcc tccaactgcc cctggtacaa
+      301 gggttgggag aaggagacca aggccaaggc cactggtaag accctcctcg aggccattga
+      361 cgccatcgac cctcccagcc gtcccaccga caagcccctc cgtcttcccc tccaggatgt
+      421 ctacaagatt ggtggtattg gcacggtgcc cgtcggtcgt gtcgagaccg gtatcatcaa
+      481 ggccggtatg gtcgtcacct tcgcccccgc tggtgtcacc actgaggtca agtccgtcga
+      541 gatgcaccac gagcagcttg tcgagggtgt ccccggtgac aacgtcggct tcaacgtcaa
+      601 gaacgtctcc gtcaaggaga tccgtcgtgg caacgttgcc ggtgactcca agaacgaccc
+      661 ccccaagggt gccgagtcct tcaacgccca ggtcatcgtc ctcaaccacc ctggtcaggt
+      721 cggtgccggt tacgcaccag tcctcgactg ccacaccgcc cacattgctt gcaagttctc
+      781 tgagctcctc gagaagattg accgccgtac cggaaagtct gttgagaact ctcccaagtt
+      841 catcaagtcc ggcgacgccg ccatcgtcaa gatggttccc tccaagccca tgtgcgttga
+      901 ggctt
+//
+

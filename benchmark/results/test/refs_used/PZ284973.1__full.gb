@@ -1,0 +1,55 @@
+LOCUS       PZ284973                 465 bp    DNA     linear   PLN 05-NOV-2026
+DEFINITION  Puccinia impatientis-elymi voucher DAOM:181412 from Canada
+            translation elongation factor 1-alpha (tef1) gene, partial cds.
+ACCESSION   PZ284973
+VERSION     PZ284973.1
+KEYWORDS    .
+SOURCE      Puccinia impatientis-elymi
+  ORGANISM  Puccinia impatientis-elymi
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Pucciniomycotina;
+            Pucciniomycetes; Pucciniales; Pucciniaceae; Puccinia.
+REFERENCE   1  (bases 1 to 465)
+  AUTHORS   Hambleton,S. and Carey,J.
+  TITLE     Fungi canadenses No. 355 PUCCINIA IMPATIENTIS-ELYMI
+  JOURNAL   Can J Plant Pathol, 1-6 (2026)
+  REMARK    DOI: 10.1080/07060661.2026.2727373
+REFERENCE   2  (bases 1 to 465)
+  AUTHORS   Hambleton,S., Eggertson,Q. and Carey,J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (13-APR-2026) Biodiversity and Bioresources, Agriculture
+            and Agri-Food Canada, 960 Carling Avenue, Ottawa, Ontario K1A 0C6,
+            Canada
+FEATURES             Location/Qualifiers
+     source          1..465
+                     /organism="Puccinia impatientis-elymi"
+                     /mol_type="genomic DNA"
+                     /host="Impatiens capensis"
+                     /specimen_voucher="DAOM:181412"
+                     /db_xref="taxon:3906132"
+                     /geo_loc_name="Canada: Manitoba, Riding Mountain National
+                     Park, 14 km. N bison enclosure Strathclair Trail"
+                     /collection_date="11-Jul-1979"
+                     /collected_by="J.A. Parmelee 5083 et al."
+     gene            <1..>465
+                     /gene="tef1"
+     mRNA            join(<67..177,235..298,358..>465)
+                     /gene="tef1"
+                     /product="translation elongation factor 1-alpha"
+     CDS             join(<67..177,235..298,358..>465)
+                     /gene="tef1"
+                     /codon_start=2
+                     /product="translation elongation factor 1-alpha"
+                     /protein_id="YFU51082.1"
+                     /translation="GKSTTTGHLIYKCGGIDKRTIEKFEKEAAELGKGSFKYAWVLDK
+                     LKAERERGITIDIALWKFETPKYYVTVIDAPGHRDFIKNMITGTSQADCA"
+ORIGIN      
+        1 aagtcgtgcc ttcattcccc taaactccac tccgcgcact aatcactcat ctattaattc
+       61 cctcagtggc aaatcgacca ccactggtca cttgatctac aagtgcggtg gtattgataa
+      121 gcgaacaatt gaaaagttcg agaaggaggc tgctgagttg ggtaaaggat ccttcaagta
+      181 agttgcttaa catcacccgt acctccttgt ctcactacta atacttcata ataggtacgc
+      241 atgggtactt gacaagctga aagctgaacg tgagcgtggt atcaccatcg atattgctgt
+      301 aagtcgctcg tgagatttct cagagttgtg gcacagcact gatcactttc agtacagcta
+      361 tggaagttcg aaacccccaa gtactacgtc accgtcatcg acgcccctgg acatcgtgat
+      421 ttcatcaaga acatgatcac cggtacctcc caagccgatt gtgct
+//
+

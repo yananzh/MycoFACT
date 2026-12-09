@@ -1,0 +1,65 @@
+LOCUS       MH868111                 929 bp    DNA     linear   PLN 08-JUL-2026
+DEFINITION  Exobasidium vaccinii culture CBS:241.50 strain CBS 241.50 large
+            subunit ribosomal RNA gene, partial sequence.
+ACCESSION   MH868111
+VERSION     MH868111.1
+DBLINK      BioProject: PRJNA422523
+KEYWORDS    .
+SOURCE      Exobasidium vaccinii
+  ORGANISM  Exobasidium vaccinii
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Ustilaginomycotina;
+            Exobasidiomycetes; Exobasidiales; Exobasidiaceae; Exobasidium.
+REFERENCE   1  (bases 1 to 929)
+  AUTHORS   Vu,D., Groenewald,M., de Vries,M., Gehrmann,T., Stielow,B.,
+            Eberhardt,U., Al-Hatmi,A., Groenewald,J.Z., Cardinali,G.,
+            Houbraken,J., Boekhout,T., Crous,P.W., Robert,V. and Verkley,G.J.M.
+  TITLE     Large-scale generation and analysis of filamentous fungal DNA
+            barcodes boosts coverage for kingdom fungi and reveals thresholds
+            for fungal species and higher taxon delimitation
+  JOURNAL   Stud. Mycol. 92, 135-154 (2019)
+   PUBMED   29955203
+REFERENCE   2  (bases 1 to 929)
+  AUTHORS   Vu,D., Groenewald,M., De Vries,M., Gehrmann,T., Stielow,B.,
+            Eberhard,U., Al-Hatmi,A.M., Groenewald,J.Z., Cardinali,G.,
+            Boekhout,T., Crous,P., Robert,V. and Verkleij,G.J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (15-DEC-2017) Bioinformatics group, Westerdijk Fungal
+            Biodiversity Institute, Upsalalaan, Utrecht 3584CT, Netherlands
+COMMENT     This submission replaces the Targeted Locus Study (TLS) project
+            KBUW00000000, which included the individual sequences
+            KBUW01000001-KBUW01024118.
+            
+            ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..929
+                     /organism="Exobasidium vaccinii"
+                     /mol_type="genomic DNA"
+                     /strain="CBS 241.50"
+                     /culture_collection="CBS:241.50"
+                     /db_xref="taxon:5407"
+                     /geo_loc_name="Netherlands"
+                     /identified_by="W. Graafland"
+                     /note="CBS sequencing project"
+     rRNA            <1..>929
+                     /product="large subunit ribosomal RNA"
+ORIGIN      
+        1 gcatatcaat aagcggagga aaagaaacta acaaggattc ccctagtaac ggcgagtgaa
+       61 gcgggatgag ctcaaatttg aaagctggca gtaatgtccg cgttgtaatc tcgagagttg
+      121 ttttccgtgc tggaccgagt acaagttcct tggaatagga tgtcatagag ggtgaaaatc
+      181 ccgtacttga cttggacgcc cagtgctttg tgatacatct tcgaagagtc gagttgtttg
+      241 ggaatgcagc tcaaaatggg tggtaaattc catctaaagc taaatattgg ggagagaccg
+      301 atagcgaaca agtaccgtga gggaaagatg aaaagcactt tggaaagaga gttaaacagt
+      361 acgtgaaatt gtcaaaaggg aagcatttga agtcagacgt gtatttcagt attcagcctt
+      421 gcttttgctt ggtgttttgc tgttgtacag gccaacatca gttttgagtg acggataagg
+      481 gtaggaggaa tgtggcaccc tcgggtgtgt tatagcctct tactggatac gtcgtttggg
+      541 actgaggaaa gcagcgcgcc gtaaggcaga ccttcgggta ctttcgcgct taggatgttg
+      601 gcgtaatggc tttaagtgac ccgtcttgaa acacggacca aggagtctaa catgtctgcg
+      661 agtctttggg tggcaaaccc gtgggcgcaa tgaaagtgaa tgcaggtggg atccgcaagg
+      721 agcaccatcg accgatccag atcttctgtg acggatttga gtaagagcat atatgttggg
+      781 acccgaaaga tggtgaacta tgcctgaata gggtgaagcc agaggaaact ctggtggagg
+      841 ctcgtagcgg ttctgacgtg caaatcgatc gtcaaatttg ggtatagggg gcgaaagact
+      901 aatcgaacca tctagtagct ggttcctgc
+//
+

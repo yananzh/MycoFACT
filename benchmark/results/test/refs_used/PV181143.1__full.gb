@@ -1,0 +1,67 @@
+LOCUS       PV181143                 558 bp    DNA     linear   PLN 06-FEB-2026
+DEFINITION  Penicillium bialowiezense strain DAOMC187144 calmodulin (cmdA)
+            gene, partial cds.
+ACCESSION   PV181143
+VERSION     PV181143.1
+KEYWORDS    .
+SOURCE      Penicillium bialowiezense
+  ORGANISM  Penicillium bialowiezense
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Eurotiomycetes; Eurotiomycetidae; Eurotiales; Aspergillaceae;
+            Penicillium.
+REFERENCE   1  (bases 1 to 558)
+  AUTHORS   Visagie,C.M., Houbraken,J., Overy,D.P., Sklenar,F., Bensch,K.,
+            Frisvad,J.C., Mack,J., Perrone,G., Samson,R.A., van Vuuren,N.I.,
+            Yilmaz,N. and Hubka,V.
+  TITLE     From chaos to tranquillity: a modern approach to the
+            identification, nomenclature and phylogeny of Aspergillus,
+            Penicillium and other Eurotiales, including an updated accepted
+            species list
+  JOURNAL   Stud Mycol 112 (1), 117-260 (2025)
+  REMARK    DOI: 10.3114/sim.2025.112.04
+REFERENCE   2  (bases 1 to 558)
+  AUTHORS   Visagie,C., Houbraken,J., Hubka,V. and Overy,D.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (13-FEB-2025) Department of Biochemistry, Genetics and
+            Microbiology, University of Pretoria, Forestry and Agricultural
+            Biotechnology Institute (FABI), Private bag X20, Hatfield,
+            Pretoria, Gauteng 0028, South Africa
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..558
+                     /organism="Penicillium bialowiezense"
+                     /mol_type="genomic DNA"
+                     /strain="DAOMC187144"
+                     /isolate="CCFC004536"
+                     /isolation_source="apple-red delicious in storage"
+                     /culture_collection="DAOMC:187144"
+                     /db_xref="taxon:293381"
+                     /geo_loc_name="Canada: Summerland"
+     gene            <1..>558
+                     /gene="cmdA"
+     mRNA            join(<1..33,97..112,169..294,348..>558)
+                     /gene="cmdA"
+                     /product="calmodulin"
+     CDS             join(<1..33,97..112,169..294,348..>558)
+                     /gene="cmdA"
+                     /codon_start=1
+                     /product="calmodulin"
+                     /protein_id="XVC08322.1"
+                     /translation="VSEYKEAFSLFDKDGDGQITTKELGTVMRSLGQNPSESELQDMI
+                     NEVDADNNGTIDFPEFLTMMARKMKDTDSEEEIREAFKVFDRDNNGFISAAELRHVMT
+                     SIGEKLTDDEVDEMIREADQDGDGRI"
+ORIGIN      
+        1 gtgtccgagt acaaggaagc cttctccctg tttgtgagta accccacgtg ccagataagc
+       61 gaccggagaa ctaaccagcg gtttgtcgcg aaataggaca aggatggcga tggtgagtga
+      121 tcgcggatct cgcctccaga gcgcaatgaa atcctaattc aatcccagga caaatcacca
+      181 ccaaggagct tggcaccgtc atgcgctccc tgggccagaa cccctccgag tccgagctgc
+      241 aggacatgat caacgaggtg gacgccgaca acaacggcac cattgacttc cccggtactt
+      301 gtctccgctc cacgaaatcc cagatacggc tattgaccag cgaatagagt tcttgaccat
+      361 gatggctcgc aagatgaagg ataccgattc cgaggaggag atccgcgaag ctttcaaggt
+      421 gttcgatcgc gacaacaacg gtttcatttc cgctgctgag ctccgtcacg tcatgacttc
+      481 cattggtgag aagctcactg acgatgaggt tgatgagatg atccgcgaag cggatcagga
+      541 tggcgatggc cggatcga
+//
+

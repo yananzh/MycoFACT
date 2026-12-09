@@ -1,0 +1,48 @@
+LOCUS       LT715824                 564 bp    DNA     linear   PLN 02-MAY-2018
+DEFINITION  Curvularia verruculosa partial GAPDH gene for Glyceraldehyde
+            3-phosphate dehydrogenase, strain CBS 150.63.
+ACCESSION   LT715824
+VERSION     LT715824.1
+KEYWORDS    .
+SOURCE      Curvularia verruculosa
+  ORGANISM  Curvularia verruculosa
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Dothideomycetes; Pleosporomycetidae; Pleosporales; Pleosporineae;
+            Pleosporaceae; Curvularia.
+REFERENCE   1
+  AUTHORS   Hernandez-Restrepo,M., Madrid,H., Tan,Y.P., da Cunha,K.C., Gene,J.,
+            Guarro,J. and Crous,P.W.
+  TITLE     Multi-locus phylogeny and taxonomy of Exserohilum
+  JOURNAL   Persoonia 0 (2018) In press
+  REMARK    DOI: 10.3767/persoonia.2018.41.05
+REFERENCE   2
+  AUTHORS   Madrid,H.M., Restrepo,M.H., Tan,Y.P., da Cunha,K.C., Shivas,R. and
+            Crous,P.
+  TITLE     A phylogenetic and taxonomic revision of Exserohilum
+  JOURNAL   Unpublished
+REFERENCE   3  (bases 1 to 564)
+  AUTHORS   Da Cunha,K.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (11-JAN-2017) Dermatology, Cassia, Rue
+            Gabrielle-Perret-Gentil 4, 1205 Geneva, SWITZERLAND
+FEATURES             Location/Qualifiers
+     source          1..564
+                     /organism="Curvularia verruculosa"
+                     /mol_type="genomic DNA"
+                     /strain="CBS 150.63"
+                     /db_xref="taxon:95740"
+     gene            <1..>564
+                     /gene="GAPDH"
+ORIGIN      
+        1 tcaacggctt tcggtcgcat tggccgtatc gtcttccgca atgcgtaagt gttcttgaat
+       61 tcattgatcc aagcacatat caaagctaat cgtagttcgc agcatcgagc acaacgacgt
+      121 cgagattgtc gccgtaaacg accccttcat cgagccccac tacgctgtaa gcacgctccc
+      181 caaagtatag atttgtgccg tcagagcagt acctaacatc tacataggca tacatgctca
+      241 agtatgacag cacacacggc cagttcaagg gcgacatcaa ggtcgacggc aacaacctga
+      301 ccgtcaacgg caagaccgtc cgcttccaca tggagaagga ccctgccaac atcccatgga
+      361 gcgagaccgg cgcctactac gtcgttgagt cgactggtgt cttcaccacc accgagaagg
+      421 ccaaggctca cttgaagggt ggagccaaga aggttgtcat ctctgctccc tccgccgacg
+      481 cccccatgtt cgtcatgggc gtcaaccacg agacctacaa gtctgacatt gaggtcctct
+      541 ccaacgcctc ttgcacaacc aact
+//
+

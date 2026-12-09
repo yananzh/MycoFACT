@@ -1,0 +1,60 @@
+LOCUS       MZ557420                 408 bp    DNA     linear   PLN 22-JUN-2022
+DEFINITION  Colletotrichum fioriniae strain BY19LB06 histone H3 (HIS3) gene,
+            partial cds.
+ACCESSION   MZ557420
+VERSION     MZ557420.1
+KEYWORDS    .
+SOURCE      Colletotrichum fioriniae
+  ORGANISM  Colletotrichum fioriniae
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Hypocreomycetidae; Glomerellales; Glomerellaceae;
+            Colletotrichum; Colletotrichum acutatum species complex.
+REFERENCE   1  (bases 1 to 408)
+  AUTHORS   Xu,S.J., Jing,Z.Q., Guo,Z.J. and Sun,Q.
+  TITLE     First Report of Anthracnose Disease Caused by Colletotrichum
+            fioriniae on Barbary wolfberry (Lycium barbarum L.) in Gansu
+            Province, China
+  JOURNAL   Plant Dis (2022) In press
+   PUBMED   35196104
+  REMARK    Publication Status: Available-Online prior to print
+REFERENCE   2  (bases 1 to 408)
+  AUTHORS   Xu,S.J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (07-JUL-2021) Institute of Plant Protection, Gansu
+            Academy of Agricultural Sciences, No. 1 Nongkeyuanxincun, Lanzhou,
+            Gansu 730070, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..408
+                     /organism="Colletotrichum fioriniae"
+                     /mol_type="genomic DNA"
+                     /strain="BY19LB06"
+                     /isolation_source="fruit"
+                     /host="Lycium barbarum (Barbary wolfberry)"
+                     /db_xref="taxon:710243"
+                     /geo_loc_name="China"
+     gene            <1..>408
+                     /gene="HIS3"
+     mRNA            join(<1..176,239..>408)
+                     /gene="HIS3"
+                     /product="histone H3"
+     CDS             join(<1..176,239..>408)
+                     /gene="HIS3"
+                     /codon_start=3
+                     /product="histone H3"
+                     /protein_id="USH94268.1"
+                     /translation="GKAPRKQLASKAARKSAPSTGGVKKPHRYKPGTVALREIRRYQK
+                     STELLIRKLPFQRLVREIAQDFKSDLRFQSSAIGALQESVESYLVSLFEDTNLCAIHA
+                     KRVTIQSKQIQL"
+ORIGIN      
+        1 ggggcaaggc tccccgcaag cagctcgcct ccaaggccgc ccgcaagagc gccccctcca
+       61 ccggaggtgt caagaagcct caccgctaca agcccggtac cgtcgctctt cgtgagattc
+      121 gtcgctacca gaagtccacc gagcttctga tccgcaagct ccccttccag cgtctggtaa
+      181 gtcacgaacc gcacaccgcg cttccccaat agcttggtct aacactctac tcccccaggt
+      241 tcgtgagatc gcccaggact tcaagtccga tcttcgcttc cagtcttcgg ccattggcgc
+      301 cctccaggag tccgtcgagt cttacctcgt ctccctcttc gaggacacca acctgtgcgc
+      361 catccacgcc aagcgtgtca ccatccagtc caagcagatc cagcttga
+//
+

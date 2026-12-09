@@ -1,0 +1,76 @@
+LOCUS       MT394734                 917 bp    DNA     linear   PLN 05-AUG-2020
+DEFINITION  Didymosphaeria rubi-ulmifolii isolate MFLUCC 16-1000 voucher MFLU
+            17-1460 translation elongation factor-1 alpha (TEF1) gene, partial
+            cds.
+ACCESSION   MT394734
+VERSION     MT394734.1
+KEYWORDS    .
+SOURCE      Didymosphaeria rubi-ulmifolii
+  ORGANISM  Didymosphaeria rubi-ulmifolii
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Dothideomycetes; Pleosporomycetidae; Pleosporales; Massarineae;
+            Didymosphaeriaceae; Didymosphaeria.
+REFERENCE   1  (bases 1 to 917)
+  AUTHORS   Phukhamsakda,C., McKenzie,E.H.C., Phillips,A.J.L., Gareth
+            Jones,E.B., Jayarama Bhat,D., Stadler,M., Bhunjun,C.S.,
+            Wanasinghe,D.N., Thongbai,B., Camporesi,E., Ertz,D.,
+            Jayawardena,R.S., Perera,R.H., Ekanayake,A.H., Tibpromma,S.,
+            Doilom,M., Xu,J. and Hyde,K.D.
+  TITLE     Microfungi associated with Clematis (Ranunculaceae) with an
+            integrated approach to delimiting species boundaries
+  JOURNAL   Fungal Divers. 102 (1), 1-203 (2020)
+  REMARK    DOI: 10.1007/s13225-020-00448-4
+REFERENCE   2  (bases 1 to 917)
+  AUTHORS   Phukhamsakda,C.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (27-APR-2020) School of Science, Mae Fah Luang
+            University, 333 M.1 Tasud Subdistrict, Muang District, Chaing Rai
+            57100, Thailand
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..917
+                     /organism="Didymosphaeria rubi-ulmifolii"
+                     /mol_type="genomic DNA"
+                     /isolate="MFLUCC 16-1000"
+                     /host="Clematis heracleifolia"
+                     /specimen_voucher="MFLU 17-1460"
+                     /db_xref="taxon:1497369"
+                     /geo_loc_name="China"
+                     /collected_by="C. Phukhamsakda"
+     gene            <1..>917
+                     /gene="TEF1"
+     mRNA            <1..>917
+                     /gene="TEF1"
+                     /product="translation elongation factor-1 alpha"
+     CDS             <1..>917
+                     /gene="TEF1"
+                     /codon_start=1
+                     /product="translation elongation factor-1 alpha"
+                     /protein_id="QMS79037.1"
+                     /translation="DCAILIIAAGTGEFEAGISKDGQTREHALLAYTLGVKQLIVAIN
+                     KMDTTKWSEERFQEIIKETSSFIKKVGYNPKHVPFVPISGFNGDNMIDASPNCPWYKG
+                     WEKETKAKATGKTLLEAIDAIDTPVRPSDKPLRLPLQDVYKIGGIGTVPVGRVETGVI
+                     KPGMVVTFAPAGVTTEVKSVEMHHEQLTEGVPGDNVGFNVKNVSVKEIRRGNVAGDSK
+                     NDPPKGAESFNAQVIVLNHPGQVGAGYAPVLDCHTAHIACKFAELLEKIDRRTGKSVE
+                     SSPKFVKSGDAAIVKMIPSKPMCVEAFTE"
+ORIGIN      
+        1 gactgcgcca ttctcatcat tgccgccggt actggtgagt tcgaggctgg tatctccaag
+       61 gatggccaga cccgtgagca cgctctgctc gcctacaccc tcggtgtcaa gcagctcatc
+      121 gttgccatca acaagatgga caccaccaag tggtctgagg agcgtttcca ggagatcatc
+      181 aaggagacct cttctttcat caagaaggtc ggctacaacc ccaagcacgt tcccttcgtg
+      241 cccatctccg gcttcaacgg tgacaacatg attgacgcct cccccaactg cccctggtac
+      301 aagggctggg agaaggagac caaggccaag gctactggca agaccctcct cgaggctatt
+      361 gacgccatcg acacccccgt ccgtccctcc gacaagcccc tccgtcttcc cctccaggat
+      421 gtttacaaga ttggtggtat tggcacggtc cctgtcggtc gtgttgagac cggtgtcatc
+      481 aagcccggta tggtcgtcac cttcgcccct gctggtgtga ccactgaggt caagtccgtc
+      541 gagatgcacc acgagcagct caccgagggt gtccccggtg acaacgtcgg cttcaacgtc
+      601 aagaacgtct ccgtcaagga gatccgtcgt ggcaacgttg ccggtgactc caagaacgac
+      661 ccccccaagg gtgctgagtc cttcaacgcc caggtcatcg tcctcaacca ccccggtcag
+      721 gtcggtgccg gttacgctcc cgttcttgac tgccacactg cccacattgc ttgcaagttc
+      781 gccgagctcc tcgagaagat tgaccgccgt accggcaagt ctgtcgagtc cagccccaag
+      841 ttcgtcaagt ctggtgatgc cgctatcgtc aagatgattc cctccaagcc catgtgcgtt
+      901 gaggctttca ccgagta
+//
+

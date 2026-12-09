@@ -1,0 +1,45 @@
+LOCUS       OP763657                 655 bp    DNA     linear   PLN 09-NOV-2022
+DEFINITION  Exobasidium rhododendri isolate CBS 101457 large subunit ribosomal
+            RNA gene, partial sequence.
+ACCESSION   OP763657
+VERSION     OP763657.1
+KEYWORDS    .
+SOURCE      Exobasidium rhododendri
+  ORGANISM  Exobasidium rhododendri
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Ustilaginomycotina;
+            Exobasidiomycetes; Exobasidiales; Exobasidiaceae; Exobasidium.
+REFERENCE   1  (bases 1 to 655)
+  AUTHORS   Li,Y. and Wang,Q.
+  TITLE     The First Complete Genome Resource for the Plant Pathogenic Fungus
+            Exobasidium rhododendri
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 655)
+  AUTHORS   Li,Y. and Wang,Q.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (03-NOV-2022) College of life sciences, Hebei University,
+            Lianchi area, Baoding, Hebei 071002, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..655
+                     /organism="Exobasidium rhododendri"
+                     /mol_type="genomic DNA"
+                     /isolate="CBS 101457"
+                     /db_xref="taxon:63378"
+     rRNA            <1..>655
+                     /product="large subunit ribosomal RNA"
+ORIGIN      
+        1 tacccgctga acttaagcat atcaataagc ggaggaaaag aaactaacaa ggattcccct
+       61 agtaacggcg agtgaagcgg gatgagctca aatttgaaag ctggcagcaa tgtccgcgtt
+      121 gtaatctcga gagatgtttt ccgcgctgga ccacgtacaa gttccttgga ataggatgtc
+      181 atagagggtg aaaatcccgt acttgatgtg gacgcccagt gctttgtgat acgtcttcga
+      241 agagtcgagt tgtttgggaa tgcagctcaa aatgggtggt aaattccatc taaagctaaa
+      301 tattggggag agaccgatag cgaacaagta ccgtgaggga aagatgaaaa gcactttgga
+      361 aagagagtta aacagtacgt gaaattgtca aaagggaagc atttgaagtc agacgtgtat
+      421 tgcagtattc agccttgctt ttgcttggtg tatttgctgt agtacaggct aacatcagtt
+      481 ttgagtgacg gataagggta gagagaatgt ggcatcctcg gatgtgttat agctctttac
+      541 tggatacgtc gtttgggact gaggaacgca gcgcgccgca aggcagaccc tcgggtactt
+      601 tcgcgcttag gatgttggcg taatggcttt aagtgacccg tcttgaaaca cggac
+//
+

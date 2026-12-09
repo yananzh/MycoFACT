@@ -1,0 +1,64 @@
+LOCUS       KU850843                 694 bp    DNA     linear   PLN 06-JUL-2017
+DEFINITION  Stemphylium halophilum strain CBS 337.73 calmodulin gene, partial
+            cds.
+ACCESSION   KU850843
+VERSION     KU850843.1
+KEYWORDS    .
+SOURCE      Stemphylium halophilum
+  ORGANISM  Stemphylium halophilum
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Dothideomycetes; Pleosporomycetidae; Pleosporales; Pleosporineae;
+            Pleosporaceae; Stemphylium.
+REFERENCE   1  (bases 1 to 694)
+  AUTHORS   Woudenberg,J.H.C., Hanse,B., van Leeuwen,G.C.M., Groenewald,J.Z.
+            and Crous,P.W.
+  TITLE     Stemphylium revisited
+  JOURNAL   Stud. Mycol. 87, 77-103 (2017)
+   PUBMED   28663603
+REFERENCE   2  (bases 1 to 694)
+  AUTHORS   Woudenberg,J.H.C., Hanse,B., van Leeuwen,G.C.M., Crous,P.W. and
+            Groenewald,J.Z.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (26-FEB-2016) Evolutionary Phytopathology, CBS-KNAW
+            Fungal Biodiversity Centre, Uppsalalaan 8, Utrecht 3584CT, The
+            Netherlands
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: Bionumerics v. 4.61
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..694
+                     /organism="Stemphylium halophilum"
+                     /mol_type="genomic DNA"
+                     /strain="CBS 337.73"
+                     /host="Limonium vulgare"
+                     /culture_collection="CBS:337.73"
+                     /type_material="culture from holotype of Stemphylium
+                     halophilum"
+                     /db_xref="taxon:318713"
+                     /geo_loc_name="United Kingdom"
+                     /note="from ex-type culture"
+     mRNA            join(<112..127,240..365,422..634,685..>694)
+                     /product="calmodulin"
+     CDS             join(<112..127,240..365,422..634,685..>694)
+                     /codon_start=1
+                     /product="calmodulin"
+                     /protein_id="ART84450.1"
+                     /translation="DKDGDGQITTKELGTVMRSLGQNPSESELQDMINEVDADNNGTI
+                     DFPEFLTMMARKMKDTDSEEEIREAFKVFDRDNNGFISAAELRHVMTSIGEKLTDDEV
+                     DEMIREADQDGDGRIDYNE"
+ORIGIN      
+        1 aggcattctc cctcttcgta agtagcttcc cgtctgcttg acgcgcggct gcctagagcc
+       61 ttgtcgtcaa caccaccatg accatcctgc taacacatgt tctctctata ggacaaggat
+      121 ggcgatggtt agtagcctct tctcgaattc acgcccgcgc actctgcccg aagccagctc
+      181 ctgatgctca gtctgcacgc gtctcacacc agacaatcgc tgaccatgtt gcgccgcagg
+      241 tcaaatcacc accaaggagc tcggtaccgt catgcgctcg ctcggccaaa atcccagcga
+      301 gtccgagcta caggacatga tcaacgaggt cgacgccgac aacaacggca ccattgactt
+      361 cccaggtacc tcaattctcc cctgtccggc tcaccaaacc cttactaacc ccacacccca
+      421 gagttcctca ccatgatggc ccgcaagatg aaggacaccg actccgagga agagatccgg
+      481 gaagccttca aggtctttga ccgcgacaac aacggtttca tctccgccgc cgaactgcgt
+      541 cacgtcatga cttctattgg cgagaaattg accgatgacg aggttgatga gatgatccgg
+      601 gaggctgacc aggacggtga cggccgcatc gactgtaggt gctcagaaat tgccttggct
+      661 tcttcaaata ctaactccac ccagacaacg agtt
+//
+

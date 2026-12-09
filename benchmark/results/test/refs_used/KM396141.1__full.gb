@@ -1,0 +1,58 @@
+LOCUS       KM396141                 451 bp    DNA     linear   PLN 18-MAY-2015
+DEFINITION  Calonectria brassiana strain CBS 134857 histone H3 (his H3) gene,
+            partial cds.
+ACCESSION   KM396141
+VERSION     KM396141.1
+KEYWORDS    .
+SOURCE      Calonectria brassianae
+  ORGANISM  Calonectria brassianae
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Hypocreomycetidae; Hypocreales; Nectriaceae;
+            Calonectria; Calonectria candelabrum species complex.
+REFERENCE   1  (bases 1 to 451)
+  AUTHORS   Alfenas,R.F., Pereira,O.L., Lombard,L., Crous,P.W. and Alfenas,A.C.
+  TITLE     Taxonomy of Calonectria in Brazil
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 451)
+  AUTHORS   Alfenas,R.F., Pereira,O.L., Lombard,L., Crous,P.W. and Alfenas,A.C.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (12-AUG-2014) Evoutionary Phytopathology, CBS-Knaw Fungal
+            Biodiversity Centre, Uppsalalaan 8, Utrecht 3584 CT, The
+            Netherlands
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..451
+                     /organism="Calonectria brassianae"
+                     /mol_type="genomic DNA"
+                     /strain="CBS 134857"
+                     /isolation_source="soil"
+                     /culture_collection="CBS:134857"
+                     /db_xref="taxon:1638013"
+                     /geo_loc_name="Brazil: Piaui, Teresina"
+                     /collected_by="Rafael Alfenas"
+     gene            <1..>451
+                     /gene="his H3"
+     mRNA            join(<1..49,104..240,298..>451)
+                     /gene="his H3"
+                     /product="histone H3"
+     CDS             join(<1..49,104..240,298..>451)
+                     /gene="his H3"
+                     /codon_start=1
+                     /product="histone H3"
+                     /protein_id="AKA66260.1"
+                     /translation="RSTGGKAPRKQLASKAARKSAPSTGGVKKPHRYKPGTVALREIR
+                     RYQKSTELLIRKLPFQRLVREIAQDFKSDLRFQSSAIGALQESVESYLVSLFEDTNLC
+                     AIHAKRVTIQS"
+ORIGIN      
+        1 aggtccactg gtggcaaggc cccccgcaag cagctcgctt ccaaggctgg tgagttaact
+       61 tccatcacat caacgcatcg acaccaaact gacatcgaca cagcccgcaa gagcgccccc
+      121 tccaccggtg gtgtcaagaa gccccaccgc tacaagcccg gtaccgtcgc tctccgtgag
+      181 attcgacgat accagaagtc gactgagctt ctcatccgca agctcccctt ccagcgtctc
+      241 gtaagtactt tgcctactca taaaccacgc caagtcacag tcactaacat gctacaggtc
+      301 cgtgagattg cccaggactt caagagcgac ctccgcttcc agtcctctgc catcggtgct
+      361 ctccaggagt ccgtcgagtc ctacctcgtc tccctcttcg aggacaccaa cctctgcgct
+      421 atccacgcca agcgtgtcac catccagtcc a
+//
+

@@ -1,0 +1,56 @@
+LOCUS       MK759896                 897 bp    DNA     linear   PLN 28-AUG-2019
+DEFINITION  Dactylospora stygia voucher ARAN-Fungi 03395 large subunit
+            ribosomal RNA gene, partial sequence.
+ACCESSION   MK759896
+VERSION     MK759896.1
+KEYWORDS    .
+SOURCE      Dactylospora stygia
+  ORGANISM  Dactylospora stygia
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Eurotiomycetes; Sclerococcomycetidae; Sclerococcales;
+            Dactylosporaceae; Dactylospora.
+REFERENCE   1  (bases 1 to 897)
+  AUTHORS   Olariaga,I., Teres,J., Martin,J., Prieto,M. and Baral,H.-O.
+  TITLE     Pseudosclerococcum golindoi gen. et sp. nov., a new taxon with
+            apothecial ascomata and a Chalara-like anamorph within the
+            Sclerococcales (Eurotiomycetes)
+  JOURNAL   Mycol. Prog. 18 (7), 895-905 (2019)
+  REMARK    DOI: 10.1007/s11557-019-01500-7
+REFERENCE   2  (bases 1 to 897)
+  AUTHORS   Olariaga,I., Teres,J., Martin,J., Prieto,M. and Baral,H.-O.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (03-APR-2019) Biology and Geology, Universidad Rey Juan
+            Carlos, Tulipan, Mostoles, Madrid 28933, Spain
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..897
+                     /organism="Dactylospora stygia"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="ARAN-Fungi 03395"
+                     /db_xref="taxon:2170746"
+                     /geo_loc_name="Spain: Basque Country, Gipuzkoa, Aia, Mindi
+                     erreka"
+                     /collection_date="12-Mar-2016"
+                     /collected_by="I. Olariaga"
+     rRNA            <1..>897
+                     /product="large subunit ribosomal RNA"
+ORIGIN      
+        1 cattcaataa gcggaggaaa agaaaccaac agggattgcc tcagtaacgg cgagtgaagc
+       61 ggcaacagct caaatttgaa atctgaccct cgggtccgag ttgtaatttg tagaggatgt
+      121 ttcgggtaag atccaggcct aagttccttg gaacaggacg tcatggaggg tgagaatccc
+      181 gtacgtggcc caggatcgca cccatgtgaa actccttcga cgagtcgagt tgtttgggaa
+      241 tgcagctcaa aatgggtggt aaatttcatc taaagctaaa tattggccag agaccgatag
+      301 cgcacaagta gagtgatcga aagatgaaaa gcactttgaa aagagagtta aaaagtatgt
+      361 gaaattgttg aaagggaagc gcttgccgcc agacttgtgg atggggttca gccgtcgttc
+      421 tcgtcggtgt atttccccat ttccaggcca gcatcggttt gggtggaagg ttaaaggctc
+      481 cgggaatgtg acttccctcg ggtcgtttta tagcccggag cagaatcctt cccacctgga
+      541 ccgaggaatg cgttcgctag gatgctggcg taatggttgc aagcgacccg tcttgaaaca
+      601 cggaccaagg agtctaacat ctatgcgagt attcgggtgt caaaccccta tgcgtaatga
+      661 aagtgaacgg aggtgggagc ctcggcgcac catcgaccga tcctgatgtc ttcggatgga
+      721 tttgagtaag agcatagctg ttgggacccg aaagatggtg aactatgcct gaatagggtg
+      781 aagccagagg aaactctggt ggaggctcgc agcggttctg acgtgcaaat cgatcgtcaa
+      841 atttgggtat aggggcgaaa gaccaatcga actatctggt agctggttcc tgtcgat
+//
+

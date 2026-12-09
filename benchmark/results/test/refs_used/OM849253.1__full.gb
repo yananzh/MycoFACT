@@ -1,0 +1,60 @@
+LOCUS       OM849253                 935 bp    DNA     linear   PLN 20-DEC-2022
+DEFINITION  Alternaria alternata isolate VO RNA polymerase II second largest
+            subunit gene, partial cds.
+ACCESSION   OM849253
+VERSION     OM849253.1
+KEYWORDS    .
+SOURCE      Alternaria alternata
+  ORGANISM  Alternaria alternata
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Dothideomycetes; Pleosporomycetidae; Pleosporales; Pleosporineae;
+            Pleosporaceae; Alternaria; Alternaria sect. Alternaria; Alternaria
+            alternata complex.
+REFERENCE   1  (bases 1 to 935)
+  AUTHORS   Yan,Y. and Sun,H.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (24-FEB-2022) Chinese Medicine Resources and Development
+            Laboratory, Heilongjiang University Of Chinese Medicine, No. 24,
+            Heping Road, Xiangfang District, Harbin City, Heilongjiang
+            Province, Har bin, Heilongjiang 150040, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..935
+                     /organism="Alternaria alternata"
+                     /mol_type="genomic DNA"
+                     /isolate="VO"
+                     /db_xref="taxon:5599"
+                     /geo_loc_name="China"
+     mRNA            <1..>935
+                     /product="RNA polymerase II second largest subunit"
+     CDS             <1..>935
+                     /codon_start=2
+                     /product="RNA polymerase II second largest subunit"
+                     /protein_id="WAQ80569.1"
+                     /translation="AGVSQVLNRYTYASTLSHLRRTNTPVGRDGKLAKPRQLHNSHWG
+                     LVCPAETPEGQACGLVKNLSLMCYVSVGSDASPIIDFMTQRNMQLLEEYDQNQNPDAT
+                     KVFVNGVWVGVHSNAQQLVTVVQELRRNGTLSYEMSLIRDIRDREFKIFTDAGRVMRP
+                     LFVVENDIRKPNRNHLIFTKEISNKLKQEQQETSTRQGWSQDEVESATYGWRGLIQDG
+                     VVEYLDAEEEETAMITFSPEDLEEWREMKLGLPAAERSTEGEHRLRRLKPLPDPRIHA
+                     YTHCEIHPAMILGICASIIPFPDHNQSPRNTYQSA"
+ORIGIN      
+        1 agccggtgtc tcccaggtgt tgaaccgata cacttacgcc tccacactgt cccatttgcg
+       61 tcgaacgaat acccctgttg gtcgtgatgg aaaactggcc aagccgcgac aactccacaa
+      121 ctctcattgg ggtcttgtct gccctgccga gactcctgaa ggacaggctt gtggtctggt
+      181 taagaacctg tctttgatgt gctatgttag tgtcggtagt gacgcttctc ccatcatcga
+      241 cttcatgaca caacgaaaca tgcaacttct agaagagtat gaccagaacc agaaccccga
+      301 tgccaccaag gtcttcgtca acggtgtctg ggttggtgtc cattccaacg ctcaacaact
+      361 tgtcacagtt gtgcaggagc tgcgacgaaa cggaactcta tcctatgaga tgagtctgat
+      421 tcgtgacatt cgtgaccgag agttcaagat cttcacagat gctggccgtg tcatgagacc
+      481 actgttcgtt gttgagaacg acattcggaa gccaaaccgc aaccacctca tcttcactaa
+      541 ggagatcagt aacaagctca agcaggagca acaagagaca agcacacgac agggttggag
+      601 ccaggatgag gtcgaatcag ctacctacgg ctggagaggt ctcattcaag acggtgttgt
+      661 ggagtaccta gacgctgaag aggaggagac cgccatgata acattctccc ctgaggatct
+      721 ggaggagtgg cgagagatga aattgggctt gccggcggcg gagcgatcca ccgagggtga
+      781 gcaccgtctc cgacgcctca agccactacc agacccccgc atccatgcct atactcattg
+      841 cgagattcat ccggctatga ttctcggtat ctgtgccagt atcattccct tccccgatca
+      901 caaccaatcg ccccgtaaca cttaccaatc tgcta
+//
+

@@ -1,0 +1,61 @@
+LOCUS       MT214606                 869 bp    DNA     linear   PLN 29-JUL-2020
+DEFINITION  Torula chromolaenae isolate MFLUCC 17-2078 large subunit ribosomal
+            RNA gene, partial sequence.
+ACCESSION   MT214606
+VERSION     MT214606.1
+KEYWORDS    .
+SOURCE      Torula chromolaenae
+  ORGANISM  Torula chromolaenae
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Dothideomycetes; Pleosporomycetidae; Pleosporales; Torulaceae;
+            Torula.
+REFERENCE   1  (bases 1 to 869)
+  AUTHORS   Phukhamsakda,C., McKenzie,E.H.C., Phillips,A.J.L., Gareth
+            Jones,E.B., Jayarama Bhat,D., Stadler,M., Bhunjun,C.S.,
+            Wanasinghe,D.N., Thongbai,B., Camporesi,E., Ertz,D.,
+            Jayawardena,R.S., Perera,R.H., Ekanayake,A.H., Tibpromma,S.,
+            Doilom,M., Xu,J. and Hyde,K.D.
+  TITLE     Microfungi associated with Clematis (Ranunculaceae) with an
+            integrated approach to delimiting species boundaries
+  JOURNAL   Fungal Divers. 102 (1), 1-203 (2020)
+  REMARK    DOI: 10.1007/s13225-020-00448-4
+REFERENCE   2  (bases 1 to 869)
+  AUTHORS   Phukhamsakda,C.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (17-MAR-2020) Mae Fah Luang university, Center of
+            Excellence in Fungal Research, 333 M.1 Tasud Subdistrict, Muang
+            District, Chaing Rai 57100, Thailand
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..869
+                     /organism="Torula chromolaenae"
+                     /mol_type="genomic DNA"
+                     /isolate="MFLUCC 17-2078"
+                     /host="Clematis fulvicoma"
+                     /specimen_voucher="MFLU 17-1486"
+                     /db_xref="taxon:1924419"
+                     /geo_loc_name="Thailand"
+                     /collected_by="C. Phukhamsakda"
+                     /identified_by="C. Phukhamsakda"
+     rRNA            <1..>869
+                     /product="large subunit ribosomal RNA"
+ORIGIN      
+        1 ataagcatat caataagcgg aggaaaagaa accaacaggg attgccccag taacggcgag
+       61 tgaagcggca acagctcaaa tttgaaatct ggcccctttg gggtccgagt tgtaatttgc
+      121 agagggagct tttggcgtcg gtcgtggtct aagttccttg gaacaggacg tcacagaggg
+      181 tgagaatccc gtacgtggcc gccggccttc gccttgtaaa gccccttcga cgagtcgagt
+      241 tgtttgggaa tgcagctcta aatgggaggt aaatttcttc taaagctaaa tacccgccag
+      301 agaccgatag cgcacaagta gagtgatcga aagatgaaaa gcactttgga aagagagtga
+      361 aaaagcacgt gaaattgttg aaagggaagc gcttgcagcc agacgtgccc gcggttgatc
+      421 atccaggctc cagcctggtg cactcctccg cgggcaggcc agcatcagtt cgggcggtcg
+      481 gataaaggcc tctatcacgt accacccctc ggggtggcct tataggggag gcgcaacacg
+      541 gccagcccgg actgaggttc cgcgcatctg ctaggatgct ggcgtaatgg cggcaagcgg
+      601 cccgtcttga aacacggacc aaggagtcta acatctatgc gagtgtttgg gtgtcaagcc
+      661 cgagcgcgca atgaaagtga acggaggtgg gaaccctcac gggtgcacca tcgaccgatc
+      721 ctgatgtctt cggatggatt tgagtaagag catagctgtt gggacccgaa agatggtgaa
+      781 ctatgcctga atagggtgaa gccagaggaa actctggtgg aggctcgcag cggttctgac
+      841 gtgcaaatcg atcgtcaaat ttgggcata
+//
+

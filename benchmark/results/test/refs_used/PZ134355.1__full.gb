@@ -1,0 +1,51 @@
+LOCUS       PZ134355                 570 bp    DNA     linear   PLN 28-MAR-2026
+DEFINITION  Aspergillus welwitschiae strain 12SA12 calmodulin (cmdA) gene,
+            partial cds.
+ACCESSION   PZ134355
+VERSION     PZ134355.1
+KEYWORDS    .
+SOURCE      Aspergillus welwitschiae
+  ORGANISM  Aspergillus welwitschiae
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Eurotiomycetes; Eurotiomycetidae; Eurotiales; Aspergillaceae;
+            Aspergillus; Aspergillus subgen. Circumdati.
+REFERENCE   1  (bases 1 to 570)
+  AUTHORS   Azuddin,N.F., Latiffah,Z. and Mohamad Nazarudin,A.S.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (10-MAR-2026) School of Biological Sciences, Universiti
+            Sains Malaysia, USM, Minden, Penang 11800, Malaysia
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..570
+                     /organism="Aspergillus welwitschiae"
+                     /mol_type="genomic DNA"
+                     /strain="12SA12"
+                     /isolation_source="turmeric powder"
+                     /db_xref="taxon:1341132"
+     gene            <1..>570
+                     /gene="cmdA"
+     mRNA            join(<1..27,118..133,251..376,444..>570)
+                     /gene="cmdA"
+                     /product="calmodulin"
+     CDS             join(<1..27,118..133,251..376,444..>570)
+                     /gene="cmdA"
+                     /codon_start=1
+                     /product="calmodulin"
+                     /protein_id="YDO64814.1"
+                     /translation="EYKEAFSLFDKDGDGQITTKELGTVMRSLGQNPSESELQDMINE
+                     VDADNNGTIDFPEFLTMMARKMKDTDSEEEIREAFKVFDRDNNGFISAAELRHV"
+ORIGIN      
+        1 gagtacaagg aggccttctc cctctttgtg agtgctccct gaatgaccct ccgatcatcc
+       61 tgatcgatga gctatcttta ccggagcata atgctaatgt gttttcggac ttaataggac
+      121 aaggatggcg atggtgggtg gaattctatc cccttcacat tttacctgta gcgctcgatc
+      181 cgaccgcggg atttcgacag catttctcag aattatttgg atcataatac taatttaatc
+      241 ggtgaatcag gccagatcac caccaaggag ctcggcactg tgatgcgctc ccttggccag
+      301 aacccctccg agtctgagct tcaggacatg atcaacgagg ttgacgctga caacaacgga
+      361 acgatcgact tccccggtat gtgttagatt tacgcctgta aggcggaaat gcgggctgga
+      421 ttgtgattga cttttgccgc cagaattcct taccatgatg gctcgtaaga tgaaggacac
+      481 cgactccgag gaggaaatcc gcgaggcttt caaggtcttt gaccgcgaca acaatggttt
+      541 tatctccgcc gcggagctgc gccacgtcat
+//
+

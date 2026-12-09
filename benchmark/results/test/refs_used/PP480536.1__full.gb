@@ -1,0 +1,66 @@
+LOCUS       PP480536                 748 bp    DNA     linear   PLN 23-DEC-2025
+DEFINITION  Armillaria bruneocystidia isolate QZ99028_2 actin gene, partial
+            cds.
+ACCESSION   PP480536
+VERSION     PP480536.1
+KEYWORDS    .
+SOURCE      Armillaria bruneocystidia
+  ORGANISM  Armillaria bruneocystidia
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Marasmiineae;
+            Physalacriaceae; Armillaria.
+REFERENCE   1  (bases 1 to 748)
+  AUTHORS   Qin,G.F., Qin,W.M., Wang,H.C., Zhao,J., Korhonen,K., Chen,J.,
+            Dai,Y.C. and Yuan,Y.
+  TITLE     Phylogeny and species diversity of Armillaria in China based on
+            morphological, mating test, and GCPSR criteria
+  JOURNAL   Mycology 16 (2), 777-811 (2024)
+   PUBMED   40415906
+REFERENCE   2  (bases 1 to 748)
+  AUTHORS   Qin,G.-F., Qin,W.-M., Zhao,J., Liu,J.-W., Korhonen,K., Dai,Y.-C.
+            and Yuan,Y.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (13-MAR-2024) Botanical Museum, Botanical Museum,
+            University of Helsinki, P.O. box 7, Helsinki FIN-00014, Finland
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..748
+                     /organism="Armillaria bruneocystidia"
+                     /mol_type="genomic DNA"
+                     /isolate="QZ99028_2"
+                     /db_xref="taxon:2597152"
+                     /geo_loc_name="China: Yunnan"
+                     /lat_lon="27.00 N 100.10 E"
+                     /collection_date="18-Jun-1999"
+                     /collected_by="K. Korhonen & Y.C. Dai"
+                     /PCR_primers="fwd_name: fact1421, fwd_seq:
+                     gatgaagcacaatctaagcgaggt, rev_name: ract2258, rev_seq:
+                     tcacgacggatatcaagatc"
+     mRNA            join(<1..578,632..>703)
+                     /product="actin"
+     CDS             join(<1..578,632..>703)
+                     /codon_start=1
+                     /product="actin"
+                     /protein_id="YCB58216.1"
+                     /translation="RGILTLKYPIEHGIVTNWDDMEKIWHHTFYNELRVAPEEHPVLL
+                     TEAPLNPKANREKMTQIMFETFNAPAFYVAIQAVLSLYASGRTTGIVLDSGDGVTHTV
+                     PIYEGFALPHAILRLDLAGRDLTEYLIKNLMERGYPFTTTAEREIVRDIKEKLCYVAL
+                     DFEQELQTAAQSSALEKSYELPDGQVITIGNERFRAPEALFQPAFLGLEAAGIHETT"
+ORIGIN      
+        1 cgaggtattc tgactttgaa ataccccatc gaacacggta ttgtcacgaa ctgggatgac
+       61 atggaaaaga tctggcatca caccttttac aacgagctgc gtgtcgcccc tgaggagcac
+      121 ccagtcctgt tgacggaggc acctcttaac ccgaaggcga acagggagaa gatgacccag
+      181 atcatgttcg agaccttcaa cgcccctgcc ttctacgttg ctatccaggc tgtcttgtct
+      241 ctatacgctt ccggtcgtac cactggtatc gtcttggatt ccggtgatgg tgttacacac
+      301 accgtgccca tttacgaagg tttcgctctt cctcacgcta tcctccgtct tgaccttgcc
+      361 ggtcgtgatt tgacggagta cttgatcaag aacttgatgg agcgtggata ccccttcacc
+      421 accacggccg agcgggaaat tgtccgggac atcaaggaga agctgtgcta tgtcgctctt
+      481 gacttcgaac aggagctgca gaccgctgca cagagcagtg ccctggagaa gtcttacgaa
+      541 ttgcccgatg gacaggtcat taccatcggt aacgaacggt gggttcatct tgcactgtta
+      601 cggtacacac ttaactgata ctttttggta ggttccgcgc tcctgaagcc ttgttccaac
+      661 cggcgttctt gggattggaa gcggctggta tccacgagac aacgtatgca ctacatcatc
+      721 gtcttattag tgttgtcgct catcgaca
+//
+

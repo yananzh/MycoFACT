@@ -1,0 +1,59 @@
+LOCUS       MW130299                 482 bp    DNA     linear   PLN 04-JAN-2022
+DEFINITION  Calocera cornea voucher CWU6922 translation elongation factor
+            1-alpha (tef1) gene, partial cds.
+ACCESSION   MW130299
+VERSION     MW130299.1
+KEYWORDS    .
+SOURCE      Calocera cornea
+  ORGANISM  Calocera cornea
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Dacrymycetes; Dacrymycetales; Dacrymycetaceae; Calocera.
+REFERENCE   1  (bases 1 to 482)
+  AUTHORS   Savchenko,A., Zamora,J.C., Shirouzu,T., Spirin,V., Malysheva,V.,
+            Koljalg,U. and Miettinen,O.
+  TITLE     Revision of Cerinomyces (Dacrymycetes, Basidiomycota) with notes on
+            morphologically and historically related taxa
+  JOURNAL   Stud Mycol 99, 100117 (2021)
+   PUBMED   34934464
+REFERENCE   2  (bases 1 to 482)
+  AUTHORS   Savchenko,A., Zamora,J.C. and Koljalg,U.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (16-OCT-2020) Institute of Ecology and Earth Sciences,
+            University of Tartu, Ravila 14a, Tartu 50411, Estonia
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..482
+                     /organism="Calocera cornea"
+                     /mol_type="genomic DNA"
+                     /specimen_voucher="CWU6922"
+                     /db_xref="taxon:29889"
+                     /geo_loc_name="Ukraine"
+                     /note="personal sequence id: Savchenko SS1333"
+     gene            <1..>482
+                     /gene="tef1"
+     mRNA            <1..>482
+                     /gene="tef1"
+                     /product="translation elongation factor 1-alpha"
+     CDS             <1..>482
+                     /gene="tef1"
+                     /codon_start=1
+                     /product="translation elongation factor 1-alpha"
+                     /protein_id="UHU33989.1"
+                     /translation="RDFIKNMITGTSQADCAILIIAAGTGEFEAGISKDGQTREHALL
+                     AFTLGVRQLIVAVNKMDTTKWSESRFEEIIKETSTFIKKVGYNPKSVAFVPISGWHGD
+                     NMLEESTNMPWFKGWTKETKAGVVKGKTLLDAIDAIEPPSRPSDKPLRLPLQDVYKIG
+                     G"
+ORIGIN      
+        1 cgtgatttya tcaagaacat gatcaccggc acctcccagg ccgattgcgc tatcctcaty
+       61 atcgctgccg gtactggtga gttcgaggct ggtatctcca aggatggcca gacccgcgag
+      121 cacgccctcc tcgccttcac cctcggtgtc cgtcagctta tygtcgccgt caacaagatg
+      181 gacaccacca agtggtctga gagccgcttc gaggaaatca tcaaggagac gtccaccttc
+      241 atcaagaagg tcggctacaa ccccaagtct gttgccttcg tccccatctc cggctggcac
+      301 ggtgacaaca tgctcgagga gtccaccaac atgccgtggt tcaagggctg gaccaaggag
+      361 accaaggctg gtgtcgtcaa gggcaagacc ctcctcgatg ctatcgatgc cattgagccc
+      421 ccatcccgtc cctccgacaa gcccctccgt ctccccctcc aggatgtgta caagatcggt
+      481 gg
+//
+

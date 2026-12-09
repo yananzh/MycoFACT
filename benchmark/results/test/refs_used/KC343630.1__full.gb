@@ -1,0 +1,60 @@
+LOCUS       KC343630                 477 bp    DNA     linear   PLN 05-JAN-2015
+DEFINITION  Diaporthe cf. nobilis RG-2013 strain CBS 113470 histone H3 gene,
+            partial cds.
+ACCESSION   KC343630
+VERSION     KC343630.1
+KEYWORDS    .
+SOURCE      Diaporthe cf. nobilis RG-2013
+  ORGANISM  Diaporthe cf. nobilis RG-2013
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Sordariomycetidae; Diaporthales; Diaporthaceae;
+            Diaporthe; Diaporthe eres species complex.
+REFERENCE   1  (bases 1 to 477)
+  AUTHORS   Gomes,R.R., Glienke,C., Videira,S.I., Lombard,L., Groenewald,J.Z.
+            and Crous,P.W.
+  TITLE     Diaporthe: a genus of endophytic, saprobic and plant pathogenic
+            fungi
+  JOURNAL   Persoonia 31, 1-41 (2013)
+   PUBMED   24761033
+REFERENCE   2  (bases 1 to 477)
+  AUTHORS   Gomes,R.R., Glienke,C., Videira,S.I.R., Lombard,L., Groenewald,J.Z.
+            and Crous,P.W.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (18-DEC-2012) Evolutionary Phytopatology, CBS-KNAW Fungal
+            Biodiversity Centre, Uppsalalaan 8, Utrecht, UT 3584 CT,
+            Netherlands
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..477
+                     /organism="Diaporthe cf. nobilis RG-2013"
+                     /mol_type="genomic DNA"
+                     /strain="CBS 113470"
+                     /isolation_source="chestnuts collected in grocery store"
+                     /host="Castanea sativa"
+                     /culture_collection="CBS:113470"
+                     /db_xref="taxon:1303588"
+                     /geo_loc_name="South Korea"
+                     /collected_by="K.A. Seifert"
+                     /note="DAOM:226800"
+     mRNA            join(<1..169,237..389,466..>477)
+                     /product="histone H3"
+     CDS             join(<1..169,237..389,466..>477)
+                     /codon_start=2
+                     /product="histone H3"
+                     /protein_id="AGH88046.1"
+                     /translation="APRKQLASKAARKSAPSTGGVKKPHRYKPGTVALREIRRYQKST
+                     ELLIRKLPFQRLVREIAQDFKSDLRFQSSAIGALQESVESYLVSLFEDTNLCAIHAKR
+                     VTIQSKDIQ"
+ORIGIN      
+        1 ggctccccgc aagcagctcg cctccaaggc cgctcgcaag tccgcgccct ccaccggagg
+       61 tgtcaagaag cctcaccgct acaagcctgg taccgtcgct ctgcgtgaga tccgtcgcta
+      121 ccagaagagc accgagctgc tgatccgcaa gctccccttc cagcgtctgg tatgttgcac
+      181 ccctcgcaat gcccaccacg ccgcaccctg ctgaccatca tcgcctcctc caataggtcc
+      241 gtgagatcgc ccaggacttc aagtccgacc tccgcttcca gtcttccgcc atcggtgccc
+      301 tgcaggagtc ggtcgagtct tacctcgtct ccctcttcga ggacaccaac ctgtgcgcca
+      361 tccacgccaa gcgtgtcacc atccagtcgg tacgttgcac accccatggc cccatgcacg
+      421 cgacgcgcgc gacgcgtctt gggacacacg ctaacaaccg cacagaagga catccag
+//
+

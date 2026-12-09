@@ -1,0 +1,57 @@
+LOCUS       JX462278                 434 bp    DNA     linear   PLN 11-SEP-2015
+DEFINITION  Lasiodiplodia theobromae strain TJXHS1S1 beta-tubulin (BT) gene,
+            partial cds.
+ACCESSION   JX462278
+VERSION     JX462278.1
+KEYWORDS    .
+SOURCE      Lasiodiplodia theobromae
+  ORGANISM  Lasiodiplodia theobromae
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Dothideomycetes; Dothideomycetes incertae sedis; Botryosphaeriales;
+            Botryosphaeriaceae; Lasiodiplodia.
+REFERENCE   1  (bases 1 to 434)
+  AUTHORS   Li,X., Yan,J., Zhang,W. and Xie,Y.
+  TITLE     Characterization and pathogenicity of fungal pathogens associated
+            with grapevine Botryosphaeria dieback in China
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 434)
+  AUTHORS   Li,X., Yan,J., Zhang,W. and Xie,Y.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (18-JUL-2012) Lab. of Plant Disease Management, Institute
+            of Plant and Environment Protection, No. 9 of Shuguanghuayuan
+            Zhonglu, Haidian Dist., Beijing 100097, China
+REFERENCE   3  (bases 1 to 434)
+  AUTHORS   Li,X., Yan,J., Zhang,W. and Xie,Y.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (11-SEP-2015) Lab. of Plant Disease Management, Institute
+            of Plant and Environment Protection, No. 9 of Shuguanghuayuan
+            Zhonglu, Haidian Dist., Beijing 100097, China
+  REMARK    Amino acid sequence updated by database staff
+FEATURES             Location/Qualifiers
+     source          1..434
+                     /organism="Lasiodiplodia theobromae"
+                     /mol_type="genomic DNA"
+                     /strain="TJXHS1S1"
+                     /host="grapevine"
+                     /db_xref="taxon:45133"
+                     /geo_loc_name="China"
+     gene            <1..>434
+                     /gene="BT"
+     CDS             join(<1..2,57..98,149..203,264..>434)
+                     /gene="BT"
+                     /codon_start=1
+                     /product="beta-tubulin"
+                     /protein_id="AGG69597.2"
+                     /translation="WQTISGEHGLDGSGVYNGTSDLQLERMNVYFNEASNNKYVPRAV
+                     LVDLEPGTMDAVRAGPFGQLFRPDNFVFGQSGAGNNWAKGHYTEGK"
+ORIGIN      
+        1 tggtctgttg caacctcctg ctcctgcgcc ccccgctgac ggaagcgaca ccataggcag
+       61 accatctccg gcgagcacgg cctggatggc tccggtgtgt aagtgtgcgc cttctccgcc
+      121 gcgcatggca atcgctgacc tgtagcagct acaatggcac ttcggacctc caactggagc
+      181 gcatgaacgt ctacttcaac gaggtactct ctccataatt agacaaacac gtaaagtatg
+      241 gcaatcttct gaacgcgcag caggcgtcca acaacaagta cgttcctcgt gctgtcctcg
+      301 tcgacctcga gcccggcacc atggatgccg tccgcgccgg ccccttcggc cagctcttcc
+      361 gccccgacaa cttcgtcttc ggccagtctg gtgccggtaa caactgggcc aagggtcact
+      421 acactgaggg taaa
+//
+

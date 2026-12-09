@@ -1,0 +1,55 @@
+LOCUS       PZ869384                 501 bp    DNA     linear   PLN 26-SEP-2026
+DEFINITION  Diaporthe longicolla isolate Dia_64_2025_1 histone H3 gene, partial
+            cds.
+ACCESSION   PZ869384
+VERSION     PZ869384.1
+KEYWORDS    .
+SOURCE      Diaporthe longicolla
+  ORGANISM  Diaporthe longicolla
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Sordariomycetidae; Diaporthales; Diaporthaceae;
+            Diaporthe.
+REFERENCE   1  (bases 1 to 501)
+  AUTHORS   Nieto-Lopez,E.H., Brehm-Stecher,B.P. and Mueller,D.S.
+  TITLE     Diaporthe longicolla causes leaf spot on soybean in Iowa
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 501)
+  AUTHORS   Nieto-Lopez,E.H., Brehm-Stecher,B.P. and Mueller,D.S.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (21-AUG-2026) PPEM, Iowa State University, Bldg 2213
+            Pammel Drive, Ames, IA 50011, USA
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..501
+                     /organism="Diaporthe longicolla"
+                     /mol_type="genomic DNA"
+                     /isolate="Dia_64_2025_1"
+                     /host="soybean Glycine max"
+                     /db_xref="taxon:54899"
+                     /geo_loc_name="USA: Iowa, Davis County"
+                     /collection_date="Sep-2025"
+                     /collected_by="Daren S. Mueller, Jose Gonzalez-Acuna, and
+                     Edgar H. Nieto-Lopez"
+     mRNA            join(<1..180,256..408,487..>501)
+                     /product="histone H3"
+     CDS             join(<1..180,256..408,487..>501)
+                     /codon_start=1
+                     /product="histone H3"
+                     /protein_id="YGX21074.1"
+                     /translation="TGGKAPRKQLASKAARKSAPSTGGVKKPHRYKPGTVALREIRRY
+                     QKSTELLIRKLPFQRLVREIAQDFKSDLRFQSSAIGALQESVESYLVSLFEDTNLCAI
+                     HAKRVTIQSKDIQL"
+ORIGIN      
+        1 actggtggca aggctccccg caagcagctc gcctccaagg ctgcccgcaa gtccgcgccc
+       61 tccaccggag gtgtcaagaa gcctcaccgc tacaagcctg gtaccgtcgc tctgcgtgag
+      121 atccgtcgct accagaagag caccgagctg ctgatccgca agctcccctt ccagcgtctg
+      181 gtatgtctgc acctcaccaa tcaatcctca tcctagtgca ccccgcatga ctgtcgctcg
+      241 cgccttgctc tccaggtccg tgagatcgcc caggacttca agtccgacct gcgcttccag
+      301 tcttccgcca tcggtgccct gcaggagtcc gtcgagtctt acctcgtctc cctctttgag
+      361 gacaccaacc tgtgcgccat ccacgccaag cgtgtcacca tccagtcggt acgtcacact
+      421 ctcctgaccc acacgcgcca cgcgcattgc gccttgggac acacacacac actaacaacc
+      481 gcgcagaagg acatccagct c
+//
+

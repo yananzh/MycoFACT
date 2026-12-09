@@ -1,0 +1,62 @@
+LOCUS       MK967780                 582 bp    DNA     linear   PLN 31-DEC-2020
+DEFINITION  Stemphylium simmonsii culture WAC:3059 glyceraldehyde-3-phosphate
+            dehydrogenase (GAPDH) gene, partial cds.
+ACCESSION   MK967780
+VERSION     MK967780.1
+KEYWORDS    .
+SOURCE      Stemphylium simmonsii
+  ORGANISM  Stemphylium simmonsii
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Dothideomycetes; Pleosporomycetidae; Pleosporales; Pleosporineae;
+            Pleosporaceae; Stemphylium.
+REFERENCE   1  (bases 1 to 582)
+  AUTHORS   Vaghefi,N., Thompson,S.M., Kimber,R.B.E., Thomas,G.J., Kant,P.,
+            Barbetti,M. and van Leur,J.
+  TITLE     Multi-locus phylogeny and pathogenicity of Stemphylium spp.
+            associated with legumes in Australia
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 582)
+  AUTHORS   Vaghefi,N.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (23-MAY-2019) Plant Pathology and Plant Microbe Biology,
+            Cornell University, Rm 133A, 630 W North Street, Geneva, NY 14456,
+            USA
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..582
+                     /organism="Stemphylium simmonsii"
+                     /mol_type="genomic DNA"
+                     /host="Trifolium subterraneum"
+                     /culture_collection="WAC:3059"
+                     /db_xref="taxon:2017778"
+                     /geo_loc_name="Australia"
+                     /collection_date="1981"
+                     /collected_by="M. Barbetti"
+     gene            <1..>582
+                     /gene="GAPDH"
+     mRNA            join(<1..22,79..142,258..>582)
+                     /gene="GAPDH"
+                     /product="glyceraldehyde-3-phosphate dehydrogenase"
+     CDS             join(<1..22,79..142,258..>582)
+                     /gene="GAPDH"
+                     /codon_start=3
+                     /product="glyceraldehyde-3-phosphate dehydrogenase"
+                     /protein_id="QGZ98684.1"
+                     /translation="RIVFRNAVEHNDVDIVAVNDPFIEPHYAAYMLKYDSTHGQFKGE
+                     IKVDGNNLTVNGKTIRFHMEKDPANIPWSETGAYYVVESTGVFTTTEKAKAHLKGGAK
+                     KVVISAPSADAPMFVMGVNHETYKSDIEVLSNAS"
+ORIGIN      
+        1 gccgtatcgt cttccgtaat gcgtaagttt gattgaaccc gtcgattctg ccatatcata
+       61 gctgaccgcg tctcacaggg tcgagcacaa cgacgtcgac attgtcgccg taaacgaccc
+      121 cttcatcgag ccccactacg ccgtaagtat ccctggatac aaaacaatct ttcctggcag
+      181 tccgccacgc gtttcttctg atcgctgcga tgggaagtca tttgttgctg gtggatcaca
+      241 ggctaacgtc tctgtaggcg tacatgctca agtatgacag cacacatggc cagttcaagg
+      301 gtgagatcaa ggtcgacggc aacaacctga ccgtcaacgg caagaccatc cgcttccaca
+      361 tggagaagga ccccgccaac atcccatgga gcgagaccgg cgcctactac gtcgtcgagt
+      421 ccactggtgt cttcaccacc accgagaagg ccaaggctca cttgaagggt ggagccaaga
+      481 aggttgtcat ctctgctccc tccgctgacg cccccatgtt cgtcatgggt gtcaaccacg
+      541 agacatacaa gtccgacatc gaggttctct ccaacgcctc tt
+//
+

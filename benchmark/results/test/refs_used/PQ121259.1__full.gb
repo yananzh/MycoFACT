@@ -1,0 +1,74 @@
+LOCUS       PQ121259                 813 bp    DNA     linear   PLN 28-AUG-2026
+DEFINITION  Lactarius mundus voucher XHW9048 glyceraldehyde 3-phosphate
+            dehydrogenase (gpd) gene, partial cds.
+ACCESSION   PQ121259
+VERSION     PQ121259.1
+KEYWORDS    .
+SOURCE      Lactarius mundus
+  ORGANISM  Lactarius mundus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Russulales; Russulaceae; Lactarius.
+REFERENCE   1  (bases 1 to 813)
+  AUTHORS   Wang,X.-H., Cai,Q., Yu,F.-M., Yang,Z.-L., Zhou,S.-Y., Wang,Z.-R.,
+            Cui,Y.-Y., Wang,Y., Zhang,P., Cao,S.-Q., Zhu,X.-T., Lei,L.,
+            Lu,J.-R., Li,J.-N., Wang,G.-S., Jia,L.-K., Mu,L.-H., Li,G.-M.,
+            Li,M.-X., Yang,B.-Q., Feng,W.-C., Liu,Z.-W., Li,C.-J.-Y., Xu,R.-J.,
+            Bao,S.-X., Li,T.-S., Jia,P.-S., Wu,D.-M., Gao,N., Hyde,K.D., Wu,G.
+            and Zhao,Q.
+  TITLE     New and notable taxa of Basidiomycota on the Qinghai-Xizang Plateau
+            and its surrounding areas
+  JOURNAL   Fungal Divers 133 (1), 235-437 (2025)
+  REMARK    DOI: 10.1007/s13225-025-00558-x
+REFERENCE   2  (bases 1 to 813)
+  AUTHORS   Wang,X.-H.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (01-AUG-2024) CAS Key Laboratory for Plant Diversity and
+            Biogeography of East Asia, Kunming Institute of Botany, Chinese
+            Academy of Sciences, Lanhei Road 132, Kunming, Yunnan 650201, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..813
+                     /organism="Lactarius mundus"
+                     /mol_type="genomic DNA"
+                     /isolate="w5053"
+                     /specimen_voucher="XHW9048"
+                     /db_xref="taxon:3855426"
+                     /tissue_type="basidiocarp"
+                     /geo_loc_name="China: Yunnan Prov., Shangri-la, Sanba
+                     Town, Baishuitai"
+                     /collection_date="27-Sep-2020"
+                     /collected_by="Xiang-Hua Wang & Li-Rong Liu"
+                     /note="KUN-HKAS 118643"
+     gene            <1..>813
+                     /gene="gpd"
+     mRNA            join(<1..157,212..329,382..629,682..>813)
+                     /gene="gpd"
+                     /product="glyceraldehyde 3-phosphate dehydrogenase"
+     CDS             join(<1..157,212..329,382..629,682..>813)
+                     /gene="gpd"
+                     /codon_start=3
+                     /product="glyceraldehyde 3-phosphate dehydrogenase"
+                     /protein_id="YAD78483.1"
+                     /translation="FKGTIEAKDGKLIINGQPITVFQERDPANIQWGSVGADYVVESS
+                     GVFTTVEKASAHLKGGAKKVIISAPSADAPMFVVGVNLDAYDPKYTVISNASCTTNCL
+                     APLAKVINDKFGIVEGLMSTIHATTATQKTVDGPSNKDWRGGRAVNGNIIPSSTGAAK
+                     AVGKVIPSLNGKLTGLAFRVPTNDVSVVDLVVRLEKAATYDEIKHAVKEAADGPLKG"
+ORIGIN      
+        1 gcttcaaggg tacaatcgag gccaaggacg gcaagctcat cattaacggt caacccatca
+       61 ccgtcttcca ggagcgtgat cccgccaaca tccagtgggg ttctgtcggc gccgattacg
+      121 tcgtcgagtc atctggtgtt ttcaccacgg ttgaaaagtg agtactcacg aggcctgtcc
+      181 gcgaaacacg ctgaagagac ttcttcatca gagcatcggc ccacttgaag ggtggtgcca
+      241 agaaggttat catctccgcg ccatcggcag atgcccctat gttcgtcgtt ggcgttaacc
+      301 ttgacgcgta cgaccccaag tacactgtgg taagtatgtt tcgaatgcat acatgcgagt
+      361 ctcacgttat cgcttgttta gatctccaat gcatcctgca cgaccaactg cttggcgcct
+      421 cttgcaaagg ttattaacga caagtttggc atcgttgagg gcttgatgag cacaatccac
+      481 gctacgactg ccacacaaaa gaccgttgat ggtccctcga acaaggactg gcgtggtgga
+      541 cgtgccgtca acggcaacat tatcccttcc tcaaccggtg ctgctaaggc cgttggcaag
+      601 gtcattccct ccttgaatgg caaactcacg tacgcartcr attatccctc ttggtctttg
+      661 tcggctaaaa ttctgyggta gtggtcttgc cttccgtgtg ccgacgaacg atgtttcrgt
+      721 tgttgatctc gtagtgcgcc tcgagaaagc agccacgtat gaygagatca agcacgccgt
+      781 caaggaggcc gccgatggcc ctctcaaggg cat
+//
+

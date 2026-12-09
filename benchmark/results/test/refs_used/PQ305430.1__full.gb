@@ -1,0 +1,65 @@
+LOCUS       PQ305430                 668 bp    DNA     linear   PLN 09-MAR-2025
+DEFINITION  Leucoagaricus subcandidus isolate ZRL20236826 second largest RNA
+            polymerase subunit (rpb2) gene, partial cds.
+ACCESSION   PQ305430
+VERSION     PQ305430.1
+KEYWORDS    .
+SOURCE      Leucoagaricus subcandidus
+  ORGANISM  Leucoagaricus subcandidus
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Leucoagaricus.
+REFERENCE   1  (bases 1 to 668)
+  AUTHORS   Li,J.-X., Cao,B., He,M.-Q., Zhu,X.-Y., Liu,D.-M. and Zhao,R.-L.
+  TITLE     Ten new species of Leucoagaricus and Leucocoprinus from Beijing:
+            Revealing rich diversity in temperate regions
+  JOURNAL   Mycology, 1-31 (2025)
+  REMARK    DOI: 10.1080/21501203.2025.2457330
+REFERENCE   2  (bases 1 to 668)
+  AUTHORS   Li,J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (04-SEP-2024) Chinese Academy of Sciences, State Key
+            Laboratory of Mycology, Institute of Microbiology, 13, Beijing
+            100020, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..668
+                     /organism="Leucoagaricus subcandidus"
+                     /mol_type="genomic DNA"
+                     /isolate="ZRL20236826"
+                     /specimen_voucher="HMAS287823"
+                     /type_material="holotype of Leucoagaricus subcandidus"
+                     /db_xref="taxon:3152195"
+                     /geo_loc_name="China"
+     gene            <1..>663
+                     /gene="rpb2"
+     mRNA            <1..>663
+                     /gene="rpb2"
+                     /product="second largest RNA polymerase subunit"
+     CDS             <1..>663
+                     /gene="rpb2"
+                     /codon_start=1
+                     /product="second largest RNA polymerase subunit"
+                     /protein_id="XPK60974.1"
+                     /translation="LVKNLALMACISVGSYSAPVIEFLEEWGLESLEENAHSTSPCTK
+                     VFVNGVWMGVHRDPANLVKTIKKLRRKDDISPEVSVVRDIREKELRIYTDAGRVCRPL
+                     FIVENQQLLLQKKHIRWLNNSFDEEGNEYKWEQMIKGGIIELLDAEEEETVMISMTPE
+                     DLENSRLQAAGVDPHANDGEFDPAARLKAGTHAHTWTHCEIHPSMILGICASIIPFPD
+                     HNQ"
+ORIGIN      
+        1 cttgtcaaga acttggcact catggcttgc atatccgttg gttcatactc tgccccggtc
+       61 atcgagttct tagaggagtg gggtctcgaa tcgcttgaag agaatgcgca ctccacatca
+      121 ccgtgcacca aggtttttgt caatggtgtt tggatgggtg tccaccgtga ccccgctaat
+      181 cttgtcaaga caattaagaa gctgagacga aaggacgata ttagtccaga agtttcagtt
+      241 gttcgcgata tccgagaaaa agaacttagg atatataccg acgcgggccg cgtttgtcga
+      301 ccactcttca tcgtcgaaaa ccagcagttg cttcttcaga agaagcatat ccgttggttg
+      361 aacaacagct ttgatgagga agggaacgag tacaaatggg agcagatgat caagggcggg
+      421 ataattgagt tgttggacgc tgaagaagag gagactgtca tgatctccat gactcctgaa
+      481 gatttggaga actcacggct gcaagctgct ggtgttgatc cacatgcaaa tgatggagag
+      541 tttgatcctg cagcacgtct gaaggccggg actcatgccc acacctggac gcattgcgaa
+      601 attcacccta gcatgattct cggcatttgc gcaagcatca ttcctttccc ggatcataat
+      661 caagtgag
+//
+

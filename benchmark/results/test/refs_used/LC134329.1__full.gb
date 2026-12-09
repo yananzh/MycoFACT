@@ -1,0 +1,68 @@
+LOCUS       LC134329                 929 bp    DNA     linear   PLN 03-SEP-2016
+DEFINITION  Alternaria tenuissima RPB2 gene for RNA polymerase II second
+            largest subunit, partial cds, isolate: 15-245.
+ACCESSION   LC134329
+VERSION     LC134329.1
+KEYWORDS    .
+SOURCE      Alternaria tenuissima
+  ORGANISM  Alternaria tenuissima
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Dothideomycetes; Pleosporomycetidae; Pleosporales; Pleosporineae;
+            Pleosporaceae; Alternaria; Alternaria sect. Alternaria; Alternaria
+            alternata complex.
+REFERENCE   1
+  AUTHORS   Wee,J.I., Back,C.G., Park,M.J., Han,K.S., Park,J.H., You,Y.H. and
+            Chang,T.H.
+  TITLE     Occurrence of brown leaf spot caused by Alternaria spp. on black
+            chokeberry
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 929)
+  AUTHORS   Wee,J.I., Back,C.G., Park,M.J., Han,K.S., Park,J.H., You,Y.H. and
+            Chang,T.H.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (18-MAR-2016) Contact:Jung In Wee National Institute of
+            Horticultural & Herbal Science, Horticultural and Herbal Crop
+            Environment Division; 100, Nongsaengmyeong-ro, Wanju-gun,
+            Jeollabuk-do 55365, Korea
+FEATURES             Location/Qualifiers
+     source          1..929
+                     /organism="Alternaria tenuissima"
+                     /mol_type="genomic DNA"
+                     /isolate="15-245"
+                     /isolation_source="leaf"
+                     /host="Aronia melanocarpa"
+                     /db_xref="taxon:119927"
+                     /geo_loc_name="South Korea"
+                     /collection_date="2015-07-01"
+     gene            <1..>929
+                     /gene="RPB2"
+     CDS             <1..>929
+                     /gene="RPB2"
+                     /codon_start=3
+                     /product="RNA polymerase II second largest subunit"
+                     /protein_id="BAV57297.1"
+                     /translation="CDRYTYASTLSHLRRTNTPVGRDGKLAKPRQLHNSHWGLVCPAE
+                     TPEGQACGLVKNLSLMCYVSVGSDASPIIDFMTQRNMQLLEEYDQNQNPDATKVFVNG
+                     VWVGVHSNAQQLVTVVQELRRNGTLSYEMSLIRDIRDREFKIFTDAGRVMRPLFVVEN
+                     DIRKPNRNHLIFTKEISNKLKQEQQETSTRQGWSQDEVESATYGWRGLIQDGVVEYLD
+                     AEEEETAMITFSPEDLEEWREMKLGLPAAERSTEGEHRLRRLKPLPDPRIHAYTHCEI
+                     HPAMILGICASIIPFPDHNQSPRNTYQSAMGTK"
+ORIGIN      
+        1 agtgtgaccg atacacttac gcctccacac tgtcccattt gcgtcgaacg aatacccctg
+       61 ttggtcgtga tggaaagctg gccaagccgc gacaactcca caactctcat tggggtcttg
+      121 tctgccctgc cgagactcct gaaggacagg cttgtggtct ggttaagaac ctgtctttga
+      181 tgtgctatgt tagtgtcggt agtgacgctt ctcccatcat cgacttcatg acacaacgaa
+      241 acatgcaact tctagaagag tatgatcaga accagaaccc cgatgccacc aaggtcttcg
+      301 tcaacggtgt ctgggttggt gtccattcca acgctcaaca acttgtcaca gttgtgcagg
+      361 agctgcgacg aaacggaact ctatcctatg agatgagtct gattcgtgac attcgtgacc
+      421 gagagttcaa gatcttcaca gatgctggcc gtgtcatgag accactgttc gttgttgaga
+      481 acgacattcg gaagccaaac cgcaaccacc tcatcttcac caaggagatc agtaacaagc
+      541 tcaagcagga gcaacaagag acaagcacac gacagggttg gagccaggat gaggtcgaat
+      601 cagctaccta cggctggaga ggtctcattc aagacggtgt tgtggagtac cttgacgctg
+      661 aagaggagga gaccgccatg ataacgttct cccctgagga tctggaggag tggcgagaga
+      721 tgaaattggg cttgccggcg gcggagcgat ccaccgaggg tgagcaccgt ctccgacgcc
+      781 tcaagccact accagacccc cgcatccatg cctatactca ttgcgagatt catccggcta
+      841 tgattctcgg tatctgtgcc agtatcattc ccttccccga tcacaaccaa tcgccccgta
+      901 acacttacca atctgctatg ggcacaaaa
+//
+

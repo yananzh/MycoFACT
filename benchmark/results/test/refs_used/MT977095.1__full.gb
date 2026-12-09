@@ -1,0 +1,76 @@
+LOCUS       MT977095                1165 bp    DNA     linear   PLN 23-NOV-2026
+DEFINITION  Limacella sp. voucher MEL 2381120 translation elongation factor 1
+            alpha (tef1) gene, partial cds.
+ACCESSION   MT977095
+VERSION     MT977095.1
+KEYWORDS    .
+SOURCE      Limacella sp.
+  ORGANISM  Limacella sp.
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Pluteineae;
+            Amanitaceae; Limacella.
+REFERENCE   1  (bases 1 to 1165)
+  AUTHORS   Cooper,J.A.
+  TITLE     Saproamanita galerumgandalfi (Agaricales, Amanitaceae): a
+            distinctive new species from New Zealand
+  JOURNAL   Unpublished
+REFERENCE   2  (bases 1 to 1165)
+  AUTHORS   Cooper,J.A.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (07-SEP-2020) Systematics, Landcare Research, Gerald
+            Street, Lincoln, Canterbury 7640, New Zealand
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..1165
+                     /organism="Limacella sp."
+                     /mol_type="genomic DNA"
+                     /isolate="MEL2381120"
+                     /isolation_source="soil"
+                     /specimen_voucher="MEL 2381120"
+                     /db_xref="taxon:2507552"
+                     /geo_loc_name="Australia"
+                     /lat_lon="42.950 S 147.200 E"
+                     /collection_date="27-Apr-2014"
+                     /collected_by="G. Gates"
+     gene            <1..>1165
+                     /gene="tef1"
+     mRNA            join(<1..159,211..347,399..716,780..>1071)
+                     /gene="tef1"
+                     /product="translation elongation factor 1 alpha"
+     CDS             join(<1..159,211..347,399..716,780..>1071)
+                     /gene="tef1"
+                     /note="tef1-alpha"
+                     /codon_start=1
+                     /product="translation elongation factor 1 alpha"
+                     /protein_id="QTC86069.1"
+                     /translation="SQADCAILIIAGGTGEFEAGISKDGQTREHALLAFTLGVRQLIV
+                     AVNKMDTTKGKQGRFNEIVKETSTSIKKVGYNPKSVAFVPIFGWHGDNLLEESPNMTW
+                     YKGWTKETKAGVSKGKTLLDAIDAIEPPVRPSDKPLRLPLQDVYKIGGIGTVPVGRVE
+                     TGTIKAGMVVTFAPTNVTTEVKSVEMHHEQLEAGQPGDNVGFNVKNVSVKDIRRGNVA
+                     SDSKNDPAKEAASFNAQVIVLNHPGQIGAGYAPVLDCHTAHIACKFAELIEKIDRRTG
+                     KSLEDSPKFVKSGDAAIVKLVPSKPM"
+ORIGIN      
+        1 tctcaggctg attgtgccat ccttattatt gctggtggta ctggtgaatt cgaagctggt
+       61 atctccaagg atggccagac tcgtgaacat gctcttcttg ctttcaccct tggtgtcagg
+      121 caactcatcg ttgctgtcaa caagatggac actaccaagg tttgtttatc ttttggttaa
+      181 aagagtgatc gtttttaaaa aatttcctag gggaagcagg gccgattcaa cgaaattgtc
+      241 aaggaaactt ctacttccat aaaaaaggtg ggttataacc ccaaatccgt tgcctttgtt
+      301 cccatttttg gatggcacgg ggacaacctg ttggaagaat ctcctaagta tgggaattgt
+      361 catccttgtt ggggtaatac cttctgatta tctcttagta tgacatggta caaaggctgg
+      421 acgaaggaaa ccaaagctgg tgtttccaaa ggaaaaacgt tgctggatgc tatcgacgca
+      481 attgaacctc cagtccgtcc ttctgacaag ccccttcgtt tacctcttca agatgtttac
+      541 aagattggtg gtattggaac tgttcctgtc ggtcgtgttg agactggtac tattaaggct
+      601 ggaatggtcg ttacatttgc tcctacaaat gtaactactg aagtcaagtc agttgaaatg
+      661 caccatgaac aacttgaagc tggtcaacct ggtgacaacg tcggattcaa cgtcaagtag
+      721 gttttttgtt attatcctgg cgtatatctg agttgatctt tttttttcct ttaatttagg
+      781 aacgtgtcgg ttaaagatat tcgccgtgga aatgttgcgt ctgactccaa gaacgatcct
+      841 gccaaggaag ctgcttcatt caatgctcag gtcattgttt tgaatcaccc cggtcaaatt
+      901 ggtgctggtt atgcacctgt tttagattgc cacactgctc acattgcctg caaattcgct
+      961 gaactcattg aaaaaattga tcgtcggacg ggtaaatccc ttgaggactc acccaagttt
+     1021 gtcaaatctg gtgatgctgc tatcgtcaaa cttgtaccta gcaagcctat ggtaagctga
+     1081 tatatgtcaa gaaattaatt gccttataag tgtctgatat atctattttc tatagtgtgt
+     1141 tggtcagtgc aaatgatatt gcaca
+//
+

@@ -1,0 +1,66 @@
+LOCUS       OP273041                 683 bp    DNA     linear   PLN 25-MAR-2023
+DEFINITION  Fusarium fredkrugeri isolate FO11_PITA_GA_Ffre translation
+            elongation factor 1 alpha (tef1) gene, partial cds.
+ACCESSION   OP273041
+VERSION     OP273041.1
+KEYWORDS    .
+SOURCE      Fusarium fredkrugeri
+  ORGANISM  Fusarium fredkrugeri
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Hypocreomycetidae; Hypocreales; Nectriaceae;
+            Fusarium; Fusarium fujikuroi species complex.
+REFERENCE   1  (bases 1 to 683)
+  AUTHORS   Dobbs,J.T., Kim,M.-S., Reynolds,G., Wilhelmi,N., Dumroese,R.K.,
+            Klopfenstein,N.B., Fraedrich,S.W., Cram,M.M., Bronson,J. and
+            Stewart,J.E.
+  TITLE     Fusarioid community diversity associated with conifer seedlings in
+            forest nurseries across the contiguous USA
+  JOURNAL   Front Plant Sci 14, 1104675 (2023)
+   PUBMED   36818886
+REFERENCE   2  (bases 1 to 683)
+  AUTHORS   Dobbs,J.T., Kim,M.-S., Reynolds,G., Wilhelmi,N., Dumroese,R.K.,
+            Klopfenstein,N.B., Fraedrich,S.W., Cram,M.M., Bronson,J. and
+            Stewart,J.E.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (27-JUL-2022) Agricultural Biology, Colorado State
+            University, 307 University Ave., Fort Collins, CO 80523-1177, USA
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..683
+                     /organism="Fusarium fredkrugeri"
+                     /mol_type="genomic DNA"
+                     /isolate="FO11_PITA_GA_Ffre"
+                     /isolation_source="roots"
+                     /host="Pinus taeda"
+                     /db_xref="taxon:2267552"
+                     /geo_loc_name="USA: GA"
+                     /collection_date="2012/2016"
+     gene            <1..>683
+                     /gene="tef1"
+     mRNA            join(<1..59,161..223,457..595,648..>683)
+                     /gene="tef1"
+                     /product="translation elongation factor 1 alpha"
+     CDS             join(<1..59,161..223,457..595,648..>683)
+                     /gene="tef1"
+                     /codon_start=3
+                     /product="translation elongation factor 1 alpha"
+                     /protein_id="WES11230.1"
+                     /translation="KTHLNVVVIGHVDSGKSTTTGHLIYQCGGIDKRTIEKFEKEAAE
+                     LGKGSFKYAWVLDKLKAERERGITIDIALWKFETPRYYVTVIDAPGHRDFIKNM"
+ORIGIN      
+        1 acaagactca ccttaacgtc gtcgtcatcg gccacgtcga ctctggcaag tcgaccactg
+       61 tgagtactac ccttgatgat gagcttatct gccatcgtaa tcccgaccaa gatctggcgg
+      121 ggtatttctc caaagacaac atgctgacat cgcttcacag accggtcact tgatctacca
+      181 gtgcggtggt atcgacaagc gaaccatcga gaagttcgag aaggttagtc actttccctt
+      241 caatcgcgcg tcctttaccc atcgattttc cctacgactc gaaacgtgcc cgctaccccg
+      301 ctcgagacca aaaattttgc gatatgaccg taattttttt ggtggggcat ttaccccgcc
+      361 actcgagcga cgggagcgtt tttgccctgt cccattccca caacctcaat gagcgcaccg
+      421 tcacgtgtca agcagccact aaccatttga caataggaag ccgctgagct cggtaagggt
+      481 tccttcaagt acgcctgggt tcttgacaag ctcaaggccg agcgtgagcg tggtatcacc
+      541 atcgatattg ctctctggaa gttcgagact cctcgctact atgtcaccgt cattggtatg
+      601 ttgttgctca tgctttattc tactcttcgt actaacacat cgctcagacg ctcccggtca
+      661 ccgtgatttc atcaagaaca tga
+//
+

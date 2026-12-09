@@ -1,0 +1,54 @@
+LOCUS       EU021680                 790 bp    DNA     linear   PLN 29-JUN-2015
+DEFINITION  Aspergillus ochraceus strain NRRL 419 calmodulin gene, partial cds.
+ACCESSION   EU021680
+VERSION     EU021680.1
+KEYWORDS    .
+SOURCE      Aspergillus ochraceus
+  ORGANISM  Aspergillus ochraceus
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Eurotiomycetes; Eurotiomycetidae; Eurotiales; Aspergillaceae;
+            Aspergillus; Aspergillus subgen. Circumdati.
+REFERENCE   1  (bases 1 to 790)
+  AUTHORS   Peterson,S.W.
+  TITLE     Phylogenetic analysis of Aspergillus species using DNA sequences
+            from four loci
+  JOURNAL   Mycologia 100 (2), 205-226 (2008)
+   PUBMED   18595197
+REFERENCE   2  (bases 1 to 790)
+  AUTHORS   Peterson,S.W.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (06-JUL-2007) Microbial Genomics and Bioprocessing
+            Research Unit, National Center for Agricultural Utilization
+            Research, 1815 North University Street, Peoria, IL 61603, USA
+FEATURES             Location/Qualifiers
+     source          1..790
+                     /organism="Aspergillus ochraceus"
+                     /mol_type="genomic DNA"
+                     /strain="NRRL 419"
+                     /db_xref="taxon:40380"
+     mRNA            join(<4..36,156..171,314..439,512..724,780..>790)
+                     /product="calmodulin"
+     CDS             join(<4..36,156..171,314..439,512..724,780..>790)
+                     /codon_start=1
+                     /product="calmodulin"
+                     /protein_id="ABW17530.1"
+                     /translation="VSEYKEAFSLFDKDGDGQITTKELGTVMRSLGQNPSESELQDMI
+                     NEVDADNNGTIDFPEFLTMMARKMKDTDSEEEIREAFKVFDRDNNGFISAAELRHVMT
+                     SIGEKLTDDEVDEMIREADQDGDGRIDYNEF"
+ORIGIN      
+        1 caggtctccg aatacaagga ggccttctcc ctgttcgtaa gtgatccatt ctttctgatg
+       61 taatgatggg gacacgaagc gatcttgctt tgttttttac gccctcagcc ttatgggaat
+      121 atcccaagct cacatgagat tttgcctctt cacaggacaa ggatggcgat ggttagtgct
+      181 attccgattc ccttccagtt cgtcgactca cgcgaccggc tattttccgt cgacatggat
+      241 cttttttttc accctgttgc ttccgccgac cgatttgcga ccaggacgct aattttgtga
+      301 attcacgatg caggccagat caccaccaag gagttgggca ctgttatgcg ctcgctgggc
+      361 cagaacccct ccgagtctga gttgcaggac atgatcaacg aggttgacgc cgacaacaat
+      421 ggcaccattg atttccccgg tatgcgatga tggacacacc gatatccgga aagggaaccg
+      481 atcctgaaac ccagctgcta acctcacgca gagttcctga cgatgatggc ccgaaagatg
+      541 aaggataccg attctgagga ggaaatccgg gaagctttca aggtcttcga tcgcgataac
+      601 aacggtttca tctcggccgc ggagctgcgt cacgtcatga cctccatcgg cgagaagctc
+      661 accgacgacg aggtcgatga gatgattcgc gaggcggacc aggatggcga cggccggatt
+      721 gactgtatgt tgtgaccttt ggatgtcctt tctgaaccct aactaatcaa atcctccaga
+      781 caacgagttc
+//
+

@@ -1,0 +1,59 @@
+LOCUS       KY626601                 704 bp    DNA     linear   PLN 07-JAN-2018
+DEFINITION  Alternaria sp. isolate BMP3080 calmodulin (cal) gene, partial cds.
+ACCESSION   KY626601
+VERSION     KY626601.1
+KEYWORDS    .
+SOURCE      Alternaria sp.
+  ORGANISM  Alternaria sp.
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Dothideomycetes; Pleosporomycetidae; Pleosporales; Pleosporineae;
+            Pleosporaceae; Alternaria.
+REFERENCE   1  (bases 1 to 704)
+  AUTHORS   Ozkilinc,H., Rotondo,F., Pryor,B.M. and Peever,T.L.
+  TITLE     Contrasting species boundaries between sections Alternaria and
+            Porri of the genus Alternaria
+  JOURNAL   Plant Pathol. (2017) In press
+  REMARK    Publication Status: Available-Online prior to print
+REFERENCE   2  (bases 1 to 704)
+  AUTHORS   Ozkilinc,H., Rotondo,F., Pryor,B.M. and Peever,T.L.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (17-FEB-2017) Department of Molecular Biology & Genetics,
+            Canakkale Onsekiz Mart University, CANAKKALE 17100, Turkey
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..704
+                     /organism="Alternaria sp."
+                     /mol_type="genomic DNA"
+                     /isolate="BMP3080"
+                     /host="sunflower"
+                     /db_xref="taxon:1715220"
+     gene            <1..>704
+                     /gene="cal"
+     mRNA            join(<73..88,298..423,471..>683)
+                     /gene="cal"
+                     /product="calmodulin"
+     CDS             join(<73..88,298..423,471..>683)
+                     /gene="cal"
+                     /codon_start=1
+                     /product="calmodulin"
+                     /protein_id="AUI45063.1"
+                     /translation="DKDGDGQITTKELGTVMRSLGQNPSESELQDMINEVDADNNGTI
+                     DFPEFLTMMARKMKDTDSEEEIREAFKVFDRDNNGFISAAELRHVMTSIGEKLTDDEV
+                     DEMIREADQDGDGRID"
+ORIGIN      
+        1 gccgcgcggc tgcctggtag ccctgggggc ctgcgcaatc acgaacatgc agctgacgac
+       61 gtcgtgttgt aggacaagga tggcgatggt cagtactctc cctccaaatt cccttccaca
+      121 cacactctct ctctccctct ctgccttcaa agcagtgccg catctccagc ctacgcaatc
+      181 ggcagagggg cccgagcgag gcttgctggc taggggtcca aaccaccgcc cacagctaca
+      241 acaccacgac atccacccta ctccatagca agcacaactg acgacgatgc gccacaggtc
+      301 aaatcaccac caaggagcta ggtaccgtta tgcgctcgct cggccaaaat cccagcgagt
+      361 ctgagctcca ggacatgatc aacgaggtcg atgccgacaa caacggcacc attgacttcc
+      421 caggtgcgcc tctccctacc agttcaaagt accacagcta acttttccag aattccttac
+      481 catgatggcc cgcaagatga aggacaccga ctccgaggag gagatccggg aagccttcaa
+      541 ggtcttcgac cgcgataaca acggtttcat ctccgccgcc gaactgcgtc acgtcatgac
+      601 ttctattggc gagaaattga ccgatgacga ggtcgacgag atgatccggg aggctgacca
+      661 ggacggtgac ggccgcatcg actgtaggtt gcagctgcct atat
+//
+

@@ -1,0 +1,65 @@
+LOCUS       KU850667                 582 bp    DNA     linear   PLN 06-JUL-2017
+DEFINITION  Stemphylium beticola strain CBS 141024 glyceraldehyde-3-phosphate
+            dehydrogenase (GAPDH) gene, partial cds.
+ACCESSION   KU850667
+VERSION     KU850667.1
+KEYWORDS    .
+SOURCE      Stemphylium beticola
+  ORGANISM  Stemphylium beticola
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Dothideomycetes; Pleosporomycetidae; Pleosporales; Pleosporineae;
+            Pleosporaceae; Stemphylium.
+REFERENCE   1  (bases 1 to 582)
+  AUTHORS   Woudenberg,J.H.C., Hanse,B., van Leeuwen,G.C.M., Groenewald,J.Z.
+            and Crous,P.W.
+  TITLE     Stemphylium revisited
+  JOURNAL   Stud. Mycol. 87, 77-103 (2017)
+   PUBMED   28663603
+REFERENCE   2  (bases 1 to 582)
+  AUTHORS   Woudenberg,J.H.C., Hanse,B., van Leeuwen,G.C.M., Crous,P.W. and
+            Groenewald,J.Z.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (26-FEB-2016) Evolutionary Phytopathology, CBS-KNAW
+            Fungal Biodiversity Centre, Uppsalalaan 8, Utrecht 3584CT, The
+            Netherlands
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: Bionumerics v. 4.61
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..582
+                     /organism="Stemphylium beticola"
+                     /mol_type="genomic DNA"
+                     /strain="CBS 141024"
+                     /host="Beta vulgaris"
+                     /culture_collection="CBS:141024"
+                     /type_material="culture from holotype of Stemphylium
+                     beticola"
+                     /db_xref="taxon:1871392"
+                     /geo_loc_name="Netherlands"
+     gene            <1..>582
+                     /gene="GAPDH"
+     mRNA            join(<1..22,79..142,258..>582)
+                     /gene="GAPDH"
+                     /product="glyceraldehyde-3-phosphate dehydrogenase"
+     CDS             join(<1..22,79..142,258..>582)
+                     /gene="GAPDH"
+                     /codon_start=3
+                     /product="glyceraldehyde-3-phosphate dehydrogenase"
+                     /protein_id="APU52043.1"
+                     /translation="RIVFRNAVEHNDVDIVAVNDPFIEPHYAAYMLKYDSTHGQFKGE
+                     IKVDGNNLTVNGKTIRFHMEKDPANIPWSETGAYYVVESTGVFTTTEKAKAHLKGGAK
+                     KVVISAPSADAPMFVMGVNHETYKSDIEVLSNAS"
+ORIGIN      
+        1 gccgtatcgt cttccgcaat gcgtaagttt gattgaaccc gtcgattctg tcatatcata
+       61 gctaacggcg tctcacaggg tcgagcacaa cgacgtcgac attgtcgccg taaacgaccc
+      121 cttcatcgag ccccactacg ccgtaagtat ccccggatac aaaacaatct ttcctggcag
+      181 tccgccacgc gtttcttctg atcgctgcga tgggaagcca tttgttgctc gtggatcaca
+      241 ggctaacgtc tctgtaggcg tacatgctca agtatgacag cacacatggc cagttcaagg
+      301 gtgagatcaa ggtcgacggc aacaacctga ccgtcaacgg caagaccatc cgcttccaca
+      361 tggagaagga ccccgccaac atcccatgga gcgagaccgg cgcctactac gttgtcgagt
+      421 ccactggtgt cttcaccacc accgagaagg ccaaggctca cttgaagggt ggagccaaga
+      481 aggttgtcat ctctgctccc tccgctgacg cccccatgtt cgtcatgggt gtcaaccacg
+      541 agacatacaa gtccgacatc gaggttctct ccaacgcctc tt
+//
+

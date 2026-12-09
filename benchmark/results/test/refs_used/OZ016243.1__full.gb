@@ -1,0 +1,45 @@
+LOCUS       OZ016243                 738 bp    DNA     linear   PLN 14-JUN-2025
+DEFINITION  Humicola glauca partial tubb gene for beta tubulin, strain
+            FMR_18982.
+ACCESSION   OZ016243
+VERSION     OZ016243.1
+DBLINK      BioProject: PRJEB55089
+            BioSample: SAMEA115292514
+KEYWORDS    .
+SOURCE      Pseudohumicola glauca
+  ORGANISM  Pseudohumicola glauca
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Sordariomycetidae; Sordariales; Chaetomiaceae;
+            Pseudohumicola.
+REFERENCE   1
+  AUTHORS   Sastoque Martinez,A.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (14-FEB-2024) UNIVERSITAT ROVIRA I VIRGILI, Mycology
+            Unit, Sant Llorenc 21, 43201 Reus, Tarragona, Spain
+FEATURES             Location/Qualifiers
+     source          1..738
+                     /organism="Pseudohumicola glauca"
+                     /mol_type="genomic DNA"
+                     /strain="FMR_18982"
+                     /isolation_source="Teneguia volcano soil"
+                     /culture_collection="CBS:150904"
+                     /db_xref="taxon:2339236"
+                     /geo_loc_name="Spain:La Palma-Canary Islands"
+     gene            <1..>738
+                     /gene="tubb"
+ORIGIN      
+        1 atgcgccctg cgacctgcga cgcgtccggg aagctttttt ggacccctga tctaccccac
+       61 accggggaca acatcgtccc accagcttcc cgaccgacgc gaggacaatg gcgacgctgc
+      121 cacgaccgcc gaccacgagg acacgatgct gactctcttc ttctgctcta ggtccacctc
+      181 cagaccggcc agtgcgtaag tgcgatcgat tcgggctcga caacccatcg ggtgcgcggg
+      241 tggactgaca tggcaacctc tccagggtaa ccaaatcggt gccgctttct ggtatgtttg
+      301 accctcgaga tcatggagta tgacatcaaa gtccatcaat actgacttct cttctaggca
+      361 gaccatttcc ggcgagcacg gcctcgacgg caatggcgtg tacgtgaccc tcgccgcctc
+      421 cctctcgata atcccgcgct caccgcccat aggtacaatg gcacctccga gctccagctc
+      481 gagcgcatga acgtctactt caacgaggtc agtggagcac ttgcacctcc cctcagaaac
+      541 tgagttgtgg tggttgctga cagcagatgt tctgcaggct tccggcaaca agtatgttcc
+      601 tcgcgccgtc ctggtcgatc tggagcccgg caccatggat gccgtccgcg ccggcccctt
+      661 cggccagctc ttccgccctg acaacttcgt cttcggccag tccggcgccg gcaacaactg
+      721 ggtccaagag gtcactac
+//
+

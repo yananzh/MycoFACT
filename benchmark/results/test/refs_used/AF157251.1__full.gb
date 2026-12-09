@@ -1,0 +1,74 @@
+LOCUS       AF157251                1211 bp    DNA     linear   PLN 14-JUL-2016
+DEFINITION  Gilbertella persicaria translation elongation factor 1-alpha
+            (EF-1alpha) gene, partial cds.
+ACCESSION   AF157251
+VERSION     AF157251.1
+KEYWORDS    .
+SOURCE      Gilbertella persicaria
+  ORGANISM  Gilbertella persicaria
+            Eukaryota; Fungi; Fungi incertae sedis; Mucoromycota;
+            Mucoromycotina; Mucoromycetes; Mucorales; Mucorineae;
+            Choanephoraceae; Gilbertelloideae; Gilbertella.
+REFERENCE   1  (bases 1 to 1211)
+  AUTHORS   O'Donnell,K., Lutzoni,F.M., Ward,T.J. and Benny,G.L.
+  TITLE     Evolutionary relationships among mucoralean fungi (Zygomycota):
+            Evidence for family polyphyly on a large scale
+  JOURNAL   Mycologia 93 (2), 286-296 (2001)
+REFERENCE   2  (bases 1 to 1211)
+  AUTHORS   O'Donnell,K.L. and Cigelnik,E.
+  TITLE     Molecular Phylogeny of the Mucorales
+  JOURNAL   Unpublished
+REFERENCE   3  (bases 1 to 1211)
+  AUTHORS   O'Donnell,K.L. and Cigelnik,E.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (09-JUN-1999) Microbial Properties Research, NCAUR-USDA,
+            ARS Culture Collection [NRRL], 1815 N. University Street, Peoria,
+            IL 61604, USA
+FEATURES             Location/Qualifiers
+     source          1..1211
+                     /organism="Gilbertella persicaria"
+                     /mol_type="genomic DNA"
+                     /strain="NRRL2357"
+                     /db_xref="taxon:101096"
+     gene            <1..>1211
+                     /gene="EF-1alpha"
+     mRNA            <1..>1211
+                     /gene="EF-1alpha"
+                     /product="translation elongation factor 1-alpha"
+     CDS             <1..>1211
+                     /gene="EF-1alpha"
+                     /codon_start=1
+                     /product="translation elongation factor 1-alpha"
+                     /protein_id="AAG29001.1"
+                     /translation="GKSTTTGHLIYKCGGIDKRTIEKFEKEAAELGKGSFKYAWVLDK
+                     LKAERERGITIDIALWKFETPKYHVTVIDAPGHRDFIKNMITGTSQADCAILIIAGGT
+                     GEFEAGISKDGQTREHALLAFTLGVRQLIVAINKMDTTKWSEARYNEIVKEVSSFIKK
+                     IGFNPKAVPFVPISGWHGDNMLDESTNMPWFKGWNKETKAGAKTGKTLLEAIDAIEPP
+                     VRPSDKPLRLPLQDVYKIGGIGTVPVGRVETGVIKAGMVVTFAPAAVTTEVKSVEMHH
+                     ETLTEGLPGDNVGFNVKNVSVKDIRRGNVCSDSKNDPAKEAGSFTAQVIILNHPGQIG
+                     AGYAPVLDCHTAHIACKFAELIEKIDRRSGKKMEDAPKFIKSGDSAIVKMIPSKPMCV
+                     EAYTDYPPLGR"
+ORIGIN      
+        1 ggtaagtcca ccaccactgg tcacttgatt tacaagtgtg gtggtattga caagcgtacc
+       61 atcgaaaagt tcgaaaagga agccgctgaa ctcggtaagg gttccttcaa gtacgcttgg
+      121 gttctcgata agctcaaggc cgaacgtgaa agaggtatca ccatcgatat tgctctctgg
+      181 aagttcgaaa cccccaagta ccacgttact gttattgatg ctcccggtca ccgtgatttc
+      241 atcaagaaca tgattactgg tacctctcaa gccgattgtg ctattcttat cattgctggt
+      301 ggtactggtg aattcgaagc tggtatctcc aaggatggtc aaacccgtga acacgctctt
+      361 cttgccttca ccttgggtgt ccgtcaattg atcgttgcta tcaacaagat ggataccacc
+      421 aagtggtccg aagcccgtta caacgaaatc gtcaaggaag tctcttcttt catcaagaag
+      481 attggtttca accccaaggc tgttcccttc gtccccatct ctggctggca cggtgataac
+      541 atgttggatg aatctaccaa catgccctgg ttcaagggat ggaacaagga aaccaaggct
+      601 ggtgccaaga ctggtaagac ccttcttgaa gccattgatg ccatcgaacc ccctgttcgt
+      661 ccttctgaca agcctcttcg tcttcccctc caagatgtct acaagatcgg tggtatcggt
+      721 actgtgcccg ttggtcgtgt tgaaactggt gttatcaagg ctggtatggt tgtcactttc
+      781 gctcctgctg ctgtcaccac tgaagttaag tccgtcgaaa tgcaccacga aaccctcact
+      841 gaaggtcttc ccggtgacaa cgtcggtttc aacgtcaaga acgtttccgt caaggatatc
+      901 cgtcgtggta acgtctgctc tgactccaag aacgaccccg ccaaggaagc cggttctttc
+      961 actgctcaag ttatcatctt gaaccaccct ggtcaaattg gtgctggtta cgctcccgtt
+     1021 ctcgattgtc acaccgccca cattgcctgt aagttcgctg aattgatcga aaagatcgat
+     1081 cgtcgttccg gtaagaagat ggaagatgct cccaagttca tcaagtctgg tgactctgcc
+     1141 atcgtcaaga tgattccttc caagcccatg tgtgttgaag cttacactga ctaccctcct
+     1201 cttggtcgtt t
+//
+

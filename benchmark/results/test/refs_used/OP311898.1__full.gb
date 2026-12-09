@@ -1,0 +1,66 @@
+LOCUS       OP311898                 726 bp    DNA     linear   PLN 16-AUG-2024
+DEFINITION  Gilbertella persicaria strain CBS190.32 actin (act-1) gene, exons 1
+            and 2 and partial cds.
+ACCESSION   OP311898
+VERSION     OP311898.1
+KEYWORDS    .
+SOURCE      Gilbertella persicaria
+  ORGANISM  Gilbertella persicaria
+            Eukaryota; Fungi; Fungi incertae sedis; Mucoromycota;
+            Mucoromycotina; Mucoromycetes; Mucorales; Mucorineae;
+            Choanephoraceae; Gilbertelloideae; Gilbertella.
+REFERENCE   1  (bases 1 to 726)
+  AUTHORS   Lin,C.-P. and Li,E.-S.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (25-AUG-2022) Plant pathology, Taiwan Agricultural
+            Research Institute, No. 189, Zhongzheng Rd., Wufeng Dist., Taichung
+            City, Taiwan 41362, Taiwan
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..726
+                     /organism="Gilbertella persicaria"
+                     /mol_type="genomic DNA"
+                     /strain="CBS190.32"
+                     /host="Prunus persica"
+                     /type_material="culture from epitype of Choanephora
+                     persicaria"
+                     /db_xref="taxon:101096"
+                     /geo_loc_name="USA"
+     gene            <1..>726
+                     /gene="act-1"
+     mRNA            join(<1..476,523..>658)
+                     /gene="act-1"
+                     /product="actin"
+     CDS             join(<1..476,523..>658)
+                     /gene="act-1"
+                     /codon_start=1
+                     /product="actin"
+                     /protein_id="WZB50113.1"
+                     /translation="VAPEEHPVLLTEAPLNPKSNREKMTQIMFETFNAPAFYVAIQAV
+                     LSLYASGRTTGIVLDSGDGVTHTVPIYEGYALPHAILRLDMAGRDLTDYLMRILAERG
+                     HSFTTTAEREIVRDIKEKLCYVALDFEQEMQTAAQSSALEKSYELPDGQVITVGNERF
+                     RAPEALFQPALLGLESAGIHETTYNSIMKCDVDIRKDLYSNIVM"
+     exon            <1..476
+                     /gene="act-1"
+                     /number=1
+     exon            523..658
+                     /gene="act-1"
+                     /number=2
+ORIGIN      
+        1 gttgctcctg aagaacaccc tgttctcttg actgaagctc ccttgaaccc caagtctaac
+       61 cgtgagaaga tgacccaaat catgttcgaa accttcaacg cccctgcctt ctatgttgct
+      121 atccaagctg ttctttcctt atatgcctct ggtcgtacca ctggtatcgt tcttgattcc
+      181 ggtgatggtg ttacccacac tgtccctatt tacgaaggtt atgctcttcc tcacgctatc
+      241 ttgcgtttgg atatggctgg tcgtgacttg actgactact tgatgcgtat cctcgctgaa
+      301 cgtggtcact ccttcaccac cactgctgaa cgtgaaatcg ttcgtgatat caaggaaaag
+      361 ctctgttatg ttgctcttga ctttgaacaa gaaatgcaaa ctgctgctca atcttctgcc
+      421 cttgaaaagt cttatgaact tcctgatggt caagtcatta ctgttggtaa cgaacggtaa
+      481 gtacgctttt gacgcgttct gtgtttctaa tttctttttc agtttccgtg cccctgaagc
+      541 cctcttccaa cctgctctct tgggtcttga atctgctggt attcacgaaa ccacctacaa
+      601 ctccatcatg aagtgtgatg ttgatattcg taaggacttg tactctaaca ttgtcatggt
+      661 aagttttttt ttctgtcgga atccatttgt aggagtttga ttgtattgac gtatttcttt
+      721 tatttt
+//
+

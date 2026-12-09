@@ -1,0 +1,54 @@
+LOCUS       PX762563                 621 bp    DNA     linear   PLN 01-NOV-2026
+DEFINITION  Leucocoprinus floccipes isolate FJAU78078 RNA polymerase II second
+            largest subunit (rpb2) gene, partial cds.
+ACCESSION   PX762563
+VERSION     PX762563.1
+KEYWORDS    .
+SOURCE      Leucocoprinus floccipes
+  ORGANISM  Leucocoprinus floccipes
+            Eukaryota; Fungi; Dikarya; Basidiomycota; Agaricomycotina;
+            Agaricomycetes; Agaricomycetidae; Agaricales; Agaricineae;
+            Agaricaceae; Leucocoprinus.
+REFERENCE   1  (bases 1 to 621)
+  AUTHORS   Bau,T.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (25-DEC-2025) Mycology, Jilin Agricultural University,
+            No. 2888, Xincheng Street, Changchun, Jilin 130000, China
+COMMENT     ##Assembly-Data-START##
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..621
+                     /organism="Leucocoprinus floccipes"
+                     /mol_type="genomic DNA"
+                     /isolate="FJAU78078"
+                     /type_material="holotype of Leucocoprinus floccipes"
+                     /db_xref="taxon:3912398"
+     gene            <1..>621
+                     /gene="rpb2"
+     mRNA            <1..>621
+                     /gene="rpb2"
+                     /product="RNA polymerase II second largest subunit"
+     CDS             <1..>621
+                     /gene="rpb2"
+                     /codon_start=1
+                     /product="RNA polymerase II second largest subunit"
+                     /protein_id="YEV59239.1"
+                     /translation="SYSAPVIEFLEEWGLESLEENAHSTSPCTKVFVNGVWMGVHRDP
+                     ANLVKTIKKLRRKDDISPEVSVVRDIREKELRIYTDAGRVCRPLFIVENQQLLLQKKH
+                     IRWLNDSCDEEGNEYKWEQLIKGGVIELLDAEEEETVMISMTPEDLENSRLQAAGVDP
+                     HANDGDFDPAARLKAGTHAHTWTHCEIHPSMILGICASIIPFPDHNQ"
+ORIGIN      
+        1 tcatattccg ctcctgtcat cgagtttttg gaagaatggg gtctcgaatc tctcgaagaa
+       61 aacgcacatt ccacatcacc atgtacgaaa gtgtttgtca atggtgtttg gatgggtgtt
+      121 catcgcgacc cggccaatct cgtcaaaacc atcaagaagt tgaggcgaaa ggacgatatt
+      181 agtccggaag tttcggtcgt ccgcgacatt cgagagaaag agctcaggat atacactgat
+      241 gctggtcgtg tttgccgacc acttttcatt gtcgaaaacc agcaattact cttgcagaag
+      301 aagcatatcc gttggctcaa tgatagctgc gatgaggaag ggaatgaata caaatgggag
+      361 cagttgatta aaggtggtgt gattgagttg ctagacgccg aggaagaaga gaccgtcatg
+      421 atttccatga caccggagga tctggagaac tcgcgacttc aggctgcagg tgttgatccc
+      481 cacgcaaacg acggagactt tgaccctgcc gcgcggttga aagctggaac ccacgcacat
+      541 acgtggacgc actgtgaaat tcatcctagc atgattcttg gcatctgcgc gagtatcatc
+      601 cccttccccg atcacaatca a
+//
+

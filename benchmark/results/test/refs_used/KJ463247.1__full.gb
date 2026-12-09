@@ -1,0 +1,63 @@
+LOCUS       KJ463247                 444 bp    DNA     linear   PLN 15-MAY-2015
+DEFINITION  Calonectria turangicola strain CBS 136093 histone H3 protein (HIS3)
+            gene, partial cds.
+ACCESSION   KJ463247
+VERSION     KJ463247.1
+KEYWORDS    .
+SOURCE      Calonectria turangicola
+  ORGANISM  Calonectria turangicola
+            Eukaryota; Fungi; Dikarya; Ascomycota; Pezizomycotina;
+            Sordariomycetes; Hypocreomycetidae; Hypocreales; Nectriaceae;
+            Calonectria; Calonectria kyotensis species complex.
+REFERENCE   1  (bases 1 to 444)
+  AUTHORS   Lombard,L., Chen,S.F., Mou,X., Zhou,X.D., Crous,P.W. and
+            Wingfield,M.J.
+  TITLE     New species, hyper-diversity and potential importance of
+            Calonectria spp. from Eucalyptus in South China
+  JOURNAL   Stud. Mycol. 80, 151-188 (2015)
+   PUBMED   26955194
+REFERENCE   2  (bases 1 to 444)
+  AUTHORS   Lombard,L., Chen,S.F., Mou,X., Zhou,X.D., Crous,P.W.,
+            Wingfield,B.D. and Wingfield,M.J.
+  TITLE     Direct Submission
+  JOURNAL   Submitted (18-FEB-2014) Evolutionary Phytopathology, CBS-KNAW
+            Fungal Biodiversity Centre, Uppsalalaan 8, Utrecht 3584CT, The
+            Netherlands
+COMMENT     ##Assembly-Data-START##
+            Assembly Method       :: MEGA v. 6
+            Sequencing Technology :: Sanger dideoxy sequencing
+            ##Assembly-Data-END##
+FEATURES             Location/Qualifiers
+     source          1..444
+                     /organism="Calonectria turangicola"
+                     /mol_type="genomic DNA"
+                     /strain="CBS 136093"
+                     /isolation_source="soil"
+                     /culture_collection="CBS:136093"
+                     /culture_collection="CMW:35410"
+                     /db_xref="taxon:1602197"
+                     /geo_loc_name="China: Guangxi Province"
+     gene            <1..>444
+                     /gene="HIS3"
+     mRNA            join(<1..49,103..239,290..>444)
+                     /gene="HIS3"
+                     /product="histone H3 protein"
+     CDS             join(<1..49,103..239,290..>444)
+                     /gene="HIS3"
+                     /codon_start=1
+                     /product="histone H3 protein"
+                     /protein_id="AJF37745.1"
+                     /translation="RSTGGKAPRKQLASKAARKSAPSTGGVKKPHRYKPGTVALREIR
+                     RYQKSTELLIRKIPFQRLVREIAQDFKSDLRFQSSAIGALQESVESYLVSLFEDTNLC
+                     AIHAKRVTIQS"
+ORIGIN      
+        1 aggtccactg gtggcaaggc ccctcgcaag cagctcgcct ccaaggctgg tgagtacacc
+       61 gcagtaatcc aacgatgcca tcatactaac acatggcaac agcccgcaag agcgccccct
+      121 ccaccggagg tgtcaagaag ccccaccgct acaagcccgg taccgtcgct ctccgtgaga
+      181 ttcgacgata ccagaagtcg actgagctcc tcatccgcaa gatccccttc cagcgtctcg
+      241 taagcacaca ccaaacacaa aaaccaagac acttgctaat acaacacagg tccgtgagat
+      301 tgcccaggac ttcaagagcg acctccgctt ccagtcctct gccatcggcg ccctccagga
+      361 gtccgtcgag tcctacctcg tctcactctt cgaggacacc aacctttgcg ccatccacgc
+      421 caagcgtgtt accatccagt ccaa
+//
+
