@@ -5,16 +5,19 @@ selected_refs[seq_id] = [accession, ...]（1-5 个，按排名序）。
 v1 格式（单参考）加载时迁移：单结果 → 单 variant（accession 取 provenance.reference），
 即为采纳者；selected_ref 单值 → 单元素列表。
 
-比对上下文（AnnotateDetail）不序列化——加载后如需编辑重验，重新执行一次注释即可。
+v3 保存参考快照与比对区段，支持离线重验。
 """
 import json
 import os
 import time
 from dataclasses import dataclass, field
 
-from ..core.tbl_writer import tbl_text_from
+from .. import __version__
+from ..core.presets import get as get_preset
+from ..core.validator import target_issues, relationship_issues, status_of
+from ..core.tbl_writer import diagnostic_fields, tbl_text_from
 
-PROJECT_VERSION = 2
+PROJECT_VERSION = 3
 # 项目文件会随导出目录被分享，联系方式与密钥只留在本机 settings.json
 _PRIVATE_SETTINGS = ("email", "api_key")
 
@@ -66,6 +69,49 @@ def _feature_from_dict(d):
         ref_key=tuple(d["ref_key"]) if d.get("ref_key") else None)
 
 
+def _snapshot(detail):
+    if not detail or not detail.mapping:
+        return None
+    from hashlib import sha256
+    m = detail.mapping
+    return dict(reference=detail.ref_seq, orientation=m.orientation,
+                query_digest=sha256(m.query_seq.encode()).hexdigest(),
+                reference_digest=sha256(detail.ref_seq.encode()).hexdigest(),
+                blocks=[list(map(int, block)) for block in m.blocks],
+                features=[_feature_to_dict(f) for f in detail.ref_features],
+                source=detail.ref_source_quals, base=[vars(i) for i in detail.base_issues])
+
+
+def _restore(snapshot, seq, result):
+    from hashlib import sha256
+    from ..core.align_mapper import revcomp
+    from ..core.models import Issue, Mapping
+    from .pipeline import AnnotateDetail
+    orientation = snapshot["orientation"]
+    query = revcomp(seq) if orientation == "reverse" else seq
+    ref = snapshot["reference"]
+    if (orientation not in ("forward", "reverse") or not isinstance(ref, str) or
+            snapshot["reference_digest"] != sha256(ref.encode()).hexdigest() or
+            snapshot["query_digest"] != sha256(query.encode()).hexdigest()):
+        raise ValueError("Project alignment does not match query or reference")
+    mapping = Mapping(orientation=orientation, ref_seq=ref, query_seq=query)
+    last_r = last_q = 0
+    for a, b, c, d in snapshot["blocks"]:
+        if not (last_r < a <= b <= len(ref) and last_q < c <= d <= len(query) and b-a == d-c):
+            raise ValueError("Invalid saved alignment block")
+        mapping.blocks.append((a, b, c, d))
+        mapping.ref_to_query.update((r, c+r-a) for r in range(a, b+1))
+        last_r, last_q = b, d
+    if not mapping.blocks or mapping.blocks[0][2] != 1 or last_q != len(query):
+        raise ValueError("Incomplete saved alignment")
+    mapping._sorted_refs = sorted(mapping.ref_to_query)
+    result.detail = AnnotateDetail(mapping, [_feature_from_dict(f) for f in snapshot["features"]],
+                                   ref, get_preset(result.gene_type), len(ref), snapshot["source"],
+                                   [Issue(**i) for i in snapshot["base"]])
+    result.provenance.nt_identity = mapping.identity()
+    result.provenance.alignment_coverage = 1.0
+
+
 def _result_to_dict(r) -> dict:
     if getattr(r, "validation_pending", False) or getattr(r, "edit_error", ""):
         raise ValueError(f"{r.seq_id}: finish validating annotation edits before saving")
@@ -76,6 +122,7 @@ def _result_to_dict(r) -> dict:
         "issues": [{"level": i.level, "code": i.code, "message": i.message}
                    for i in r.issues],
         "provenance": vars(r.provenance),
+        "alignment": _snapshot(getattr(r, "detail", None)),
         # 与 features 现算保持一致：结果对象上缓存的文本可能落后于表格编辑，
         # 直接存会把"表与文本不符"冻结进项目文件
         "tbl_text": tbl_text_from(r.features, r.seq_id, r.tbl_text),
@@ -84,11 +131,11 @@ def _result_to_dict(r) -> dict:
     }
 
 
-def _result_from_dict(r):
+def _result_from_dict(r, marker=""):
     from ..core.models import Issue, Provenance
     res = SeqResultLite(seq_id=r["seq_id"], status=r["status"],
                         tbl_text=r["tbl_text"], fsa_text=r["fsa_text"])
-    res.gene_type = r.get("gene_type", "")
+    res.gene_type = r.get("gene_type") or marker
     res.features = [_feature_from_dict(d) for d in r.get("features", [])]
     # 旧项目文件里可能存着与 features 不符的文本：加载时按 features 校正
     res.tbl_text = tbl_text_from(res.features, res.seq_id, res.tbl_text)
@@ -97,6 +144,11 @@ def _result_from_dict(r):
     for f, v in r["provenance"].items():
         setattr(prov, f, v)
     res.provenance = prov
+    for issue in [*target_issues(res.features, get_preset(res.gene_type)), *relationship_issues(res.features)]:
+        if not any(i.code == issue.code for i in res.issues):
+            res.issues.append(issue)
+            if res.status != "red":
+                res.status = status_of(res.issues)
     return res
 
 
@@ -108,6 +160,7 @@ def save_project(path: str, sequences, hits: dict, selected_refs: dict,
     variant（缺省时取该序列的第一个 variant）。"""
     data = {
         "version": PROJECT_VERSION,
+        "software_version": __version__,
         "saved_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "sequences": [
             {"seq_id": s.seq_id, "seq": s.seq, "gene_type": s.gene_type,
@@ -157,7 +210,7 @@ def load_project(path: str, with_workspace: bool = False):
     """返回 (sequences, hits, selected_refs, results, settings, confirmed,
     exported, chosen_ref)。
 
-    results 形如 {seq_id: {accession: SeqResultLite}}（detail=None）；
+    results 形如 {seq_id: {accession: SeqResultLite}}；
     chosen_ref[seq_id] 为采纳导出的 variant accession。"""
     from ..core.blast_runner import BlastHit
     from ..core.models import SeqInput
@@ -188,8 +241,13 @@ def load_project(path: str, with_workspace: bool = False):
 
     results: dict[str, dict] = {}
     chosen_ref: dict[str, str] = {}
+    markers = {s.seq_id: s.gene_type for s in sequences}
+    queries = {s.seq_id: s.seq for s in sequences}
     for sid, (variants_raw, chosen) in raw.items():
-        variants = {acc: _result_from_dict(r) for acc, r in variants_raw.items()}
+        variants = {acc: _result_from_dict(r, markers.get(sid, "")) for acc, r in variants_raw.items()}
+        for acc, raw_result in variants_raw.items():
+            if raw_result.get("alignment"):
+                _restore(raw_result["alignment"], queries[sid], variants[acc])
         results[sid] = variants
         chosen_ref[sid] = chosen if chosen in variants else (
             next(iter(variants)) if variants else "")
@@ -203,10 +261,10 @@ def load_project(path: str, with_workspace: bool = False):
 
 @dataclass
 class SeqResultLite:
-    """加载项目时的轻量结果（无比对上下文，不支持编辑重验）。
+    """加载项目时的轻量结果。
 
     features 从项目文件恢复，因此审核表格与导出汇总对已加载项目同样正确；
-    detail 仍为 None（映射上下文不序列化），编辑后重验会被拒绝并提示重新注释。
+    旧项目没有映射上下文时保持只读。
     """
     seq_id: str
     status: str = "red"
@@ -227,6 +285,7 @@ class SeqResultLite:
             "gene_type": "",
             "status": self.status,
             "n_features": len(self.features),
+            **diagnostic_fields(p),
             "source": p.source,
             "reference": p.reference,
             "region": p.region,

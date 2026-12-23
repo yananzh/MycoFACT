@@ -9,6 +9,8 @@ join 多段只在**首行**写 feature key，后续区段行仅含起止坐标�
 import csv
 import io
 
+from .. import __version__
+
 
 def _fmt_part(p, strand: int):
     """返回 (左坐标, 右坐标) 字符串。NCBI 规范：'<' 恒在第 1 列（5' partial）、
@@ -22,7 +24,7 @@ def _fmt_part(p, strand: int):
             f">{p.start}" if p.partial_low else str(p.start))
 
 
-def _order(features):
+def ordered_features(features):
     src = [f for f in features if f.ftype == "source"]
     rest = sorted((f for f in features if f.ftype != "source"),
                   key=lambda f: (f.start, f.ftype != "gene", f.ftype))
@@ -48,7 +50,7 @@ def feature_lines(feat) -> list[str]:
 
 def write_tbl(features, seq_id: str) -> str:
     out = [f">Feature {seq_id}"]
-    for f in _order(features):
+    for f in ordered_features(features):
         out.extend(feature_lines(f))
     return "\n".join(out) + "\n"
 
@@ -93,7 +95,25 @@ def write_fsa(seq_id: str, seq: str, wrap: int = 70) -> str:
 
 REPORT_COLUMNS = ["seq_id", "length", "gene_type", "status", "n_features",
                   "source", "reference", "region", "orientation",
-                  "pident", "qcovs", "nt_identity", "issues"]
+                  "pident", "qcovs", "nt_identity", "issues", "software_version",
+                  "protein_identity", "cds_identity", "query_aligned_bp", "query_coverage_pct",
+                  "unaligned_5p_bp", "unaligned_3p_bp"]
+
+
+def diagnostic_fields(p):
+    d = p.coverage
+    if not d and p.nt_identity is not None:
+        d = {"five": 0, "three": 0}
+    return {
+        "software_version": __version__,
+        "cds_identity": f"{p.cds_identity:.4f}" if p.cds_identity is not None else "",
+        "protein_identity": f"{p.protein_identity:.4f}" if p.protein_identity is not None else "",
+        "query_aligned_bp": d.get("aligned", ""),
+        "query_coverage_pct": f"{100*d['aligned']/d['length']:.2f}" if d.get("length") and "aligned" in d else (
+            "100.00" if p.nt_identity is not None else ""),
+        "unaligned_5p_bp": d.get("five", ""),
+        "unaligned_3p_bp": d.get("three", ""),
+    }
 
 
 def write_report_csv(rows: list[dict]) -> str:

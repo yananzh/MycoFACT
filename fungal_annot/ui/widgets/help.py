@@ -34,32 +34,28 @@ _SUBMISSION_LINKS = (
 
 
 # ---- 渲染基建：弹窗外壳 ----------------------------------------------------
-_DOC_CSS = (
-    "h3 { color: " + ACCENT_DARK + "; font-size: 12pt; margin-top: 16px; margin-bottom: 5px; }"
-    "p { margin-top: 4px; margin-bottom: 6px; }"
-    "li { margin-top: 2px; margin-bottom: 3px; }"
-    "code { background-color: #f0f3f6; color: #953800; }"
-    "td { vertical-align: top; }"
-)
+_DOC_CSS = f"""
+body {{ color: #24292f; }}
+h3 {{ color: {ACCENT_DARK}; font-size: 11.5pt; margin: 11px 0 5px 0; }}
+p {{ margin: 4px 0 7px 0; }}
+li {{ margin: 3px 0; }}
+code {{ color: #143b63; background-color: #edf4fc; font-weight: 600; }}
+a {{ color: {ACCENT_DARK}; }}
+td {{ vertical-align: top; }}
+"""
 
 
-def _wrap(title: str, subtitle: str, body: str, footer: str = "") -> str:
-    """统一外壳：品牌横幅（单格表，背景最可靠）+ 样式表 + 正文容器 + 页脚。"""
-    banner = (
-        '<table width="100%" cellspacing="0" cellpadding="0"><tr>'
-        '<td style="background-color:' + ACCENT + '; padding-top:12px; '
-        'padding-bottom:12px; padding-left:16px; padding-right:16px;">'
-        '<span style="color:#ffffff; font-size:16pt; font-weight:bold;">' + title
-        + '</span><br>'
-        '<span style="color:#d8e7f8; font-size:10pt;">' + subtitle + '</span>'
-        '</td></tr></table>')
-    foot = f'<p style="color:{MUTED}; font-size:8.5pt;">{footer}</p>' if footer else ""
-    return (f"<style>{_DOC_CSS}</style>" + banner
-            + f'<div style="margin-left:14px; margin-right:14px;">{body}{foot}</div>')
+def _wrap(title: str, subtitle: str, body: str) -> str:
+    banner = f"""
+    <table width="100%" cellspacing="0" cellpadding="14"><tr bgcolor="#edf5ff"><td>
+    <span style="color:{ACCENT_DARK}; font-size:9pt; font-weight:600;">{subtitle}</span><br>
+    <span style="color:#152f4c; font-size:16pt; font-weight:600;">{title}</span>
+    </td></tr></table>"""
+    return f"<style>{_DOC_CSS}</style>{banner}{body}"
 
 
 def _help_dialog(title: str, html: str, size: tuple, parent=None) -> QDialog:
-    """统一样式帮助弹窗：横幅贴边（零边距）+ 可滚动正文 + Close。"""
+    """统一样式帮助弹窗：浅色标题栏+ 可滚动正文 + Close。"""
     dlg = QDialog(parent)
     dlg.setWindowTitle(title)
     dlg.resize(*size)
@@ -69,6 +65,8 @@ def _help_dialog(title: str, html: str, size: tuple, parent=None) -> QDialog:
     browser = QTextBrowser()
     browser.setOpenExternalLinks(True)  # 官方文档在默认浏览器打开，页内目录仍就地跳转
     browser.setFrameShape(QFrame.Shape.NoFrame)
+    browser.setStyleSheet("QTextBrowser { background: white; border: none; }")
+    browser.document().setDocumentMargin(18)
     browser.setHtml(html)
     v.addWidget(browser, 1)
     row = QHBoxLayout()
@@ -88,66 +86,69 @@ _PAGE_META = {
     "page_export": ("Export Results", "Step 4 of 4"),
 }
 
+_FASTA = "<code>&gt;Seq01 [organism=Colletotrichum karstii] [isolate=G2]</code>"
+_GENOME = """<p>When no eligible match is available or all regular candidates fail QC, MycoFACT checks the same species
+in NCBI <b>Gene</b>, <b>Protein</b> (CDS only) and <b>Assembly</b>, in order.
+The query must still align end to end. No bases are added.</p>"""
+_STATUS = f"""
+<table width="100%" cellpadding="3" cellspacing="0">
+<tr><td width="28%" style="color:{GREEN}"><b>Ready</b></td><td>Checks passed. Verify the annotation.</td></tr>
+<tr><td style="color:{YELLOW}"><b>Warnings</b></td><td>Read the issues. Verify any genomic reference.</td></tr>
+<tr><td style="color:{RED}"><b>Needs review</b></td><td>Fix errors or confirm unresolved ones at export.</td></tr>
+<tr><td style="color:{MUTED}"><b>Awaiting validation</b></td><td>Wait for checks to finish. Correct invalid cells.</td></tr>
+</table>"""
+
 PAGE_HELP = {
-    "page_import": ("How to use: Import & BLAST", """
-<h3>How to use</h3>
-<ol>
-<li>Enter your NCBI contact email in <b>Settings</b>; internet access is required.</li>
-<li>Paste DNA or FASTA, use <b>Browse</b>, or drag FASTA files into the input box.
-<b>Example</b> loads sample sequences.</li>
-<li>Click <b>BLAST</b> to import and search. Continue to step 2 when searches finish.</li>
-</ol>
-<p><b>Before import:</b> inspect Sanger traces (.ab1) and trim low-quality ends.</p>
-<p><b>STOP</b> skips queued searches and stops running ones within a few seconds.
+    "page_import": ("How to use: Import & BLAST", f"""
+<h3>Prepare your sequences</h3>
+<p>Check Sanger traces and trim low-quality ends. Give each sequence a unique ID.
+Put the DNA on the line below its FASTA header.</p>
+<p>{_FASTA}</p>
+<p><b>Species</b> reads the organism tag. A dash means no species was supplied.
+The species guides the genome search.</p>
+<h3>Run BLAST</h3>
+<p>Set your NCBI email in <b>Settings</b>. Paste DNA or FASTA, drag in files,
+or choose <b>Browse</b>. Click <b>BLAST</b> to import and search online.</p>
+<p><b>Example</b> loads three records. <b>STOP</b> cancels searches.
 <b>Clear</b> removes the input and imported sequences.</p>
 """),
-    "page_reference": ("How to use: Select Reference", """
-<h3>How to use</h3>
-<ol>
-<li>Select a sequence to see its BLAST hits. Top-ranked references are preselected.
-Greyed rows (reference shorter than your sequence, or an uncultured / environmental
-record) are ranked last - hover the accession to see why.</li>
-<li>Check <b>1-5 references</b> per sequence. <b>View match</b> lets you edit
-accessions; clearing a row restores the recommended hits.</li>
-<li>Click <b>Start Annotation</b>. Review the results in step 3 when it finishes.</li>
-</ol>
-<p>Choose close references with the correct marker. Downloads require internet
-access and your NCBI contact email.</p>
+    "page_reference": ("How to use: Select Reference", f"""
+<h3>Choose a close match</h3>
+<p>Select a sequence and check <b>1–5 references</b> (default 5). Only eligible hits with 100% query coverage are preselected.
+If none qualify, supply species and email for automatic genome lookup or select a hit manually. Hover over a grey accession to see why it ranks lower.</p>
+<p>Click <b>Start Annotation</b> to compare results.</p>
+<h3>When coverage is incomplete</h3>
+{_GENOME}
+<p>Supply <code>[organism=Genus species]</code> in the FASTA header.
+If the species comes from the reference, verify it manually in step 3.</p>
 """),
-    "page_review": ("How to use: Review Annotation", """
-<h3>How to use</h3>
-<ol>
-<li>Select a sequence and compare its reference results. Select <b>Use</b>
-for the result to export.</li>
-<li>Read <b>Issues</b>; inspect <b>View alignment</b> or
-<b>View reference features</b> when needed.</li>
-<li>Edit features, wait for validation, then continue to step 4.
-Invalid cells block saving and export.</li>
-</ol>
-<p><b>Ready:</b> checks passed. <b>Warnings:</b> read the findings.
-<b>Needs review:</b> fix errors where possible; remaining errors need confirmation
-at export.</p>
-<p>Coordinates are 1-based, e.g. <code>&lt;1..300, 401..520</code>.
-Qualifiers use <code>key: value</code>, one per line.</p>
-<p>Opened project results are read-only until re-annotated in step 2.</p>
+    "page_review": ("How to use: Review Annotation", f"""
+<h3>Compare and select</h3>
+<p><b>Support</b> counts eligible references with matching gene boundaries and CDS or RNA structure.
+Hover over Identity for BLAST, alignment, CDS and protein metrics. Ranking counts duplicate sources once.
+Use <b>Compare structures</b> to inspect orange boundary differences and strand direction.</p>
+<p><b>Grade</b> A corroborated · B limited evidence · C review · D QC error.
+Grades do not override QC. Check <b>Recommended</b> against <b>Issues</b>, then select <b>Use</b> to export.</p>
+<p>An arrow indicates a genomic reference. <b>View alignment</b> shows unmatched query ends
+when coverage fails.</p>
+{_STATUS}
+<h3>Edit features</h3>
+<p>Coordinates start at 1. Use <code>&lt;1..300, 401..520</code> for a split feature
+with an incomplete low end. Enter one <code>key: value</code> qualifier per line.</p>
+<p>New projects retain editable alignments. Re-annotate older read-only results to enable editing.</p>
 """),
     "page_export": ("How to use: Export Results", f"""
-<h3>How to use</h3>
-<ol>
-<li>Check the summary and output directory. Only the result selected with
-<b>Use</b> in step 3 is exported.</li>
-<li>Click <b>Export Feature Table</b>. Review any red results before confirming.</li>
-<li><b>Open output folder</b> to find per-sequence <code>.tbl</code> files
-and the combined <code>all_features.tbl</code>.</li>
-</ol>
-<p>Exporting also saves the project file (<code>MycoFACT_project.json</code>)
-into the output folder, so the run can be reopened later and closing the app
-afterwards needs no extra save. For imported FASTA files, the default folder
-is <code>MycoFACT_out</code> beside the first loaded file.</p>
-<p>Upload the table(s) with the matching FASTA in {_SUBMISSION_LINKS[0]}.
-Enter organism and source details in the portal.</p>
-<p>Keep <code>.mycofact-outputs.json</code>. If an existing file conflicts,
-choose another folder. Sequences with no transferable features produce no table.</p>
+<h3>Check your selection</h3>
+<p>Verify the result chosen with <b>Use</b> for each sequence. Choose an output folder
+and click <b>Export Results</b>. Review red results before confirming.</p>
+<h3>Find your files</h3>
+<p>Open <code>annotation_report.html</code> to inspect selected features and compare
+references offline. <code>all_features.tbl</code> combines all sequences with features.</p>
+<p>Reopen <code>MycoFACT_project.json</code> to edit and revalidate saved alignments.
+For an interrupted batch use <b>File → Recover batch</b>, then <b>Retry failed or unfinished tasks</b>.</p>
+<h3>Submit to NCBI</h3>
+<p>Pair the table with the matching FASTA IDs. Enter organism and source details in the
+{_SUBMISSION_LINKS[0]}.</p>
 """),
 }
 
@@ -156,9 +157,9 @@ def build_page_help_dialog(term: str, parent=None) -> QDialog:
     """构建页面指南弹窗（统一样式、可滚动）；供 show_page_help 与测试使用。"""
     title, body = PAGE_HELP[term]
     page, subtitle = _PAGE_META[term]
-    html = _wrap(page, subtitle, body,
-                 footer="Open <b>Guide</b> for the workflow overview.")
-    return _help_dialog(title, html, (640, 400), parent)
+    html = _wrap(page, subtitle, body)
+    height = 500 if term in ("page_review", "page_export") else 460
+    return _help_dialog(title, html, (640, height), parent)
 
 
 def show_page_help(term: str, parent=None):
@@ -169,31 +170,30 @@ def show_page_help(term: str, parent=None):
 # ---- 术语词条（就地解释）：统一弹窗样式 ----
 HELP = {
     "partial": ("Partial feature",
-                "<p>A partial feature extends beyond an end of your sequence. "
-                "<code>&lt;1</code> or <code>&gt;520</code> marks the incomplete "
-                "end; this is common for PCR amplicons.</p>"),
+                "<p>A feature can extend beyond a sequenced fragment even when the entire "
+                "query aligns. <code>&lt;1</code> marks an incomplete low end and "
+                "<code>&gt;520</code> an incomplete high end.</p>"),
     "codon_start": ("codon_start",
-                    "<p>Start of the first complete codon in a 5'-partial CDS: "
-                    "<b>1</b> skips no bases, <b>2</b> skips one, "
-                    "<b>3</b> skips two. Derived from the reference frame.</p>"),
-    "transl_table": ("transl_table (genetic code)",
-                     "<p>The genetic code used to translate a CDS, taken from "
-                     "the reference. Common codes: <b>1</b> standard, "
-                     "<b>12</b> alternative yeast, <b>4</b> mold mitochondria, "
-                     "<b>3</b> yeast mitochondria. Review any code-conflict warning.</p>"),
-    "identity": ("identity threshold",
-                 "<p>Whole-query identity to the reference. Below the threshold "
-                 "(default <b>97%</b>), the result is red and needs review. "
-                 "This can differ from BLAST's local identity. Change the "
-                 "threshold in <b>Settings</b>.</p>"),
+                    "<p>For a CDS missing its 5′ end, count from the first base in the coding "
+                    "direction. The first complete codon starts at base <b>1</b>, "
+                    "<b>2</b> or <b>3</b>. Check the frame against the reference.</p>"),
+    "transl_table": ("Genetic code (transl_table)",
+                     "<p>Check the reference genetic code before translating a CDS. "
+                     "Common codes include <b>1</b> (standard), <b>12</b> (alternative yeast), "
+                     "<b>4</b> (mold mitochondria) and <b>3</b> (yeast mitochondria).</p>"),
+    "identity": ("Identity threshold",
+                 "<p>MycoFACT checks nucleotide identity across CDS exons when present, "
+                 "or across the full alignment otherwise. BLAST identity can differ.</p>"
+                 "<p>Results below the threshold in <b>Settings</b> (default <b>97%</b>) "
+                 "need review.</p>"),
 }
 
 
 def build_term_help_dialog(term: str, parent=None) -> QDialog:
     """构建术语词条弹窗（统一样式）；供 show_help 与测试使用。"""
     title, body = HELP[term]
-    html = _wrap(title, "Glossary · what the term means in this tool", body)
-    return _help_dialog(title, html, (540, 300), parent)
+    html = _wrap(title, "Glossary", body)
+    return _help_dialog(title, html, (540, 260), parent)
 
 
 def show_help(term: str, parent=None):
@@ -204,44 +204,32 @@ def show_help(term: str, parent=None):
 # ---- 全软件使用指南（菜单 Guide）----
 APP_GUIDE = ("User Guide", f"""
 <h3>Before you start</h3>
-<p>Inspect Sanger traces (.ab1), trim low-quality ends, and prepare FASTA.
-Enter your NCBI contact email in <b>Settings</b>. Searches and reference downloads
-require internet access.</p>
-<h3>Four steps</h3>
-<ol>
-<li><b>Import &amp; BLAST:</b> paste DNA or load FASTA, then click <b>BLAST</b>.</li>
-<li><b>Select Reference:</b> check 1-5 close references per sequence;
-click <b>Start Annotation</b>.</li>
-<li><b>Review Annotation:</b> inspect issues and features; select <b>Use</b>
-for one result per sequence. Wait for edits to finish validation.</li>
-<li><b>Export Results:</b> click <b>Export Feature Table</b>. Upload the
-<code>.tbl</code> files or combined <code>all_features.tbl</code> with the matching
-FASTA in {_SUBMISSION_LINKS[0]}. Add organism and source details in the portal.</li>
-</ol>
-<h3>Status</h3>
-<p><b>Ready:</b> checks passed. <b>Warnings:</b> read the findings.
-<b>Needs review:</b> fix errors where possible; export asks you to accept remaining
-errors. <b>Awaiting validation:</b> wait; correct invalid cells before saving
-or exporting.</p>
+<p>Set your NCBI email in <b>Settings</b>. Use unique FASTA IDs and include the species when known.</p>
+<p>{_FASTA}</p>
+<h3>From FASTA to a feature table</h3>
+<table width="100%" cellspacing="0" cellpadding="3">
+<tr><td width="28%"><b>1 &nbsp; Import &amp; BLAST</b></td><td>Load FASTA or try <b>Example</b>, then click <b>BLAST</b>.</td></tr>
+<tr><td><b>2 &nbsp; Select Reference</b></td><td>Choose 1–5 matches and click <b>Start Annotation</b>.</td></tr>
+<tr><td><b>3 &nbsp; Review Annotation</b></td><td>Check issues and select <b>Use</b> for one result per sequence.</td></tr>
+<tr><td><b>4 &nbsp; Export Results</b></td><td><b>Export Results</b> saves <code>all_features.tbl</code>, an offline HTML report and a project.</td></tr>
+</table>
+<h3>Genome search</h3>
+{_GENOME}
+<h3>Review status</h3>
+{_STATUS}
 <h3>Save and resume</h3>
-<p><b>File &gt; Save / Save As</b> saves a JSON project; <b>Open</b> resumes it.
-The project and exported tables share one directory, initially
-<code>MycoFACT_out</code> beside the first loaded FASTA. Changing the output folder
-or using Save As updates the shared location.</p>
-<p>Opened results can be viewed and exported; re-annotate in step 2 to edit them.
-Keep <code>.mycofact-outputs.json</code> for repeat exports. If files conflict,
-choose another folder. Check <b>Log</b> for task failures.</p>
+<p><b>File → Save</b> stores your project. Use <b>Open</b> to resume saved alignments. For interrupted runs choose <b>File → Recover batch</b> and retry unfinished tasks.</p>
+<p>{_SUBMISSION_LINKS[0]} &nbsp; · &nbsp; {_SUBMISSION_LINKS[1]}</p>
 """)
 
-_APP_SUBTITLE = ("MycoFACT · from raw amplicon "
-                 "sequences to a BankIt-ready submission")
+_APP_SUBTITLE = "MycoFACT  /  User Guide"
 
 
 def build_app_guide_dialog(parent=None) -> QDialog:
     """构建全软件使用指南弹窗（菜单 Guide 的内容）。"""
     title, body = APP_GUIDE
-    html = _wrap(title, _APP_SUBTITLE, body)
-    return _help_dialog(title, html, (700, 560), parent)
+    html = _wrap("Annotate fungal markers", _APP_SUBTITLE, body)
+    return _help_dialog(title, html, (740, 680), parent)
 
 
 def show_app_guide(parent=None):

@@ -11,7 +11,7 @@ from typing import Callable
 from benchmark.common import DATA_DIR, SCENARIOS, ManifestRow, candidate_hits, read_manifest, species_of_record
 from benchmark.fetch_data import load_hits, load_query_record
 from fungal_annot import __version__
-from fungal_annot.core.blast_runner import BlastHit
+from fungal_annot.core.blast_runner import BlastHit, default_hits
 from fungal_annot.core.gb_fetcher import GbFetchError, fetch_gb_text
 from fungal_annot.core.models import SeqInput
 from fungal_annot.core.presets import get as get_preset
@@ -98,6 +98,7 @@ def run_one(
         preset=preset,
         scenario=scenario,
     )
+    cands = default_hits(cands, len(seq))
     if not cands:
         return {
             "accession": row.accession,
@@ -127,7 +128,7 @@ def run_one(
 
     with unittest.mock.patch("fungal_annot.services.pipeline.fetch_gb_text", fetch_wrapper):
         res = annotate_sequence(
-            SeqInput(seq_id=row.accession, seq=seq, gene_type=row.marker),
+            SeqInput(seq_id=row.accession, seq=seq, gene_type=row.marker, source_qualifiers={"organism": query_species}),
             cfg,
             hits=cands,
         )

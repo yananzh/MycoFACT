@@ -1,7 +1,5 @@
 """P3 参考选择页（§7.2 + 多参考对比）：命中表每行一个复选框，勾选即参与对比
 注释（1-5 个，默认勾前 N=Settings 的 default_refs，推荐第一行总在其中）；
-"View match" 弹窗查看/修改每条序列的参考 accession 列表（可手填，逗号分隔；
-清空则回落前 N 推荐命中）。
 注释按（序列 × 参考）成对执行，结果在审核页对比后采纳其一用于导出。"""
 import re
 
@@ -11,6 +9,9 @@ from PyQt6.QtWidgets import (QDialog, QDialogButtonBox, QHBoxLayout, QHeaderView
                              QProgressBar, QTableWidget, QTableWidgetItem,
                              QVBoxLayout, QWidget)
 
+from ...core.blast_runner import default_hits
+from ...core.genome_reference import target_species
+from ...core.gb_fetcher import GbFetchError
 from ..widgets.help import show_page_help
 from ..widgets.hit_table import HitTable
 
@@ -94,7 +95,10 @@ class PageReference(QWidget):
         right = QVBoxLayout()
         hits_header = QHBoxLayout()
         hits_header.addWidget(QLabel("BLAST hits"))
-        hits_header.addStretch(1)
+        self.coverage_note = QLabel()
+        self.coverage_note.setWordWrap(True)
+        self.coverage_note.setStyleSheet("color: #9a6700;")
+        hits_header.addWidget(self.coverage_note, 1)
         right.addLayout(hits_header)
         self.hit_table = HitTable()
         right.addWidget(self.hit_table, 1)
@@ -103,13 +107,8 @@ class PageReference(QWidget):
         body.addLayout(right, 2)
         layout.addLayout(body, 1)
 
-        # ---- 底部动作行：三按钮水平相邻（Help 不孤悬行尾）----
+        # ---- 底部动作行：按钮水平相邻（Help 不孤悬行尾）----
         btns = QHBoxLayout()
-        b_acc = QPushButton("View match")
-        b_acc.setToolTip("View and edit each sequence's reference accession(s) - "
-                         "clear a row to fall back to the recommended hits")
-        b_acc.clicked.connect(self._enter_accessions)
-        btns.addWidget(b_acc)
         self.b_annotate = QPushButton("Start Annotation")
         self.b_annotate.setObjectName("PrimaryButton")
         self.b_annotate.clicked.connect(self._start_annotate)
@@ -124,10 +123,20 @@ class PageReference(QWidget):
     def _default_n(self) -> int:
         """默认对比参考数（Settings 的 default_refs，夹在 1-5）。"""
         try:
-            n = int(str(self.win.settings.get("default_refs", 3) or 3))
+            n = int(str(self.win.settings.get("default_refs", MAX_REFS) or MAX_REFS))
         except (TypeError, ValueError):
-            n = 3
+            n = MAX_REFS
         return max(1, min(MAX_REFS, n))
+
+    def can_rescue(self, seq):
+        hits = self.win.hits.get(seq.seq_id)
+        if hits is None or default_hits(hits, len(seq.seq)) or (not hits and seq.gene_type in ("", "Generic", None)):
+            return False
+        cfg = self.win.make_config()
+        try:
+            return bool(cfg.online and cfg.email.strip() and target_species(seq, cfg, None)[0])
+        except GbFetchError:
+            return False
 
     # ---- 展示 ----
     def refresh(self):
@@ -141,11 +150,9 @@ class PageReference(QWidget):
         for s in self.win.sequences:
             hits = self.win.hits.get(s.seq_id)
             if hits and not self.win.selected_refs.get(s.seq_id):
-                self.win.selected_refs[s.seq_id] = [h.accession for h in hits[:self._default_n()]]
+                self.win.selected_refs[s.seq_id] = [h.accession for h in default_hits(hits, len(s.seq))[:self._default_n()]]
         pending = self.win._annotate_pending > 0
-        ready = (bool(self.win.sequences)
-                 and all(self.win.selected_refs.get(s.seq_id) for s in self.win.sequences)
-                 and not pending)       # 队列运行中不得重新点亮（防双重提交）
+        ready = self._ready_now()       # 队列运行中不得重新点亮（防双重提交）
         self.b_annotate.setEnabled(ready)
         if pending:
             tip = "Annotation queue is running - wait for it to finish."
@@ -153,11 +160,12 @@ class PageReference(QWidget):
             tip = ""
         else:
             tip = ("Every sequence needs at least one reference: check 1-5 hits per "
-                   "row (top-ranked ones are pre-checked).")
+                   "row or provide species and email for genome lookup.")
         self.b_annotate.setToolTip(tip)
         if self.seq_list.count():
             self.seq_list.setCurrentRow(0)
         else:
+            self.coverage_note.clear()
             self.hit_table.setRowCount(0)
 
     def _current_sid(self):
@@ -193,7 +201,7 @@ class PageReference(QWidget):
         else:
             if accession not in cur:
                 return
-            if len(cur) <= 1:
+            if len(cur) <= 1 and default_hits(hits, len(self.win.sequences[self.seq_list.currentRow()].seq)):
                 self.win.log("At least one reference must stay selected")
             else:
                 cur.remove(accession)
@@ -202,13 +210,14 @@ class PageReference(QWidget):
                                        + [a for a in cur if a not in order])
         self.win.mark_dirty()
         self.hit_table.sync_checks(self.win.selected_refs[sid])
+        self._highlight_recommended()
         self.b_annotate.setEnabled(self._ready_now())
         if self._ready_now():
             self.b_annotate.setToolTip("")
 
     def _ready_now(self) -> bool:
         return (bool(self.win.sequences)
-                and all(self.win.selected_refs.get(s.seq_id) for s in self.win.sequences)
+                and all(self.win.selected_refs.get(s.seq_id) or self.can_rescue(s) for s in self.win.sequences)
                 and self.win._annotate_pending == 0)
 
     def _highlight_recommended(self):
@@ -216,12 +225,19 @@ class PageReference(QWidget):
         row = self.seq_list.currentRow()
         if not (0 <= row < len(self.win.sequences)):
             return
-        hits = self.win.hits.get(self.win.sequences[row].seq_id)
-        if hits:
-            self.hit_table.mark_recommended(0)
+        seq = self.win.sequences[row]
+        hits = self.win.hits.get(seq.seq_id) or []
+        matches = default_hits(hits, len(seq.seq))
+        self.coverage_note.clear()
+        if matches:
+            self.hit_table.mark_recommended(hits.index(matches[0]))
+        elif seq.seq_id in self.win.hits and not self.win.selected_refs.get(seq.seq_id):
+            action = ("Start Annotation will search the same-species genome."
+                      if self.can_rescue(seq) else "Check species and email or select a reference manually.")
+            self.coverage_note.setText(("No eligible 100% match. " if hits else "No BLAST hits. ") + action)
 
     def _enter_accessions(self):
-        """View match 弹窗：逐行查看/修改参考 accession 列表——非空行手动指定
+        """参考编号弹窗：逐行查看/修改参考 accession 列表——非空行手动指定
         （至多 5 个），空行清掉选择并由 refresh 回落前 N 推荐命中。"""
         dlg = AccessionDialog(self.win.sequences, self.win.selected_refs, self)
         if not dlg.exec():
@@ -232,8 +248,9 @@ class PageReference(QWidget):
                 self.win.selected_refs[sid] = entries
                 self.win.log(f"[{sid}] references set to {', '.join(entries)} (manual)")
             else:
+                s = next(seq for seq in self.win.sequences if seq.seq_id == sid)
                 hits = self.win.hits.get(sid) or []
-                self.win.selected_refs[sid] = [h.accession for h in hits[:self._default_n()]]
+                self.win.selected_refs[sid] = [h.accession for h in default_hits(hits, len(s.seq))[:self._default_n()]]
                 self.win.log(f"[{sid}] references cleared - falls back to "
                              "recommended hits")
         self.win.mark_dirty()

@@ -7,6 +7,10 @@ import tempfile
 from pathlib import Path
 
 MANIFEST = ".mycofact-outputs.json"
+_REPORT = "annotation_report.html"
+_MARK = b"\n<!-- MycoFACT output checksums "
+_REPORT_FILES = {_REPORT, "all_features.tbl"}
+_LEGACY_FILES = _REPORT_FILES | {"annotation_summary.csv", "reference_metadata.csv", "validation_report.csv"}
 
 
 def _digest(data):
@@ -33,6 +37,22 @@ def publish_outputs(out_dir, texts):
             previous = data["files"]
         except (ValueError, AttributeError) as ex:
             raise OSError("Output manifest is invalid; select a new output directory") from ex
+    elif _REPORT in texts and (root / _REPORT).is_file() and not (root / _REPORT).is_symlink():
+        # The desktop report carries the checksums, so no separate manifest is needed.
+        original = (root / _REPORT).read_bytes()
+        body, sep, trailer = original.rpartition(_MARK)
+        try:
+            if not sep or not trailer.endswith(b" -->"):
+                raise ValueError
+            data = json.loads(trailer[:-4])
+            previous = data["files"]
+            if (data.get("version") != 1 or not isinstance(previous, dict)
+                    or not set(previous) <= _LEGACY_FILES or previous.get(_REPORT) != _digest(body)):
+                raise ValueError
+            previous[_REPORT] = _digest(original)
+        except (KeyError, ValueError, TypeError) as exc:
+            raise FileExistsError("Existing HTML report is unrelated or modified. "
+                                  "Choose another output directory.") from exc
     names = set(previous) | set(texts)
     for name in names:
         if not isinstance(name, str) or Path(name).name != name or name in (".", "..", MANIFEST):
@@ -49,6 +69,11 @@ def publish_outputs(out_dir, texts):
                                       "select another directory to preserve it")
     encoded = {name: text.encode("utf-8") for name, text in texts.items()}
     current = {"version": 1, "files": {name: _digest(body) for name, body in encoded.items()}}
+    embedded = _REPORT in encoded
+    if embedded:
+        if not set(encoded) <= _REPORT_FILES:
+            raise ValueError("Unexpected desktop report file")
+        encoded[_REPORT] += _MARK + json.dumps(current, sort_keys=True).encode() + b" -->"
     # This directory is created by us under the resolved output root. Verify its
     # containment before recursive temporary-file cleanup.
     stage = Path(tempfile.mkdtemp(prefix=".mycofact-stage-", dir=root)).resolve()
@@ -61,7 +86,8 @@ def publish_outputs(out_dir, texts):
         backup.mkdir()
         for name, body in encoded.items():
             (incoming / name).write_bytes(body)
-        (incoming / MANIFEST).write_text(json.dumps(current, indent=2), encoding="utf-8")
+        if not embedded:
+            (incoming / MANIFEST).write_text(json.dumps(current, indent=2), encoding="utf-8")
         installed, moved = [], []
         try:
             for name in [*sorted(names), MANIFEST]:
@@ -69,7 +95,7 @@ def publish_outputs(out_dir, texts):
                 if target.exists():
                     os.replace(target, backup / name)
                     moved.append(name)
-            for name in [*texts, MANIFEST]:
+            for name in (list(texts) if embedded else [*texts, MANIFEST]):
                 os.replace(incoming / name, root / name)
                 installed.append(name)
         except OSError as failure:

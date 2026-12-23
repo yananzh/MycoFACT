@@ -21,9 +21,10 @@ def _win_version_info_path() -> str:
     """
     src = Path("fungal_annot/__init__.py").read_text(encoding="utf-8")
     m = re.search(r'^__version__\s*=\s*"([^"]+)"', src, re.MULTILINE)
-    ver = m.group(1) if m else "0.0.0"
+    if not m:
+        raise ValueError("MycoFACT version missing")
+    ver = m.group(1)
     quad = ([int(p) for p in ver.split(".")] + [0, 0, 0, 0])[:4]
-    dotted = ".".join(str(x) for x in quad)
     # 0409/04B0 = 美国英语 + Unicode 代码页，对应 Translation(1033, 1200)
     body = f"""\
 VSVersionInfo(
@@ -43,13 +44,13 @@ VSVersionInfo(
                 StringStruct("CompanyName", "MycoFACT Project"),
                 StringStruct("FileDescription",
                              "MycoFACT - Fungal Feature Annotation & Comparison Tool"),
-                StringStruct("FileVersion", "{dotted}"),
+                StringStruct("FileVersion", "{ver}"),
                 StringStruct("InternalName", "MycoFACT"),
                 StringStruct("LegalCopyright",
                              "Copyright (C) {datetime.now().year} MycoFACT Project"),
                 StringStruct("OriginalFilename", "MycoFACT.exe"),
                 StringStruct("ProductName", "MycoFACT"),
-                StringStruct("ProductVersion", "{dotted}"),
+                StringStruct("ProductVersion", "{ver}"),
             ])
         ]),
         VarFileInfo([VarStruct("Translation", [1033, 1200])]),

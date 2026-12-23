@@ -13,6 +13,21 @@ class AlignmentError(Exception):
     pass
 
 
+class CoverageError(AlignmentError):
+    """A shorter reference or an unaligned query end."""
+
+    def __init__(self, message, *, length=0, ends=None, reverse=False):
+        self.diagnostics = {}
+        if length and ends is not None:
+            five, three = ends
+            aligned = length - five - three
+            self.diagnostics = dict(length=length, aligned=aligned, five=five, three=three,
+                                    orientation="reverse" if reverse else "forward")
+            message += (f" Aligned {aligned}/{length} bp ({aligned/length:.2%}), "
+                        f"5' unaligned {five} bp, 3' unaligned {three} bp.")
+        super().__init__(message)
+
+
 def revcomp(s: str) -> str:
     return str(Seq(s).reverse_complement())
 
@@ -106,10 +121,10 @@ def _blocks_and_map(alignment, ref_seq: str, query_used: str, reverse: bool = Fa
             parts.append(f"first {five} bp (5' end)")
         if three:
             parts.append(f"last {three} bp (3' end)")
-        raise AlignmentError(
+        raise CoverageError(
             "The query is not fully covered by the alignment: " + " and ".join(parts)
-            + " could not be aligned to the reference. Trim primer/vector/low-quality "
-            "ends from the sequence, or choose a closer reference.")
+            + " could not be aligned to the reference.", length=len(query_used),
+            ends=(five, three), reverse=reverse)
     blocks.sort()
     return blocks, d
 
@@ -122,13 +137,26 @@ def build_mapping(ref_seq: str, query_seq: str) -> Mapping:
     注意：不得对 alignments 对象调用 len()——end gap 置 0 时最优解数量是
     天文数字，len 会溢出；.score 与 [0] 均为惰性求值，安全。
     """
-    if len(ref_seq) < len(query_seq):
-        raise AlignmentError(
-            f"Reference ({len(ref_seq)} bp) is shorter than query ({len(query_seq)} bp): reference must cover the whole query")
+    if not ref_seq or not query_seq:
+        raise AlignmentError("Cannot align an empty sequence")
     al = _make_aligner()
     fwd = al.align(ref_seq, query_seq)
     qry_rc = revcomp(query_seq)
     rev = al.align(ref_seq, qry_rc)
+    if len(ref_seq) < len(query_seq):
+        reverse = rev.score > fwd.score
+        best = rev if reverse else fwd
+        ends = None
+        if best.score > 0:
+            span = best[0].coordinates[1]
+            ends = (int(span[0]), len(query_seq) - int(span[-1]))
+            if reverse:
+                ends = ends[::-1]
+        raise CoverageError(
+            f"Reference ({len(ref_seq)} bp) is shorter than query ({len(query_seq)} bp): "
+            "reference must cover the whole query.", length=len(query_seq), ends=ends, reverse=reverse)
+    if max(rev.score, fwd.score) <= 0:
+        raise AlignmentError("No local alignment found. Check the marker, species and input sequence.")
     if rev.score > fwd.score:
         blocks, d = _blocks_and_map(rev[0], ref_seq, qry_rc, reverse=True)
         m = Mapping(orientation="reverse", ref_to_query=d, blocks=blocks,

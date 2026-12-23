@@ -264,7 +264,7 @@ def parse_qblast_xml(xml: str, query_len: int) -> list[BlastHit]:
                 accession=_with_version(aln.accession, aln.hit_id, aln.hit_def),
                 title=aln.title or aln.hit_def,
                 pident=round(best_pid, 2),
-                qcovs=round(qcovs, 2),
+                qcovs=qcovs,
                 evalue=best_hsp.expect if best_hsp else 0.0,
                 subject_len=aln.length,
                 # legacy BLAST XML 的负链 HSP 以 sbjct_start > sbjct_end 报告，
@@ -295,7 +295,7 @@ def hit_issues(h: BlastHit, query_len: int | None = None) -> list[tuple[str, str
     if _LOW_QUALITY_RE.search(h.title or ""):
         issues.append(("low_quality", "Uncultured / environmental / MAG / synthetic record: "
                                       "its annotation is usually unreliable"))
-    if h.pident >= 100.0 and h.qcovs >= 99.95:
+    if h.pident >= 100.0 and h.qcovs == 100.0:
         issues.append(("identical", "Identical to the query - possibly your own record "
                                     "already in GenBank"))
     return issues
@@ -305,12 +305,21 @@ def is_ineligible(h: BlastHit, query_len: int | None = None) -> bool:
     return any(code in _INELIGIBLE for code, _ in hit_issues(h, query_len))
 
 
+def default_hits(hits, query_len):
+    """Keep ranked, eligible full-query matches only. Never pad with partial hits."""
+    unique = {}
+    for hit in hits:
+        if hit.qcovs == 100.0 and not is_ineligible(hit, query_len):
+            unique.setdefault(hit.accession, hit)
+    return list(unique.values())
+
+
 def rank_hits(hits: list[BlastHit], preset: GenePreset | None,
               query_len: int | None = None) -> list[BlastHit]:
     """参考排序（§6.1）。适合的命中在前、不适合的（参考过短 / 低质量记录）沉底；
     每一组内：
 
-    1. 满覆盖（qcovs≥99.95%）优先——BLAST 都没覆盖满的查询，局部比对多半也过不了；
+    1. 满覆盖（qcovs=100%）优先——BLAST 都没覆盖满的查询，局部比对多半也过不了；
     2. 在一致性（按覆盖度加权：pident × qcovs）"近似最优"的集合内，按注释线索排序
        （complete cds > partial cds，培养物/模式菌株，rRNA 的 RefSeq 加分）；
        线索不能压过明显更低的一致性；
@@ -341,8 +350,8 @@ def rank_hits(hits: list[BlastHit], preset: GenePreset | None,
     ineligible = [h for h in hits if is_ineligible(h, query_len)]
     ranked = []
     for pool in (eligible, ineligible):
-        full = [h for h in pool if h.qcovs >= 99.95]
-        partial = [h for h in pool if h.qcovs < 99.95]
+        full = [h for h in pool if h.qcovs == 100.0]
+        partial = [h for h in pool if h.qcovs != 100.0]
         ranked += order_group(full) + order_group(partial)
     return ranked
 

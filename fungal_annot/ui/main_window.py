@@ -11,6 +11,9 @@
 import os
 import re
 import hashlib
+import time
+import uuid
+from dataclasses import replace
 import json
 import math
 
@@ -22,9 +25,10 @@ from PyQt6.QtGui import QColor, QGuiApplication
 
 from ..core.blast_runner import BlastHit
 from ..core.models import Issue, SeqInput
+from ..core.consensus import compare
 from ..core.tbl_writer import tbl_text_from, write_fsa
 from ..core.validator import SEQID_MAX_LEN, SEQID_RE
-from ..services.pipeline import PipelineConfig
+from ..services.pipeline import PipelineConfig, needs_rescue
 from ..services.project_store import load_settings, save_settings, load_project, save_project
 from ..services.worker import AnnotateWorker, BlastWorker, TaskQueue
 from .pages.page_export import PageExport
@@ -60,7 +64,7 @@ class SettingsDialog(QDialog):
                   ("blast_concurrency", "Concurrent BLAST submissions (1-4)")]
         # 与 make_config 的兜底默认值保持一致（identity_threshold 空白会被误读为未设置）；
         # email 有意不在 defaults 里——字段留空，由用户填写
-        defaults = {"identity_threshold": "97", "default_refs": "3",
+        defaults = {"identity_threshold": "97", "default_refs": "5",
                     "blast_concurrency": "3"}
         placeholders = {"email": "your.name@host.org"}
         hints = {"email": "Fill in your own address - NCBI uses it to contact you "
@@ -120,7 +124,7 @@ class SettingsDialog(QDialog):
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("MycoFACT[*] - Fungal Feature Annotation & Comparison Tool")
+        self.setWindowTitle("MycoFACT - Fungal Feature Annotation & Comparison Tool")
         # 默认窗口大小：可用屏幕的 60%（夹在 860x560 与 1060x700 之间）；
         # 用户手动调整后由 QSettings 记忆，此默认值仅首次启动生效
         self.setMinimumSize(860, 560)
@@ -135,6 +139,10 @@ class MainWindow(QMainWindow):
 
         # ---- 状态 ----
         self.settings = load_settings()
+        self.recovery_dir = os.path.expanduser("~/.fungal_annot/recovery")
+        self._recovery_path = None
+        self._last_checkpoint = 0
+        self._batch_config = None
         self.sequences: list[SeqInput] = []
         self.hits: dict[str, list[BlastHit]] = {}
         # 多参考对比（2026-09-29）：每序列可选 1-5 个参考；results[seq_id] 是
@@ -209,6 +217,9 @@ class MainWindow(QMainWindow):
                                 ("Save", self._save_project), ("Save As", self._save_project_as)):
             act = file_menu.addAction(title)
             act.triggered.connect(callback)
+        file_menu.addSeparator()
+        file_menu.addAction("Recover batch…").triggered.connect(self._recover_batch)
+        file_menu.addAction("Retry failed or unfinished tasks").triggered.connect(self._retry_tasks)
         act = bar.addAction("Settings")
         act.triggered.connect(self._open_settings)
         act = bar.addAction("Guide")
@@ -251,6 +262,7 @@ class MainWindow(QMainWindow):
             event.ignore()
             return
         if self._blast_pending > 0 or self._annotate_pending > 0:
+            self._checkpoint(True)
             if not self._confirm_quit_with_tasks():
                 event.ignore()
                 return
@@ -408,14 +420,20 @@ class MainWindow(QMainWindow):
         if not variants:
             return None
         acc = self.chosen_ref.get(seq_id)
-        return acc if acc in variants else next(iter(variants))
+        if acc in variants:
+            return acc
+        return next((k for k in self.selected_refs.get(seq_id, []) if k in variants), min(variants))
+
+    def compare_references(self, sid):
+        seq = next((s for s in self.sequences if s.seq_id == sid), None)
+        organism = seq.source_qualifiers.get("organism", "") if seq else ""
+        return compare(self.results.get(sid, {}), self.selected_refs.get(sid, []), organism)
 
     def chosen_result(self, seq_id: str):
         return (self.results.get(seq_id) or {}).get(self.chosen_accession(seq_id) or "")
 
     def mark_dirty(self):
         self.dirty = True
-        self.setWindowModified(True)
 
     def invalidate_result(self, seq_id: str):
         self.confirmed.pop(seq_id, None)
@@ -442,7 +460,7 @@ class MainWindow(QMainWindow):
     def load_fasta_file(self, path: str):
         from Bio import SeqIO
         for rec in SeqIO.parse(path, "fasta"):
-            self.add_sequence(SeqInput(seq_id=str(rec.id), seq=str(rec.seq).upper()))
+            self.add_sequence(SeqInput.from_fasta(rec))
         self.log(f"Imported {path}")
 
     def add_sequence(self, s: SeqInput):
@@ -536,13 +554,58 @@ class MainWindow(QMainWindow):
             auto_partial=bool(st.get("auto_partial", True)))
 
     # ---- 后台任务 ----
+    def _checkpoint(self, force=False):
+        # A separate local snapshot never overwrites an exported or manually saved project.
+        if not self.sequences or not self._recovery_path:
+            return
+        if not force and time.monotonic() - self._last_checkpoint < 5:
+            return
+        try:
+            os.makedirs(self.recovery_dir, exist_ok=True)
+            self._write_project(self._recovery_path)
+            self._last_checkpoint = time.monotonic()
+        except (OSError, ValueError, TypeError) as exc:
+            self.log(f"Recovery snapshot skipped: {exc}")
+
+    def _begin_batch(self):
+        if not self._recovery_path:
+            name = time.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:8] + ".json"
+            self._recovery_path = os.path.join(self.recovery_dir, name)
+        self._checkpoint(True)
+
+    def _recover_batch(self):
+        path, _ = QFileDialog.getOpenFileName(self, "Recover batch", self.recovery_dir,
+                                              "MycoFACT project (*.json)")
+        if path and self._open_project(path=path):
+            self.project_path = ""
+            self.page_export.reset_directory("")
+            self.mark_dirty()
+            self.log("Recovered snapshot. Retry failed or unfinished tasks from File.")
+
+    def _retry_tasks(self):
+        if self._blast_pending or self._annotate_pending:
+            self.log("Wait for the current batch to finish.")
+            return
+        if any(s.seq_id not in self.hits and not self.selected_refs.get(s.seq_id)
+               for s in self.sequences):
+            self.start_blast()
+            return
+        self.page_reference.refresh()
+        if self.page_reference._ready_now():
+            self.start_annotation(retry=True)
+        else:
+            self.log("Check reference choices, organism and email on step 2.")
+
     def start_blast(self):
+        if self._blast_pending or self._annotate_pending:
+            return
+        self._begin_batch()
         self.blast_queue.reset()
         self._blast_pending = 0
         self._blast_running.clear()
         gen = self.blast_queue.gen
         for s in self.sequences:
-            if s.seq_id in self.hits:
+            if s.seq_id in self.hits or self.selected_refs.get(s.seq_id):
                 continue
             self.blast_queue.submit(BlastWorker(s, self.make_config(),
                                                 self.blast_queue, gen))
@@ -557,37 +620,62 @@ class MainWindow(QMainWindow):
             self.page_import.progress.setMaximum(self._blast_pending)
             self.page_import.progress.setValue(0)
 
-    def start_annotation(self):
+    def start_annotation(self, retry=False):
         """按（序列 × 选中参考）成对提交：同一序列对多个参考各注释一次，
         结果按 ref_key 落账，供审核页对比与采纳。"""
+        if self._blast_pending or self._annotate_pending or not self.page_review.flush_validation():
+            return
         self.page_review.clear_edits()
-        for s in self.sequences:
-            self.invalidate_result(s.seq_id)
-            self.results.pop(s.seq_id, None)
-            self.chosen_ref.pop(s.seq_id, None)
+        if not retry:
+            for s in self.sequences:
+                self.invalidate_result(s.seq_id)
+                self.results.pop(s.seq_id, None)
+                self.chosen_ref.pop(s.seq_id, None)
+        self._begin_batch()
         self.annotate_queue.reset()
         self._annotate_pending = 0
         gen = self.annotate_queue.gen
+        self._batch_config = batch_config = self.make_config()
         for s in self.sequences:
             selected = (self.selected_refs.get(s.seq_id) or [])[:5]
+            existing = self.results.get(s.seq_id, {})
+            def done(key):
+                return key in existing and (existing[key].status != "red" or
+                    not any(i.code in ("pipeline", "worker_failed") for i in existing[key].issues))
+            if retry and "Genome" in existing and not done("Genome"):
+                existing.pop("Genome")
+                if self.chosen_ref.get(s.seq_id) == "Genome":
+                    self.chosen_ref.pop(s.seq_id, None)
+            if not selected and self.page_reference.can_rescue(s):
+                if retry and done("Genome"):
+                    continue
+                self.annotate_queue.submit(AnnotateWorker(
+                    s, replace(batch_config, genome_only=True), self.annotate_queue, gen,
+                    hits=self.hits[s.seq_id], ref_key="Genome"))
+                self._annotate_pending += 1
+                continue
             if not selected:
                 self.log(f"[{s.seq_id}] no reference chosen - skipped")
                 continue
-            for acc in selected:
+            for acc in dict.fromkeys(selected):
+                if retry and done(acc):
+                    continue
+                if self.chosen_ref.get(s.seq_id) == acc:
+                    self.chosen_ref.pop(s.seq_id, None)
                 # 行内勾选存的是 accession：与已知命中匹配时按命中走
                 # （保留 BLAST HSP 窗口截取信息），否则走直接下载通道（§6.1）
                 hit = next((h for h in self.hits.get(s.seq_id, [])
                             if h.accession == acc), None)
                 hits = [hit] if hit is not None else None
                 ref_acc = None if hit is not None else acc
-                self.annotate_queue.submit(AnnotateWorker(s, self.make_config(),
+                self.annotate_queue.submit(AnnotateWorker(s, replace(batch_config, online=False),
                                                           self.annotate_queue, gen,
                                                           hits=hits,
                                                           reference_gb_text=self.local_references.get(acc),
                                                           reference_accession=ref_acc,
                                                           ref_key=acc))
                 self._annotate_pending += 1
-        if self._annotate_pending == 0:
+        if self._annotate_pending == 0 and not self._queue_rescues():
             self.log("Nothing to annotate.")
             self.page_reference.on_queue_finished()
         else:
@@ -623,6 +711,7 @@ class MainWindow(QMainWindow):
         三条路径严格对称——否则 pending 永不归零，Start 按钮永久禁用。"""
         self.update_summary()
         self._blast_pending -= 1
+        self._checkpoint(self._blast_pending <= 0)
         self.page_import.progress.setValue(
             self.page_import.progress.maximum() - max(self._blast_pending, 0))
         self.page_import.refresh()           # 清单里该序列的 BLAST 状态即时更新
@@ -641,8 +730,6 @@ class MainWindow(QMainWindow):
         if any(s.seq_id == seq_id for s in self.sequences):
             self.invalidate_result(seq_id)
             self.results.setdefault(seq_id, {})[ref_key] = result
-            # 首个返回者默认采纳（按排名序提交，通常即推荐命中）；可随后在审核页改采
-            self.chosen_ref.setdefault(seq_id, ref_key)
         self._after_annotate_task()
 
     def _on_annotate_failed(self, gen: int, seq_id: str, ref_key: str, message: str):
@@ -667,12 +754,13 @@ class MainWindow(QMainWindow):
         self._after_annotate_task()
 
     def _reconcile_chosen(self):
-        """队列排空后校正采纳者：采纳的 variant 失败/被跳过时回落到首个可用者。"""
+        """Only choose after all workers finish. Preserve an explicit selection."""
         for sid, variants in self.results.items():
             if not variants:
                 self.chosen_ref.pop(sid, None)
             elif self.chosen_ref.get(sid) not in variants:
-                self.chosen_ref[sid] = next(iter(variants))
+                assessment = self.compare_references(sid)
+                self.chosen_ref[sid] = assessment.recommended or assessment.order[0]
 
     def _reconcile_gene_types(self):
         """从采纳的 variant 校正序列的基因型标签（GUI 线程落账）。
@@ -688,14 +776,43 @@ class MainWindow(QMainWindow):
             if gt:
                 s.gene_type = gt
 
+    def _queue_rescues(self):
+        cfg = self._batch_config
+        if not cfg or self.annotate_queue.cancel_requested:
+            return False
+        for seq in self.sequences:
+            sid = seq.seq_id
+            selected = self.selected_refs.get(sid, [])
+            results = self.results.get(sid, {})
+            if (not selected or "Genome" in results or not set(selected) <= results.keys()
+                    or any(a in self.local_references for a in selected)
+                    or not needs_rescue(seq, cfg, results)):
+                continue
+            hints = [h for h in self.hits.get(sid, []) if h.accession in selected]
+            self.annotate_queue.submit(AnnotateWorker(
+                seq, replace(cfg, genome_only=True), self.annotate_queue,
+                self.annotate_queue.gen, hits=hints, ref_key="Genome"))
+            self._annotate_pending += 1
+        if self._annotate_pending:
+            bar = self.page_reference.progress
+            bar.setMaximum(bar.maximum() + self._annotate_pending)
+        return bool(self._annotate_pending)
+
     def _after_annotate_task(self):
         self.update_summary()
         self._annotate_pending -= 1
+        self._checkpoint()
         self.page_reference.progress.setValue(
             self.page_reference.progress.maximum() - max(self._annotate_pending, 0))
         if self._annotate_pending <= 0:
+            if self._queue_rescues():
+                return
             self._reconcile_chosen()
             self._reconcile_gene_types()
+            self._checkpoint(True)
+            self.update_summary()
+            if self.stack.currentIndex() == 2:
+                self.page_review.refresh()
             self.page_reference.on_queue_finished()
 
     def _on_worker_progress(self, queue: TaskQueue, gen: int, seq_id: str,
@@ -710,6 +827,8 @@ class MainWindow(QMainWindow):
     def _abandon_queues(self):
         """丢弃当前项目态（New/Open/Clear 公共路径）：取消两个队列并作废在途回调，
         迟到的 finished/failed 不会写进新项目数据、也不会消耗新批次的计数。"""
+        self._recovery_path = None
+        self._batch_config = None
         self.blast_queue.invalidate()
         self.annotate_queue.invalidate()
         self._blast_pending = 0
@@ -728,6 +847,7 @@ class MainWindow(QMainWindow):
                 self.page_review.flush_validation()
             self.blast_queue.set_max_threads(self._blast_concurrency())
             self.page_import.refresh()
+            self.page_reference.refresh()
             self.log("Settings saved.")
 
     def _flag_loaded_results_for_reannotation(self):
@@ -795,7 +915,6 @@ class MainWindow(QMainWindow):
         self.page_export.reset_directory(output_directory)
         self.log(f"Saved project: {path}")
         self.dirty = False
-        self.setWindowModified(False)
         return True
 
     def _write_project(self, path: str):
@@ -817,8 +936,7 @@ class MainWindow(QMainWindow):
         """
         if not self.page_review.flush_validation():
             return "fix the invalid annotation edits on step 3 first"
-        name = os.path.basename(self.project_path) if self.project_path \
-            else "MycoFACT_project.json"
+        name = "MycoFACT_project.json"
         target = os.path.join(out_dir, name)
         same = bool(self.project_path) and \
             os.path.normcase(os.path.abspath(self.project_path)) == \
@@ -838,7 +956,6 @@ class MainWindow(QMainWindow):
             return str(ex)
         self.project_path = target
         self.dirty = False
-        self.setWindowModified(False)
         self.log(f"Saved project: {target}")
         return ""
 
@@ -856,11 +973,11 @@ class MainWindow(QMainWindow):
         self.project_path = None
         self.go_page(0)
         self.dirty = False
-        self.setWindowModified(False)
         return True
 
-    def _open_project(self, checked=False):
-        path, _ = QFileDialog.getOpenFileName(self, "Open project", "",
+    def _open_project(self, checked=False, path=None):
+        if not path:
+            path, _ = QFileDialog.getOpenFileName(self, "Open project", "",
                                              "MycoFACT project (*.json)")
         if not path:
             return False
@@ -894,6 +1011,7 @@ class MainWindow(QMainWindow):
         self.task_log = list(workspace.get("task_log", []))
         self.page_export.reset_directory(os.path.dirname(os.path.abspath(path)))
         self.page_import.import_box.setPlainText(workspace.get("import_text", ""))
+        self.page_review.flush_validation()
         # Legacy booleans cannot identify the reference or result that was accepted.
         self.confirmed = {sid: token for sid, token in self.confirmed.items()
                           if isinstance(token, str) and self.is_confirmed(sid)}
@@ -901,7 +1019,6 @@ class MainWindow(QMainWindow):
         self.go_page(2 if any(self.results.values()) else 0)
         self.log(f"Opened project: {path}")
         self.dirty = False
-        self.setWindowModified(False)
         return True
 
     def _show_log(self):

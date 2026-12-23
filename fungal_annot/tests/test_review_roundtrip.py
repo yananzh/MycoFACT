@@ -182,8 +182,9 @@ def test_gui_export_reflects_just_made_edit(window, tmp_path,
                         staticmethod(lambda *a, **k: QMessageBox.StandardButton.Ok))
     page_export._export()
 
-    text = (out / "x1.tbl").read_text(encoding="utf-8")
+    text = (out / "all_features.tbl").read_text(encoding="utf-8")
     assert "edited_marker" in text
+    assert "edited_marker" in (out / "annotation_report.html").read_text(encoding="utf-8")
     res = window.results["x1"]["REF00001.1"]
     assert text == write_tbl(res.features, "x1")
 
@@ -216,5 +217,8 @@ def test_gui_export_skips_zero_feature_sequence(window, tmp_path,
                                      or QMessageBox.StandardButton.Ok))
     page_export._export()
 
-    assert sorted(p.name for p in out.glob("*.tbl")) == ["all_features.tbl", "ok1.tbl"]
+    assert sorted(p.name for p in out.glob("*.tbl")) == ["all_features.tbl"]
+    combined = (out / "all_features.tbl").read_text(encoding="utf-8")
+    assert ">Feature ok1" in combined and "none1" not in combined
+    assert "none1" in (out / "annotation_report.html").read_text(encoding="utf-8")
     assert shown and "none1" in shown[0]

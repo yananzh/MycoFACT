@@ -6,6 +6,7 @@ import sys
 
 from Bio import SeqIO
 
+from . import __version__
 from .core.models import SeqInput
 from .core.presets import load_presets
 from .services.pipeline import PipelineConfig, annotate_sequence, write_outputs
@@ -25,7 +26,7 @@ def load_fasta(path: str) -> list[SeqInput]:
     seqs = []
     try:
         for rec in SeqIO.parse(path, "fasta"):
-            seqs.append(SeqInput(seq_id=str(rec.id), seq=str(rec.seq).upper()))
+            seqs.append(SeqInput.from_fasta(rec))
     except ValueError as ex:    # SeqInput 的核苷酸字符集校验（gap 等非法字符）
         raise SystemExit(f"Invalid sequence in FASTA {path}: {ex}")
     except OSError as ex:       # 路径不存在/是目录等 → 同样给出友好退出而非 traceback
@@ -40,6 +41,7 @@ def main(argv=None) -> int:
         prog="mycofact",
         description="MycoFACT - fungal feature annotation & comparison tool "
                     "(reference annotation transfer)")
+    p.add_argument("--version", action="version", version=f"MycoFACT {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     r = sub.add_parser("run", help="FASTA -> annotation transfer -> .tbl/.fsa + combined "

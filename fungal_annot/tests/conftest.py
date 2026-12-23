@@ -46,10 +46,11 @@ def _make_cds(length: int) -> str:
 
 
 @pytest.fixture
-def window(qtbot):
+def window(qtbot, tmp_path):
     """四页向导主窗口（离屏渲染）。UI 测试共用，避免每个文件各写一份夹具。"""
     from fungal_annot.ui.main_window import MainWindow
     win = MainWindow()
+    win.recovery_dir = str(tmp_path / "recovery-cache")
     win._confirm_discard_changes = lambda: True
     qtbot.addWidget(win)
     yield win

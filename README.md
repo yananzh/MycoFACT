@@ -22,7 +22,7 @@ English | [简体中文](./README.zh-CN.md)
 reference record, and its GenBank annotations are transferred onto your query sequences
 along the alignment coordinates — producing the five-column feature tables (.tbl) ready
 for submission. The CLI additionally emits paired .fsa files and a validation report;
-the GUI exports .tbl only.
+the GUI saves a combined feature table, an offline HTML report and the project.
 
 Tailored presets cover the common markers: 5.8S, LSU, SSU, tef1, rpb1, rpb2, tub2,
 tub1, act, cal, chs, gapdh, his3, tsr1, mcm7, plus mitochondrial markers (mtLSU, mtSSU,
@@ -46,9 +46,7 @@ whitelist, codon table taken from the reference record).
 3. **Annotation review** — the transferred feature table is editable; every edit is
    revalidated instantly, an alignment view assists checking, and red-flagged items must
    be manually acknowledged.
-4. **Validation & export** — a five-column feature table per sequence plus a combined
-   multi-record feature table (GUI writes `.tbl` only; the CLI additionally emits paired
-   `.fsa` files and a validation report CSV).
+4. **Validation & export** — click **Export Results** to save the three files described below.
 
 A horizontal step bar at the top of the window lets you jump to any unlocked step, and
 projects can be saved (JSON) and resumed at any time. BLAST and parsing run in background
@@ -66,6 +64,58 @@ threads, so the UI stays responsive.
   hits. The CLI also accepts an accession or a local GenBank reference.
 - **Instant revalidation of edits** — red-flagged items require manual confirmation
   before export.
+
+### Genome fallback for incomplete query coverage
+
+With an NCBI contact email configured, both the GUI and CLI automatically search
+NCBI Gene, then Protein (CDS only), then annotated Assembly GFF3 files when
+the regular reference is too short or leaves a query end unaligned. Both
+`histone 3` and `histone H3` select `his3`. Supply the sample species in the FASTA header,
+for example `>sample1 [organism=Saccharomyces cerevisiae]`, or use
+`--organism "Saccharomyces cerevisiae"` in the CLI. Conflicting species block
+fallback. A species inferred from the reference requires manual confirmation (red).
+
+Up to six windows per source are checked from the first 30 Gene records,
+20 Protein records and five annotated assemblies. GeneID, protein_id or locus_tag
+links the target to its GenBank annotation. Ambiguous transcript models are skipped
+and tied best loci are rejected. Genome results carry at least a warning and show
+the accession and interval. Full query alignment, partial flags, translation,
+splice and identity checks still apply. No query bases are added. Offline
+`--ref-gb` and unrecognized markers skip online fallback. Assemblies without
+verifiable annotations cannot be used for transfer.
+
+### Review and recovery (v0.5.0)
+
+Use **Compare structures** to inspect strand, partial ends and boundaries on the query axis.
+Orange marks differences. Hover over Identity for BLAST, alignment, CDS and protein values.
+Grades describe evidence. A requires independent corroboration, B has limited support,
+C needs review and D has errors. They never relax the nucleotide or translation checks.
+CDS-only annotations and longer genes are allowed. Opposite strands, overlapping CDS
+segments and CDS outside the corresponding gene are errors.
+
+Use **File → Recover batch** and **Retry failed or unfinished tasks** after interruption.
+Snapshots contain sequence data and stay under `~/.fungal_annot/recovery` outside exports.
+Keep them private and remove old snapshots when no longer needed. BLAST retry fills missing
+queries first. Check step 2 before resuming annotation. Genome lookup runs once per query
+when the regular pool fails or no eligible hit is found, given species, email and marker.
+Each candidate must pass validation. Ties in alignment identity require review and differences
+of at most 0.5 percentage points are flagged. Manual and local references remain explicit choices.
+
+### Comparing references (v0.5.0)
+
+Step 2 selects up to five references by default (adjustable from 1 to 5). Both the GUI and automatic CLI searches select only eligible hits with exactly 100% query coverage. When none qualify, supply species and email for genome lookup.
+**Recommended** is a suggestion. **Use** controls export. A recheck does not replace a manual choice.
+
+- **Support** counts eligible reference rows matching both gene boundaries and target structure. It compares strand,
+  segment coordinates, partial flags and CDS frame. Hover for splice, frame and identity details.
+- For ranking, shared accession, BioSample, assembly, strain or identical reference DNA (including reverse
+  complements) count once. Conflicting duplicates abstain. Missing metadata can hide relationships.
+  Support is not a probability of correctness.
+- Red, pending, Generic and missing-target results cannot vote. Rankings use structure support,
+  validation status, warning count, marker evidence, species match, nucleotide and protein identity,
+  then input order and accession. Review any lack of majority. Different markers are not pooled.
+- Missing CDS or rRNA targets are flagged red for known markers. **View alignment** shows
+  unmatched ends in input orientation. Reports separate local alignment coverage from BLAST qcovs.
 
 ## Installation
 
@@ -100,12 +150,11 @@ python main.py
 
 Enter your NCBI email in **Settings**, load FASTA (or click **Example**), then click
 **BLAST**. Select references, review the annotations, and export the `.tbl` files.
-Use **View match** on step 2 to adjust reference accessions if needed.
+Select the hits to compare in step 2, then use **Export Results** in step 4.
 
 Use **Save / Save As** to save a JSON project and **Open** to resume it. The project
 includes imported sequences, unimported text, references, results, confirmations,
-settings, and the task log. Restored annotations are read-only until re-annotated
-because alignment context is not serialized. **Log** retains task messages and
+settings, and the task log. New projects save alignment snapshots for offline editing and revalidation. Older results without snapshots remain read-only. **Log** retains task messages and
 failure details. Exporting saves the project file into the output folder
 automatically, so a session that ends with an export closes without a save prompt;
 Closing or replacing a modified project that was not exported offers
@@ -151,11 +200,12 @@ python main.py presets
 
 | File | Description |
 | ---- | ----------- |
-| `<SeqID>.tbl` + `<SeqID>.fsa` | Feature table and paired FASTA per sequence |
-| `all_features.tbl` | All annotated records' `>Feature` blocks combined into a single multi-record file, uploadable as a whole to BankIt (omitted when no sequence produced features) |
-| `MycoFACT_project.json` | Project file written into the output folder by every GUI export (keeps its earlier name when the project was saved before), so the run can be reopened with **Open** |
-| `validation_report.csv` | Overall validation report |
-| `.mycofact-outputs.json` | Internal output manifest; keep it in the output directory, do not upload it to BankIt |
+| `all_features.tbl` | One combined table of selected features. Omitted when no features can be exported. |
+| `MycoFACT_project.json` | Reopen the project with **Open**. |
+| `annotation_report.html` | Offline searchable review of features, coordinates, reference comparisons and findings. |
+
+Keep the HTML report in place for repeat exports. It contains checksums to protect modified files.
+The CLI retains per-sequence .tbl and .fsa files, its summary validation CSV and a separate output manifest.
 
 Exports are staged before replacing the previous batch. Re-exporting into the same
 directory updates unchanged files listed in the manifest and removes obsolete outputs,

@@ -36,7 +36,7 @@ def parse_pasted_input(text: str) -> list[SeqInput]:
         records = list(SeqIO.parse(io.StringIO(text), "fasta"))
         if not records:
             raise ValueError("No FASTA entries found in the input.")
-        return [SeqInput(seq_id=str(r.id), seq=str(r.seq).upper()) for r in records]
+        return [SeqInput.from_fasta(r) for r in records]
     clean = "".join(text.split()).upper()
     bad = set(clean) - _DNA_CHARS
     if bad:
@@ -198,9 +198,9 @@ class PageImport(QWidget):
         layout.addLayout(row)
 
         # ---- 已导入序列清单：BLAST 状态 / 单条删除 / 双击 Seq ID 改名 ----
-        self.seq_table = QTableWidget(0, 5)
+        self.seq_table = QTableWidget(0, 6)
         self.seq_table.setHorizontalHeaderLabels(
-            ["Seq ID", "Length (bp)", "Marker", "BLAST", ""])
+            ["Seq ID", "Species", "Length (bp)", "Marker", "BLAST", ""])
         self.seq_table.verticalHeader().setVisible(False)
         self.seq_table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.seq_table.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
@@ -212,10 +212,14 @@ class PageImport(QWidget):
             0, QHeaderView.ResizeMode.Stretch)
         self.seq_table.horizontalHeader().setDefaultAlignment(
             Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
-        self.seq_table.setColumnWidth(1, 90)
+        self.seq_table.horizontalHeader().setSectionResizeMode(
+            1, QHeaderView.ResizeMode.Stretch)
+        self.seq_table.horizontalHeaderItem(1).setToolTip(
+            "Species from the FASTA header, e.g. [organism=Colletotrichum karstii]")
         self.seq_table.setColumnWidth(2, 90)
         self.seq_table.setColumnWidth(3, 90)
-        self.seq_table.setColumnWidth(4, 34)
+        self.seq_table.setColumnWidth(4, 90)
+        self.seq_table.setColumnWidth(5, 34)
         self.seq_table.setMinimumHeight(110)
         self.seq_table.itemChanged.connect(self._on_seq_item_changed)
         layout.addWidget(self.seq_table, 1)
@@ -285,10 +289,10 @@ class PageImport(QWidget):
 
     # ---- 序列清单 ----
     def _refresh_seq_table(self):
-        """重建清单（ID/长度/Marker/BLAST 状态/删除）；签名未变则跳过。"""
+        """重建清单（ID/物种/长度/Marker/BLAST 状态/删除）；签名未变则跳过。"""
         self.seq_table.setVisible(bool(self.win.sequences))
         running = self.win._blast_running
-        sig = [(s.seq_id, len(s.seq), s.gene_type or "auto-detect",
+        sig = [(s.seq_id, s.source_qualifiers.get("organism") or "-", len(s.seq), s.gene_type or "auto-detect",
                 "done" if s.seq_id in self.win.hits
                 else "running…" if s.seq_id in running else "-")
                for s in self.win.sequences]
@@ -303,10 +307,12 @@ class PageImport(QWidget):
             id_item.setToolTip("Double-click to rename - hits, results and the "
                                "confirmation state move with the new name")
             self.seq_table.setItem(row, 0, id_item)
-            for col, value in ((1, str(len(s.seq))), (2, s.gene_type or "auto-detect")):
-                item = QTableWidgetItem(value)
+            for col, value in enumerate(sig[row][1:4], start=1):
+                item = QTableWidgetItem(str(value))
                 item.setFlags(item.flags() & ~Qt.ItemFlag.ItemIsEditable)
-                if col == 2:
+                if col == 1:
+                    item.setToolTip(value if value != "-" else "No [organism=...] tag in the FASTA header")
+                elif col == 3:
                     item.setToolTip(MARKER_HINT)
                 self.seq_table.setItem(row, col, item)
             if s.seq_id in self.win.hits:
@@ -318,12 +324,12 @@ class PageImport(QWidget):
             else:
                 st = QTableWidgetItem("-")
             st.setFlags(st.flags() & ~Qt.ItemFlag.ItemIsEditable)
-            self.seq_table.setItem(row, 3, st)
+            self.seq_table.setItem(row, 4, st)
             btn = QToolButton()
             btn.setText("✕")
             btn.setToolTip(f"Remove {s.seq_id} (with its hits, results and confirmations)")
             btn.clicked.connect(lambda _=False, sid=s.seq_id: self._remove_one(sid))
-            self.seq_table.setCellWidget(row, 4, btn)
+            self.seq_table.setCellWidget(row, 5, btn)
         self._loading_table = False
 
     def _revert_cell(self, row: int, col: int, text: str):

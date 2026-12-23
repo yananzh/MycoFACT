@@ -4,21 +4,24 @@
 import os
 import re
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from Bio.Data.CodonTable import TranslationError
 
-from ..core.align_mapper import AlignmentError, build_mapping
-from ..core.blast_runner import BlastError, rank_hits, run_blast
+from ..core.align_mapper import AlignmentError, CoverageError, build_mapping
+from ..core.blast_runner import BlastError, default_hits, rank_hits, run_blast
+from ..core.consensus import compare, record_evidence
 from ..core.feature_parser import extract_features
 from ..core.feature_transfer import transfer_features
 from ..core.gb_fetcher import GbFetchError, fetch_gb_text, parse_gb
+from ..core.genome_reference import LookupCache, find_genome, target_species
 from ..core.models import Issue, Provenance, SeqInput
 from ..core.presets import detect_from_titles, get as get_preset
-from ..core.tbl_writer import (has_feature_lines, tbl_text_from, write_combined_tbl,
+from ..core.tbl_writer import (diagnostic_fields, has_feature_lines, tbl_text_from, write_combined_tbl,
                                write_fsa, write_report_csv)
 from ..core.validator import status_of, validate
 from .output_store import publish_outputs
+from .reports import ReviewReports
 
 
 @dataclass
@@ -35,6 +38,8 @@ class PipelineConfig:
     auto_partial: bool = True
     user_transl_table: int | None = None
     online: bool = True
+    genome_only: bool = False
+    lookup_cache: LookupCache = field(default_factory=LookupCache, repr=False, compare=False)
 
     def __post_init__(self):
         if not math.isfinite(self.identity_threshold) or not 0 <= self.identity_threshold <= 100:
@@ -43,7 +48,7 @@ class PipelineConfig:
 
 @dataclass
 class AnnotateDetail:
-    """P4 审核页编辑后即时重验所需的对齐上下文（不随项目文件序列化）。"""
+    """P4 审核页编辑后即时重验所需的对齐上下文（v3 项目保存比对快照）。"""
     mapping: object = None
     ref_features: list = field(default_factory=list)
     ref_seq: str = ""
@@ -77,6 +82,7 @@ class SeqResult:
             "gene_type": "",
             "status": self.status,
             "n_features": len(self.features),
+            **diagnostic_fields(p),
             "source": p.source,
             "reference": p.reference,
             "region": p.region,
@@ -88,58 +94,56 @@ class SeqResult:
         }
 
 
-MAX_REFERENCE_ATTEMPTS = 3   # 排名靠前的命中没有目标注释时，最多依次尝试的参考数
+MAX_REFERENCE_ATTEMPTS = 5
 
 
-def _has_target_annotation(rec, preset) -> bool:
-    """参考是否带有可迁移的注释（仅有 gene 或 source 不算）。preset 未知时放宽为
-    "有 source 以外的任何 feature"。"""
-    if preset is not None:
-        return any(f.ftype != "gene" for f in extract_features(rec, preset))
-    return any(f.type not in ("source", "gene") for f in rec.features)
+def needs_rescue(seq, cfg, variants):
+    if not (cfg.online and cfg.email.strip() and variants and
+            all(r.status == "red" for r in variants.values())):
+        return False
+    try:
+        return bool(target_species(seq, cfg, None)[0])
+    except GbFetchError:
+        return False
 
 
-def _fetch_blast_reference(hits, query_seq: str, cfg: PipelineConfig, preset):
-    """按排名取参考，跳过没有目标注释或无法完整覆盖比对的记录（下载失败的候选同样跳过）。
-
-    返回 (记录, 所选命中, region, mapping_or_none, 被跳过的 (accession, reason) 列表)。
-    没有任何候选既带注释又能比对时保持原行为：用首个成功下载的候选（后续校验会报红），
-    但保留在其之前因下载失败而跳过的候选；首个候选的下载错误仍原样上抛。
-    """
-    L = len(query_seq)
-    first, first_skipped, first_error, skipped = None, [], None, []
-    for hit in hits[:MAX_REFERENCE_ATTEMPTS]:
-        # 长参考（基因组级）按 HSP 窗口截取（§6.2）
-        window = None
-        if hit.subject_len > max(4 * L, 20000):
-            window = (hit.subject_start, hit.subject_end)
-        try:
-            text, region = fetch_gb_text(hit.accession, email=cfg.email,
-                                         api_key=cfg.api_key, window=window,
-                                         flank=cfg.window_flank,
-                                         max_window=cfg.max_window,
-                                         cache_dir=cfg.cache_dir,
-                                         seq_len=hit.subject_len or None)
-            rec = parse_gb(text, region)
-        except GbFetchError as ex:
-            first_error = first_error or ex
-            skipped.append((hit.accession, "fetch_error"))
-            continue
-        if first is None:
-            first = (rec, hit, region, None)
-            first_skipped = list(skipped)
-        if not _has_target_annotation(rec, preset):
-            skipped.append((hit.accession, "no_annotation"))
-            continue
-        try:
-            mapping = build_mapping(str(rec.seq).upper(), query_seq)
-        except AlignmentError:
-            skipped.append((hit.accession, "alignment_error"))
-            continue
-        return rec, hit, region, mapping, skipped
-    if first is None:
-        raise first_error
-    return (*first, first_skipped)
+def _compare_hits(seq_input, cfg, hits, progress):
+    """Evaluate regular hits first. A genome rescue must not mask a usable regular hit."""
+    pool = {h.accession: h for h in hits[:MAX_REFERENCE_ATTEMPTS]}
+    regular = replace(cfg, online=False)
+    variants = {key: annotate_sequence(seq_input, regular, hits=[hit])
+                for key, hit in pool.items()}
+    if needs_rescue(seq_input, cfg, variants):
+        rescue = annotate_sequence(seq_input, replace(cfg, genome_only=True), hits=list(pool.values()), progress=progress)
+        variants["Genome"] = rescue
+    assessment = compare(variants, pool, seq_input.source_qualifiers.get("organism", ""))
+    chosen = assessment.recommended or assessment.order[0]
+    winner = variants[chosen]
+    if "Genome" in variants and chosen != "Genome":
+        failed = variants["Genome"]
+        winner.issues.extend(i for i in failed.issues if i.code == "pipeline")
+        winner.provenance.attempts.extend(failed.provenance.attempts)
+    skipped = []
+    for key, result in variants.items():
+        if key == chosen:
+            break
+        if not result.provenance.reference:
+            skipped.append((key, "fetch_error"))
+        elif result.provenance.coverage:
+            skipped.append((key, "alignment_error"))
+        elif not result.features:
+            skipped.append((key, "no_annotation"))
+    extra = []
+    if skipped:
+        extra.append(Issue("info", "reference_fallback", _format_fallback_message(skipped, chosen)))
+    reason = assessment.reasons.get(chosen, "")
+    extra.append(Issue("warning" if assessment.conflict else "info", "reference_comparison",
+                       f"{chosen} selected. {assessment.summary} {reason}".strip()))
+    winner.issues.extend(extra)
+    if winner.detail:
+        winner.detail.base_issues.extend(extra)
+    winner.status = status_of(winner.issues)
+    return winner
 
 
 def _format_fallback_message(skipped: list[tuple[str, str]], chosen_acc: str) -> str:
@@ -183,7 +187,6 @@ def annotate_sequence(seq_input: SeqInput, cfg: PipelineConfig, hits=None,
     try:
         # ---- 1. 参考获取 ----
         rec = None
-        mapping = None
         if reference_gb_text:
             rec = parse_gb(reference_gb_text)
             res.provenance.source = "local-gb"
@@ -197,6 +200,7 @@ def annotate_sequence(seq_input: SeqInput, cfg: PipelineConfig, hits=None,
             res.provenance.region = region
             res.provenance.reference = reference_accession
         else:
+            genome_only = cfg.genome_only
             if hits is None:
                 if progress:
                     progress("blast", 0.0)
@@ -206,18 +210,28 @@ def annotate_sequence(seq_input: SeqInput, cfg: PipelineConfig, hits=None,
                                  organism=cfg.organism_filter,
                                  hitlist_size=cfg.hitlist_size, email=cfg.email)
                 hits = rank_hits(hits, preset, query_len=L)   # preset 可为 None（RefSeq 加分跳过）
-            if not hits:
+                candidates = default_hits(hits, L)
+                genome_only = not candidates
+                if candidates:
+                    return _compare_hits(seq_input, cfg, candidates, progress)
+            if not hits and not genome_only:
                 raise BlastError("BLAST returned no hits")
-            rec, hit, region, mapping, skipped = _fetch_blast_reference(hits, seq_input.seq, cfg, preset)
-            if skipped:
-                res.issues.append(Issue(
-                    "info", "reference_fallback",
-                    _format_fallback_message(skipped, hit.accession)))
-            res.provenance.source = "blast"
-            res.provenance.region = region
-            res.provenance.reference = hit.accession
-            res.provenance.pident = hit.pident
-            res.provenance.qcovs = hit.qcovs
+            if not genome_only:
+                if len(hits) > 1:
+                    return _compare_hits(seq_input, cfg, hits, progress)
+                hit = hits[0]
+                window = ((hit.subject_start, hit.subject_end)
+                          if hit.subject_len > max(4 * L, 20000) else None)
+                text, region = fetch_gb_text(
+                    hit.accession, email=cfg.email, api_key=cfg.api_key, window=window,
+                    flank=cfg.window_flank, max_window=cfg.max_window, cache_dir=cfg.cache_dir,
+                    seq_len=hit.subject_len or None)
+                rec = parse_gb(text, region)
+                res.provenance.source = "blast"
+                res.provenance.region = region
+                res.provenance.reference = hit.accession
+                res.provenance.pident = hit.pident
+                res.provenance.qcovs = hit.qcovs
 
         # ---- 1b. 基因类型自动判定（§6.1：从命中标题/参考注释推断）----
         # 注意：不得回写 seq_input.gene_type——UI 的多参考对比会把同一 SeqInput
@@ -253,42 +267,41 @@ def annotate_sequence(seq_input: SeqInput, cfg: PipelineConfig, hits=None,
         # ---- 2. 比对与映射 ----
         if progress:
             progress("align", 0.4)
-        ref_seq = str(rec.seq).upper()
-        if mapping is None:
+        genome_only_lookup = rec is None
+        try:
+            if genome_only_lookup:
+                raise CoverageError("No eligible BLAST hit covers 100% of the query.")
+            ref_seq = str(rec.seq).upper()
             mapping = build_mapping(ref_seq, seq_input.seq)
-        res.provenance.orientation = mapping.orientation
-        res.provenance.nt_identity = mapping.identity()
+        except CoverageError as original:
+            res.provenance.coverage = original.diagnostics or {"length": L}
+            res.provenance.orientation = original.diagnostics.get("orientation", "unknown")
+            if not cfg.online or reference_gb_text or not cfg.email.strip():
+                raise
+            if preset.name == "Generic" or explicit_unknown:
+                raise CoverageError(f"{original} Genome lookup requires a known marker.") from original
+            try:
+                species, inferred = target_species(seq_input, cfg, rec)
+                if not species:
+                    raise GbFetchError("No reliable species name. Add [organism=Genus species] to FASTA")
+                def evaluate(label, record, window, aligned):
+                    old = res.provenance.reference
+                    reason = "No usable regular reference. " if genome_only_lookup else f"{old} did not cover the query. "
+                    candidate = SeqResult(seq_input.seq_id, gene_type=preset.name, issues=list(res.issues),
+                                          provenance=Provenance(source="genome", reference=record.id,
+                                                                region=window, genome_label=label))
+                    candidate.issues.append(Issue("warning", "genome_fallback",
+                        reason + f"Used {species} {label} on {record.id} ({window}). Verify the locus and feature boundaries."))
+                    if inferred:
+                        candidate.issues.append(Issue("error", "species_inferred",
+                            f"{species} was inferred from {old}. Confirm the sample species manually."))
+                    return _finish(seq_input, cfg, preset, record, aligned, candidate, progress)
 
-        # ---- 3. 迁移 ----
-        if progress:
-            progress("transfer", 0.7)
-        ref_features = extract_features(rec, preset)
-        outcome = transfer_features(ref_features, mapping, L,
-                                    auto_partial=cfg.auto_partial,
-                                    query_seq=seq_input.seq)
-
-        # ---- 4. 验证（source 不在 .tbl 中，由 BankIt 门户采集，§7.2）----
-        features = outcome.features
-        v_issues = validate(seq_input, features, mapping, ref_features, ref_seq,
-                            preset, cfg)
-        res.features = features
-        base_issues = res.issues + outcome.issues   # 早期提示 + 迁移提示：重验时保留
-        res.issues = base_issues + v_issues
-        res.status = status_of(res.issues)
-        src_feat = next((f for f in rec.features if f.type == "source"), None)
-        res.detail = AnnotateDetail(
-            mapping=mapping, ref_features=ref_features, ref_seq=ref_seq, preset=preset,
-            ref_len=len(ref_seq),
-            ref_source_quals=dict(src_feat.qualifiers) if src_feat else {},
-            base_issues=base_issues)
-
-        # ---- 5. 导出文本 ----
-        # 无 feature 时留空串（而非只有记录头的文本）：零产出不得看起来像产物，
-        # 导出侧也据此跳过该序列（core.tbl_writer.has_feature_lines）
-        res.tbl_text = tbl_text_from(features, seq_input.seq_id)
-        res.fsa_text = write_fsa(seq_input.seq_id, seq_input.seq)
-        if progress:
-            progress("done", 1.0)
+                return find_genome(seq_input, cfg, preset, species, progress, evaluate)
+            except GbFetchError as exc:
+                res.provenance.coverage["genome_attempts"] = getattr(exc, "attempts", [])
+                raise CoverageError(f"{original} Genome lookup: {exc}") from exc
+        return _finish(seq_input, cfg, preset, rec, mapping, res, progress)
     except (GbFetchError, BlastError, AlignmentError) as ex:
         res.issues.append(Issue("error", "pipeline", str(ex)))
         res.status = "red"
@@ -297,6 +310,57 @@ def annotate_sequence(seq_input: SeqInput, cfg: PipelineConfig, hits=None,
         # 若不在此兜底，会穿出本函数使 CLI 整批终止（UI 侧仅剩裸堆栈）
         res.issues.append(Issue("error", "pipeline", f"Parse failed: {ex}"))
         res.status = "red"
+    return res
+
+
+def _finish(seq_input, cfg, preset, rec, mapping, res, progress):
+    """Same feature transfer and QC for every regular and genome candidate."""
+    L = len(seq_input.seq)
+    ref_seq = str(rec.seq).upper()
+    res.provenance.orientation = mapping.orientation
+    res.provenance.nt_identity = mapping.identity()
+    res.provenance.alignment_coverage = 1.0
+    record_evidence(rec, res.provenance)
+
+    # ---- 3. 迁移 ----
+    if progress:
+        progress("transfer", 0.7)
+    ref_features = extract_features(rec, preset)
+    outcome = transfer_features(ref_features, mapping, L,
+                                auto_partial=cfg.auto_partial,
+                                query_seq=seq_input.seq)
+
+    # ---- 4. 验证（source 不在 .tbl 中，由 BankIt 门户采集，§7.2）----
+    features = outcome.features
+    if preset.name != "Generic":
+        labels = [value for f in features if f.ftype == preset.kind
+                  for name in ("product", "gene") for value in f.qualifiers.get(name, [])]
+        identified = detect_from_titles(labels)
+        if identified:
+            res.provenance.marker_match = identified.name == preset.name
+            if not res.provenance.marker_match:
+                res.issues.append(Issue("error", "marker_conflict",
+                                        f"Expected {preset.name}, found {identified.name} in the target feature."))
+    v_issues = validate(seq_input, features, mapping, ref_features, ref_seq,
+                        preset, cfg, provenance=res.provenance)
+    res.features = features
+    base_issues = res.issues + outcome.issues   # 早期提示 + 迁移提示：重验时保留
+    res.issues = base_issues + v_issues
+    res.status = status_of(res.issues)
+    src_feat = next((f for f in rec.features if f.type == "source"), None)
+    res.detail = AnnotateDetail(
+        mapping=mapping, ref_features=ref_features, ref_seq=ref_seq, preset=preset,
+        ref_len=len(ref_seq),
+        ref_source_quals=dict(src_feat.qualifiers) if src_feat else {},
+        base_issues=base_issues)
+
+    # ---- 5. 导出文本 ----
+    # 无 feature 时留空串（而非只有记录头的文本）：零产出不得看起来像产物，
+    # 导出侧也据此跳过该序列（core.tbl_writer.has_feature_lines）
+    res.tbl_text = tbl_text_from(features, seq_input.seq_id)
+    res.fsa_text = write_fsa(seq_input.seq_id, seq_input.seq)
+    if progress:
+        progress("done", 1.0)
     return res
 
 
@@ -334,7 +398,8 @@ def write_outputs(results: list[SeqResult], out_dir: str,
                   with_fsa: bool = True, with_report: bool = True,
                   with_combined: bool = True,
                   stems: list[str] | None = None,
-                  skipped: list[str] | None = None) -> list[str]:
+                  skipped: list[str] | None = None,
+                  review: ReviewReports | None = None) -> list[str]:
     """写出 .tbl（每条序列一个）与可选的 .fsa / 验证报告 CSV / 多记录汇总
     all_features.tbl，返回文件路径列表。
 
@@ -352,14 +417,13 @@ def write_outputs(results: list[SeqResult], out_dir: str,
     BankIt 门户模式（GB2sequin 同款工作流）：.tbl 只含 gene/CDS 等 feature，
     不含 source——organism 与来源修饰符在门户表单采集（§7.2 P1/P5）。
     汇总文件按 SeqResult 顺序拼接各序列的 >Feature 块（多记录格式，可整文件
-    提交 BankIt）；没有任何序列产出 feature 时不产出汇总文件。界面导出只要
-    .tbl（序列本身已在序列表、验证摘要已在审核页呈现）；with_fsa / with_report
-    供 CLI 与测试保留完整产物。
+    提交 BankIt）；没有任何序列产出 feature 时不产出汇总文件。界面用 review 输出审核报告。
 
     产物先整批暂存，再通过 .mycofact-outputs.json 清单替换此前未被手工修改的
     本程序产物；失败/移除序列的旧文件同时清理。无清单的同名文件拒绝覆盖。
     """
     texts = {}
+    table_names = {}
     rows = []
     combined_texts = []
     inputs = {s.seq_id: s for s in (seq_inputs or [])}
@@ -367,11 +431,13 @@ def write_outputs(results: list[SeqResult], out_dir: str,
     for i, r in enumerate(results):
         if getattr(r, "validation_pending", False) or getattr(r, "edit_error", ""):
             raise ValueError(f"{r.seq_id}: finish validating annotation edits before export")
-        if with_report:
+        if with_report and review is None:
             row = r.report_row()
             s = inputs.get(r.seq_id)
             if s:
                 row["length"] = len(s.seq)
+                if row.get("query_coverage_pct") == "100.00" and row.get("query_aligned_bp") == "":
+                    row["query_aligned_bp"] = len(s.seq)
                 # 结果自身记录的基因类型优先（多参考对比时各 variant 可不同，
                 # 且工作线程不得回写共享 SeqInput）；项目加载态回退序列标签
                 row["gene_type"] = r.gene_type or s.gene_type
@@ -380,6 +446,10 @@ def write_outputs(results: list[SeqResult], out_dir: str,
         if not has_feature_lines(body):
             if skipped is not None:
                 skipped.append(r.seq_id)
+            continue
+        if review is not None:
+            table_names[r.seq_id] = "all_features.tbl"
+            combined_texts.append(body)
             continue
         stem = _safe_stem(stems[i]) if stems and i < len(stems) else _safe_stem(r.seq_id)
         tbl = _unique_path(out_dir, stem, ".tbl", used)
@@ -393,11 +463,13 @@ def write_outputs(results: list[SeqResult], out_dir: str,
                 _, _, bases = sequence_text.partition("\n")
                 sequence_text = f">{r.seq_id}\n{bases}"
             texts[os.path.basename(fsa)] = sequence_text
-    if with_combined and combined_texts:
+    if (with_combined or review is not None) and combined_texts:
         # 走 _unique_path：序列名恰为 "all_features" 时汇总文件自动改名，不互相覆盖
         combined = _unique_path(out_dir, "all_features", ".tbl", used)
         texts[os.path.basename(combined)] = write_combined_tbl(combined_texts)
-    if with_report:
+    if with_report and review is None:
         report = os.path.join(out_dir, "validation_report.csv")
         texts[os.path.basename(report)] = write_report_csv(rows)
+    if review is not None:
+        texts.update(review.render(inputs, {r.seq_id: r for r in results}, table_names))
     return publish_outputs(out_dir, texts)

@@ -29,7 +29,7 @@ def test_default_export_writes_next_to_fasta(window, tmp_path, monkeypatch,
     assert window._save_project()
     window.page_export._export()
     assert (out / "MycoFACT_project.json").exists()
-    assert (out / "sample.tbl").read_text(encoding="utf-8").startswith(">Feature sample")
+    assert (out / "all_features.tbl").read_text(encoding="utf-8").startswith(">Feature sample")
     assert (out / "all_features.tbl").exists()
     assert window.last_export_dir == str(out)
 
@@ -197,7 +197,7 @@ def test_export_autosaves_project_into_output_folder(window, tmp_path, monkeypat
 
 def test_export_adopts_project_saved_elsewhere(window, tmp_path, monkeypatch,
                                                ref_record_seq, ref_gb_text):
-    """项目此前存在别处时，导出按原文件名在输出目录另存一份并收编；
+    """项目此前存在别处时，导出采用统一项目名称；
     此后 Ctrl+S 继续保存输出目录内的这份。"""
     _annotated_window(window, tmp_path, monkeypatch, ref_record_seq,
                       ref_gb_text, tmp_path / "first_out")
@@ -210,8 +210,8 @@ def test_export_adopts_project_saved_elsewhere(window, tmp_path, monkeypatch,
     out = tmp_path / "second_out"
     window.page_export.dir_edit.setText(str(out))
     window.page_export._export()
-    assert (out / "project.json").exists()
-    assert window.project_path == str(out / "project.json")
+    assert (out / "MycoFACT_project.json").exists()
+    assert window.project_path == str(out / "MycoFACT_project.json")
     assert not window.dirty
 
 
@@ -229,7 +229,7 @@ def test_export_declines_to_overwrite_foreign_project_file(window, tmp_path,
     monkeypatch.setattr(QMessageBox, "question",
                         lambda *a, **k: QMessageBox.StandardButton.No)
     window.page_export._export()
-    assert (out / "sample.tbl").exists()
+    assert (out / "all_features.tbl").exists()
     assert foreign.read_text(encoding="utf-8") == '{"from": "previous session"}'
     assert window.project_path is None
     assert window.dirty
@@ -248,7 +248,7 @@ def test_export_replaces_foreign_project_file_after_confirm(window, tmp_path,
                         lambda *a, **k: QMessageBox.StandardButton.Yes)
     window.page_export._export()
     saved = json.loads(foreign.read_text(encoding="utf-8"))
-    assert saved["version"] == 2
+    assert saved["version"] == 3
     assert [s["seq_id"] for s in saved["sequences"]] == ["sample"]
     assert window.project_path == str(foreign)
     assert not window.dirty

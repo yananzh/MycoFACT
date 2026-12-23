@@ -2,6 +2,7 @@
 
 坐标一律 1-based 闭区间（GenBank 风格）。
 """
+import re
 from dataclasses import dataclass, field
 
 # IUPAC 核苷酸歧义码（与 UI 导入框的裸序列校验同一字符集）；
@@ -15,6 +16,14 @@ class SeqInput:
     seq: str
     gene_type: str = ""
     source_qualifiers: dict = field(default_factory=dict)  # key -> str
+
+    @classmethod
+    def from_fasta(cls, rec):
+        tags = re.findall(r"\[organism=([^\]]+)\]", rec.description, re.I)
+        if len(tags) > 1:
+            raise ValueError(f"{rec.id}: multiple organism tags")
+        return cls(str(rec.id), str(rec.seq),
+                   source_qualifiers={"organism": tags[0].strip()} if tags else {})
 
     def __post_init__(self):
         # RNA 的 U 转成 T：下游比对/翻译只认 DNA
@@ -80,13 +89,22 @@ class Issue:
 @dataclass
 class Provenance:
     """结果溯源（§6.7 验证报告）：参考来源、窗口、比对指标。"""
-    source: str = ""            # blast / accession / local-gb
+    source: str = ""            # blast / accession / local-gb / genome
     reference: str = ""         # accession（尽量带版本号）
     region: str = ""            # "full" 或 "a..b"（窗口截取区间）
     orientation: str = "forward"
     pident: float | None = None
     qcovs: float | None = None
     nt_identity: float | None = None
+    organism: str = ""
+    evidence_ids: list[str] = field(default_factory=list)
+    coverage: dict = field(default_factory=dict)
+    marker_match: bool | None = None
+    protein_identity: float | None = None
+    cds_identity: float | None = None
+    alignment_coverage: float | None = None
+    genome_label: str = ""
+    attempts: list = field(default_factory=list)
 
 
 @dataclass

@@ -89,7 +89,7 @@ def test_immediate_export_validates_before_confirmation(window, ref_record_seq,
     window.page_export._export()
     assert prompts and "s1" in prompts[0]
     assert window.chosen_result("s1").status == "red"
-    assert not (tmp_path / "s1.tbl").exists()
+    assert not (tmp_path / "all_features.tbl").exists()
 
 
 def test_switching_sequence_does_not_validate_wrong_result(window, ref_record_seq,
@@ -111,7 +111,7 @@ def test_invalid_edit_blocks_export_and_survives_navigation(window, ref_record_s
     monkeypatch.setattr(QMessageBox, "warning", lambda *args: messages.append(args[2]))
     window.page_export.dir_edit.setText(str(tmp_path))
     window.page_export._export()
-    assert messages and not (tmp_path / "s1.tbl").exists()
+    assert messages and not (tmp_path / "all_features.tbl").exists()
     window.go_page(2)
     assert page.feature_table.item(0, 2).text() == "broken"
 

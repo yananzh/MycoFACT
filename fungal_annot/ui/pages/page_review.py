@@ -7,7 +7,10 @@ page_export）。"""
 import html
 
 from Bio.Data.CodonTable import TranslationError
-from PyQt6.QtCore import Qt, QTimer
+from PyQt6.QtCore import Qt, QTimer, QByteArray
+from PyQt6.QtSvgWidgets import QSvgWidget
+from PyQt6.QtWidgets import QScrollArea
+from ...services.structure_view import metrics, structure_svg
 from PyQt6.QtGui import QColor, QTextCursor
 from PyQt6.QtWidgets import (QAbstractItemView, QDialog, QHBoxLayout,
                              QHeaderView, QLabel, QListWidget, QListWidgetItem,
@@ -237,9 +240,9 @@ class PageReview(QWidget):
         self.viewed_ref: str | None = None      # 当前查看的 variant（切换序列时回落采纳者）
         self._use_radios: list[QRadioButton] = []
         right.addWidget(QLabel("Annotation results"))
-        self.variant_table = QTableWidget(0, 5)
+        self.variant_table = QTableWidget(0, 7)
         self.variant_table.setHorizontalHeaderLabels(
-            ["Reference", "Status", "Identity", "Issues", "Use"])
+            ["Reference", "Status", "Identity", "Issues", "Use", "Support", "Grade"])
         self.variant_table.verticalHeader().setVisible(False)
         self.variant_table.setSelectionBehavior(
             QAbstractItemView.SelectionBehavior.SelectRows)
@@ -249,10 +252,24 @@ class PageReview(QWidget):
             Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
         self.variant_table.horizontalHeader().setSectionResizeMode(
             0, QHeaderView.ResizeMode.Stretch)
-        self.variant_table.setMaximumHeight(132)
+        self.variant_table.horizontalHeader().moveSection(5, 3)
+        self.variant_table.horizontalHeader().moveSection(6, 4)
+        self.variant_table.horizontalHeaderItem(6).setToolTip(
+            "A: corroborated · B: limited support · C: review · D: QC error. Grades are not probabilities.")
+        self.variant_table.setColumnWidth(6, 64)
+        self.variant_table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)
+        for column, width in ((2, 80), (3, 90), (4, 50), (5, 82)):
+            self.variant_table.setColumnWidth(column, width)
+        self.variant_table.horizontalHeaderItem(5).setToolTip(
+            "Matching gene and target structures / eligible references. Hover over a value for details.")
         self.variant_table.clicked.connect(self._on_variant_clicked)
         self.variant_table.itemDoubleClicked.connect(self._on_variant_double_clicked)
         right.addWidget(self.variant_table)
+        self.consensus_label = QLabel()
+        self.consensus_label.setTextFormat(Qt.TextFormat.PlainText)
+        self.consensus_label.setWordWrap(True)
+        self.consensus_label.hide()
+        right.addWidget(self.consensus_label)
 
         # ---- 行内问题提示：当前查看 variant 的 error/warning 与建议动作，
         #      直接可见，不只藏在 Issues 列的悬停 tooltip 里 ----
@@ -276,14 +293,11 @@ class PageReview(QWidget):
         self.b_ref_feat = QPushButton("View reference features")
         self.b_ref_feat.setToolTip("Show the reference record's own five-column feature table")
         self.b_ref_feat.clicked.connect(self._show_reference_features)
-        self.b_recheck = QPushButton("Re-check all")
-        self.b_recheck.setToolTip("Re-validate every annotated sequence with the current "
-                                  "settings (e.g. after changing the identity threshold)")
-        self.b_recheck.clicked.connect(self._recheck_all)
-        self.b_recheck.setEnabled(False)
+        self.b_structures = QPushButton("Compare structures")
+        self.b_structures.clicked.connect(self._compare_structures)
+        toolbar.addWidget(self.b_structures)
         toolbar.addWidget(b_align)
         toolbar.addWidget(self.b_ref_feat)
-        toolbar.addWidget(self.b_recheck)
         b_help = QPushButton("Help")
         b_help.setToolTip("How to use this page: steps, terms, tips")
         b_help.clicked.connect(lambda: show_page_help("page_review", self))
@@ -347,10 +361,6 @@ class PageReview(QWidget):
             f'<span style="color:#1a7f37">✓ {g} ready</span> &nbsp; '
             f'<span style="color:#9a6700">⚠ {y} warnings</span> &nbsp; '
             f'<span style="color:#cf222e">✗ {e} need review</span>')
-        # Re-check all 依赖比对上下文（项目加载态无法重验）
-        self.b_recheck.setEnabled(any(
-            getattr(res, "detail", None) is not None
-            for variants in self.win.results.values() for res in variants.values()))
 
     # ---- 数据加载 ----
     def refresh(self):
@@ -368,7 +378,7 @@ class PageReview(QWidget):
             self.seq_list.addItem(item)
         self.seq_list.blockSignals(False)
         if self.seq_list.count():
-            # 回到原序列（Re-check all / 确认导出 / 切页后浏览位置不丢）；不在了则回第一行
+            # 回到原序列（重新验证 / 确认导出 / 切页后浏览位置不丢）；不在了则回第一行
             row = next((i for i in range(self.seq_list.count())
                         if self.seq_list.item(i).data(Qt.ItemDataRole.UserRole) == keep), 0)
             self.seq_list.setCurrentRow(row)
@@ -404,6 +414,7 @@ class PageReview(QWidget):
             self._use_radios = []
             self.variant_table.setRowCount(0)
             self.variant_table.setVisible(False)
+            self.consensus_label.hide()
             self.feature_table.setRowCount(0)
             self.feature_table.set_editable(False)
             self.lbl_project_hint.setVisible(False)
@@ -417,7 +428,7 @@ class PageReview(QWidget):
         # 无比对上下文（项目加载态）→ 禁编辑并给出常驻提示
         editable = res.detail is not None
         self.feature_table.set_editable(editable)
-        self.lbl_project_hint.setVisible(not editable)
+        self.lbl_project_hint.setVisible(not editable and not getattr(res.provenance, "coverage", {}))
         self.feature_table.build_from_features(res.features)
         draft = self._drafts.get((seq_id, self.viewed_ref))
         if draft is not None and draft[0] is res:
@@ -430,13 +441,41 @@ class PageReview(QWidget):
                 self.feature_table._loading = False
 
     # ---- Annotation results ----
+    def _compare_structures(self):
+        if not self.current or not self.flush_validation():
+            return
+        seq = next(s for s in self.win.sequences if s.seq_id == self.current)
+        comp = self.win.compare_references(self.current)
+        svg = structure_svg(len(seq.seq), self._variants(self.current), comp.order,
+                            self.win.chosen_accession(self.current))
+        dlg = QDialog(self)
+        dlg.setWindowTitle(f"Compare structures · {seq.seq_id}")
+        layout = QVBoxLayout(dlg)
+        summary = QLabel(comp.summary)
+        summary.setWordWrap(True)
+        layout.addWidget(summary)
+        scroll = QScrollArea()
+        view = QSvgWidget()
+        view.load(QByteArray(svg.encode()))
+        view.resize(view.renderer().defaultSize())
+        scroll.setWidget(view)
+        layout.addWidget(scroll)
+        dlg.resize(980, min(720, view.height() + 105))
+        dlg.exec()
+
     def _populate_variant_table(self, seq_id: str):
         """结果列表：该序列的每个参考一行（按选择排名序）；点行查看该 variant，
         Use 列单选采纳，Issues 列悬停查看完整问题清单。"""
         variants = self._variants(seq_id)
-        order = list(self.win.selected_refs.get(seq_id) or [])
-        accs = ([a for a in order if a in variants]
-                + [a for a in variants if a not in order])
+        comparison = self.win.compare_references(seq_id)
+        accs = comparison.order
+        best = comparison.recommended
+        prefix = f"Recommended: {best}   ·   " if best else ""
+        self.consensus_label.setText(prefix + comparison.summary)
+        self.consensus_label.setStyleSheet("color: " + ("#9a6700" if comparison.conflict else "#1b5a9c"))
+        self.consensus_label.setToolTip(comparison.reasons.get(best, ""))
+        self.consensus_label.setVisible(len(accs) > 1 and self.win._annotate_pending == 0)
+        self.variant_table.setColumnHidden(5, len(accs) < 2)
         chosen_acc = self.win.chosen_accession(seq_id)
         self.variant_table.setRowCount(0)
         self.variant_table.setVisible(True)
@@ -446,13 +485,34 @@ class PageReview(QWidget):
             row = self.variant_table.rowCount()
             self.variant_table.insertRow(row)
             self.variant_table.setItem(row, 0, QTableWidgetItem(acc))
+            self.variant_table.item(row, 0).setToolTip(acc)
+            vote = QTableWidgetItem(comparison.support.get(acc, "—"))
+            vote.setToolTip(comparison.reasons.get(acc, comparison.summary))
+            if acc == best:
+                vote.setForeground(QColor("#1b5a9c"))
+                font = vote.font()
+                font.setBold(True)
+                vote.setFont(font)
+            self.variant_table.setItem(row, 5, vote)
+            grade = QTableWidgetItem(comparison.grades[acc])
+            grade.setToolTip(comparison.reasons.get(acc, comparison.summary))
+            self.variant_table.setItem(row, 6, grade)
             st = QTableWidgetItem(_STATUS_MARK.get(res.status, res.status))
             st.setForeground(QColor(_STATUS_COLOR.get(res.status, "#24292f")))
             self.variant_table.setItem(row, 1, st)
             prov = getattr(res, "provenance", None)
+            if prov and prov.source == "genome":
+                label = self.variant_table.item(row, 0)
+                label.setData(Qt.ItemDataRole.UserRole, acc)
+                label.setText(f"{acc} → {prov.reference}")
+                label.setToolTip(f"{acc} → {prov.reference} ({prov.region}) · {prov.genome_label}")
             ident = getattr(prov, "nt_identity", None) if prov else None
-            self.variant_table.setItem(
-                row, 2, QTableWidgetItem(f"{ident:.1%}" if ident is not None else "-"))
+            identity = QTableWidgetItem(("<100%" if .9995 <= ident < 1 else f"{ident:.1%}") if ident is not None else "-")
+            if prov:
+                lines = [f"{k}  {v}" for k, v in metrics(prov).items()]
+                lines.append(f"QC threshold  {self.win.make_config().identity_threshold:g}%")
+                identity.setToolTip("\n".join(lines))
+            self.variant_table.setItem(row, 2, identity)
             n_err = sum(1 for i in res.issues if i.level == "error")
             n_warn = sum(1 for i in res.issues if i.level == "warning")
             issues_item = QTableWidgetItem(
@@ -470,6 +530,11 @@ class PageReview(QWidget):
             use.toggled.connect(lambda on, a=acc: self._on_use_toggled(on, a))
             self.variant_table.setCellWidget(row, 4, use)
             self._use_radios.append(use)
+        # Measure Qt's styled header and rows in logical pixels, including DPI scaling.
+        table = self.variant_table
+        header = table.horizontalHeader().sizeHint().height()
+        rows = sum(table.rowHeight(i) for i in range(min(6, table.rowCount())))
+        table.setFixedHeight(header + rows + 2 * table.frameWidth() + 2)
         if self.viewed_ref in accs:      # 当前查看行保持选中
             self.variant_table.selectRow(accs.index(self.viewed_ref))
 
@@ -486,7 +551,11 @@ class PageReview(QWidget):
         lines = []
         for i in shown:
             mark, color = (("⛔", "#cf222e") if i.level == "error" else ("⚠", "#9a6700"))
-            line = f"<span style='color:{color}'><b>{mark} {html.escape(i.message)}</b>"
+            message = i.message
+            if i.code == "pipeline" and getattr(res.provenance, "coverage", {}):
+                message = message.partition(" Genome lookup:")[0]
+                message += " Open View alignment for end details. Hover over Issues for the full report."
+            line = f"<span style='color:{color}'><b>{mark} {html.escape(message)}</b>"
             hint = HINTS.get(i.code)
             if hint:
                 line += f"<br>&nbsp;&nbsp;→ {html.escape(hint)}"
@@ -513,7 +582,7 @@ class PageReview(QWidget):
         if not sid or not index.isValid():
             return
         acc_item = self.variant_table.item(index.row(), 0)
-        acc = acc_item.text() if acc_item else None
+        acc = (acc_item.data(Qt.ItemDataRole.UserRole) or acc_item.text()) if acc_item else None
         if acc and acc != self.viewed_ref and acc in self._variants(sid):
             self.viewed_ref = acc
             self.load_result(sid)
@@ -521,7 +590,7 @@ class PageReview(QWidget):
     def _on_variant_double_clicked(self, item):
         acc_item = self.variant_table.item(item.row(), 0)
         if acc_item:
-            self._adopt(acc_item.text())
+            self._adopt(acc_item.data(Qt.ItemDataRole.UserRole) or acc_item.text())
 
     def _adopt(self, acc: str):
         sid = self.current
@@ -561,6 +630,7 @@ class PageReview(QWidget):
                 "info", "validation_pending", "Edited annotation is waiting for validation")]
             res.tbl_text = tbl_text_from(res.features, res.seq_id)
         self._pending.add(key)
+        self._populate_variant_table(self.current)
         self._refresh_seq_row(self.current)
         self._update_issues_hint(self.current)
         self.win.update_summary()
@@ -581,7 +651,8 @@ class PageReview(QWidget):
             return True
         old_issues = [(i.level, i.code, i.message) for i in res.issues]
         issues = validate(s, res.features, res.detail.mapping, res.detail.ref_features,
-                          res.detail.ref_seq, res.detail.preset, self.win.make_config())
+                          res.detail.ref_seq, res.detail.preset, self.win.make_config(),
+                          provenance=res.provenance)
         res.issues = list(res.detail.base_issues) + issues
         res.status = status_of(res.issues)
         res.validation_pending = False
@@ -698,8 +769,31 @@ class PageReview(QWidget):
                 + _pair_blocks(*_aligned_pair(ref_aa, aa)))
         return "\n".join(sections) if sections else None
 
+    def _coverage_text(self, res):
+        data = getattr(res.provenance, "coverage", {})
+        if not data:
+            return ""
+        seq = next(s.seq for s in self.win.sequences if s.seq_id == self.current)
+        lines = ["Unaligned ends in the original FASTA direction", ""]
+        for d in [data, *data.get("genome_attempts", [])]:
+            lines.append(d.get("reference", res.provenance.reference) + "  " + d.get("source", ""))
+            if "aligned" not in d:
+                lines.append("No reliable aligned interval.")
+                continue
+            five, three = d["five"], d["three"]
+            lines.append(f"{d['orientation']}  {d['aligned']}/{d['length']} bp "
+                         f"({d['aligned']/d['length']:.2%})")
+            lines.append(f"5'  {five} bp  {seq[:five] or '-'}")
+            lines.append(f"3'  {three} bp  {seq[len(seq)-three:] or '-'}")
+            lines.append("")
+        lines.append("Check the original trace and reference. No bases were removed.")
+        return "\n".join(lines)
+
     def _show_alignment(self):
         res = self._viewed_result(self.current) if self.current else None
+        if res is not None and (diagnosis := self._coverage_text(res)):
+            AlignmentDialog("Query coverage", diagnosis, self).exec()
+            return
         if res is None or res.detail is None:
             QMessageBox.information(self, "No alignment",
                                     "Missing alignment context (annotate in this session first).")

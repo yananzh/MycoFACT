@@ -149,12 +149,67 @@ def refresh_reference_spans(features, mapping, query_len):
                 part.ref_end = max(e for _, e in spans)
 
 
-def validate(seq_input, features, mapping, ref_features, ref_seq, preset, cfg):
+def target_issues(features, preset):
+    """A gene or an exon alone does not validate a marker annotation."""
+    if not features:
+        return []
+    kinds = {f.ftype for f in features if f.parts}
+    if not preset or preset.name == "Generic":
+        if not kinds.intersection({"CDS", "rRNA", "tRNA"}):
+            return [Issue("warning", "target_unknown",
+                          "No CDS or RNA feature. Verify the intended feature type manually.")]
+    elif preset.kind not in kinds:
+        return [Issue("error", "missing_target",
+                      f"{preset.name} requires a {preset.kind} feature. Choose an annotated reference.")]
+    return []
+
+
+def relationship_issues(features):
+    """Check linked features in native coordinates. UTRs and CDS-only records are valid."""
+    genes = [f for f in features if f.ftype == "gene" and f.parts]
+
+    def names(feature, field):
+        return {s.strip().casefold() for s in feature.qualifiers.get(field, []) if s.strip()}
+
+    for cds in features:
+        if cds.ftype != "CDS" or not cds.parts:
+            continue
+        if any(a.end >= b.start for a, b in zip(cds.parts, cds.parts[1:])):
+            yield Issue("error", "cds_overlap", "CDS segments overlap or are out of order.")
+        if not genes:
+            continue
+        linked = genes
+        for field in ("locus_tag", "gene"):
+            values = names(cds, field)
+            if values and any(names(g, field) for g in genes):
+                linked = [g for g in genes if values & names(g, field)]
+                break
+        if not linked:
+            yield Issue("warning", "gene_unlinked", "CDS identifiers do not match a gene. Check the association.")
+            if len(genes) != 1:
+                continue
+            linked = genes
+        covering = [g for g in linked if all(any(q.start <= p.start and p.end <= q.end
+                                                 for q in g.parts) for p in cds.parts)]
+        if not covering:
+            yield Issue("error", "cds_outside_gene", "CDS extends outside the corresponding gene.")
+        elif not any(g.strand == cds.strand for g in covering):
+            yield Issue("error", "gene_strand", "The gene and CDS are on opposite strands.")
+        elif len(covering) > 1:
+            yield Issue("warning", "gene_ambiguous", "Multiple genes contain this CDS. Verify the association.")
+
+
+def validate(seq_input, features, mapping, ref_features, ref_seq, preset, cfg, *, provenance=None):
     """返回 issues 列表；状态由 status_of() 汇总。"""
     issues = []
     seq = seq_input.seq
     L = len(seq)
     refresh_reference_spans(features, mapping, L)
+    issues.extend(target_issues(features, preset))
+    issues.extend(relationship_issues(features))
+    if provenance is not None:
+        provenance.protein_identity = None
+        provenance.cds_identity = None
 
     # ---- Seq ID 合法性 ----
     if not SEQID_RE.fullmatch(seq_input.seq_id or "") or len(seq_input.seq_id) > SEQID_MAX_LEN:
@@ -269,6 +324,9 @@ def validate(seq_input, features, mapping, ref_features, ref_seq, preset, cfg):
                     ref_aa = None
                 if ref_aa is not None:
                     ident = _aa_identity(core, ref_aa[:-1] if ref_aa.endswith("*") else ref_aa)
+                    if ident is not None and provenance is not None:
+                        old = provenance.protein_identity
+                        provenance.protein_identity = float(ident if old is None else min(old, ident))
                     if ident is not None and ident < 0.95:
                         hint = " (possible frameshift or wrong reading frame)" if ident < 0.80 else ""
                         issues.append(Issue(
@@ -296,6 +354,8 @@ def validate(seq_input, features, mapping, ref_features, ref_seq, preset, cfg):
                 f"An indel of {max_indel} bp lies inside a CDS segment relative to the reference; "
                 "verify the alignment and exon boundaries"))
         nt = (eq / tot) if tot else None
+        if provenance is not None and not missing_context:
+            provenance.cds_identity = nt
         if nt is None or missing_context:
             # 查不了 ≠ 通过：CDS 全无参考坐标（手工新增的行、或溯源丢失）时
             # 门禁无法计算，必须显式提示，不得静默跳过（历史缺陷：编辑后

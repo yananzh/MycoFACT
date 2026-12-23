@@ -63,7 +63,8 @@ def test_icon_toolbar_replaced_by_menu_bar(window):
     actions = window.menuBar().actions()
     assert [a.text() for a in actions] == ["File", "Settings", "Guide", "About", "Log"]
     file_actions = actions[0].menu().actions()
-    assert [a.text() for a in file_actions] == ["New", "Open", "Save", "Save As"]
+    assert [a.text() for a in file_actions if not a.isSeparator()] == [
+        "New", "Open", "Save", "Save As", "Recover batch…", "Retry failed or unfinished tasks"]
     assert all(a.menu() is None for a in actions[1:])      # 其余入口为直接动作
     assert all(a.shortcut().toString() == "" for a in actions + file_actions)
 
@@ -429,7 +430,7 @@ def test_import_page_sequence_list_and_buttons(window):
     assert len(tables) == 1 and tables[0] is page.seq_table
     assert [page.seq_table.horizontalHeaderItem(i).text()
             for i in range(page.seq_table.columnCount())] == \
-        ["Seq ID", "Length (bp)", "Marker", "BLAST", ""]
+        ["Seq ID", "Species", "Length (bp)", "Marker", "BLAST", ""]
     buttons = page.findChildren(QPushButton)
     assert [b.text() for b in buttons] == ["BLAST", "Browse", "Example", "Clear",
                                            "STOP", "Help"]
@@ -453,6 +454,16 @@ def test_example_button_loads_demo_fasta(window):
     seqs = parse_pasted_input(text)
     assert [s.seq_id for s in seqs] == ["ACT_G2", "TUB2_G2", "JN940715.1"]
     assert all(len(s.seq) > 100 for s in seqs)
+    species = ["Colletotrichum karstii", "Colletotrichum karstii", "Sporobolomyces cellobiolyticus"]
+    assert [s.source_qualifiers["organism"] for s in seqs] == species
+    assert text.count("[isolate=G2]") == 2
+    for seq in seqs:
+        window.add_sequence(seq)
+    page.refresh()
+    table = page.seq_table
+    assert [table.item(i, 1).text() for i in range(3)] == species
+    assert [table.item(0, j).text() for j in range(2, 5)] == [str(len(seqs[0].seq)), "auto-detect", "-"]
+    assert table.cellWidget(0, 5).toolTip().startswith("Remove ACT_G2")
     message = window.statusBar().currentMessage()
     assert "3 sequence(s)" in message and "click BLAST to run" in message
 
@@ -589,7 +600,7 @@ def test_hit_table_explains_unsuitable_references(qtbot):
 
 
 def test_reference_row_multi_select_default_and_toggle(window):
-    """多参考对比：命中表每行复选框，默认勾前 N（default_refs=3，命中 2 条 → 全选）；
+    """多参考对比：命中表每行复选框，默认勾前 N（default_refs=5，命中 2 条 → 全选）；
     勾选即生效；至少保留 1 个。"""
     from fungal_annot.core.blast_runner import BlastHit
     from fungal_annot.core.models import SeqInput
@@ -597,15 +608,15 @@ def test_reference_row_multi_select_default_and_toggle(window):
     window.add_sequence(SeqInput(seq_id="r1", seq="ACGT" * 60, gene_type="tef1"))
     window.hits["r1"] = [
         BlastHit(accession="AA000001", title="hit one, partial cds", pident=99.0,
-                 qcovs=100.0, subject_len=60, flags={}),
+                 qcovs=100.0, subject_len=260, flags={}),
         BlastHit(accession="AA000002", title="hit two, complete cds", pident=98.0,
-                 qcovs=100.0, subject_len=60, flags={}),
+                 qcovs=100.0, subject_len=260, flags={}),
     ]
     page = window.page_reference
     page.refresh()
     page.seq_list.setCurrentRow(0)
 
-    # 默认勾前 N（默认 3 > 命中数 2 → 全选，按排名序）
+    # 默认勾前 N（默认 5 > 命中数 2 → 全选，按排名序）
     assert window.selected_refs["r1"] == ["AA000001", "AA000002"]
     assert page.b_annotate.isEnabled()
     # 取消第二个 → 只剩第一个
@@ -629,15 +640,12 @@ def test_reference_multi_select_limit_five(window):
 
     window.add_sequence(SeqInput(seq_id="r2", seq="ACGT" * 60, gene_type="tef1"))
     window.hits["r2"] = [BlastHit(accession=f"AB{i:06d}", title=f"hit {i}",
-                                  pident=99.0, qcovs=100.0, subject_len=60, flags={})
+                                  pident=99.0, qcovs=100.0, subject_len=260, flags={})
                          for i in range(6)]
     page = window.page_reference
     page.refresh()
     page.seq_list.setCurrentRow(0)
-    assert window.selected_refs["r2"] == [f"AB{i:06d}" for i in range(3)]  # 默认前 3
-    for i in range(3, 6):
-        page.hit_table._checks[i].setChecked(True)
-    assert window.selected_refs["r2"] == [f"AB{i:06d}" for i in range(5)]
+    assert window.selected_refs["r2"] == [f"AB{i:06d}" for i in range(5)]  # 默认前 5
     page.hit_table._checks[5].setChecked(True)      # 第 6 个 → 拒绝
     assert window.selected_refs["r2"] == [f"AB{i:06d}" for i in range(5)]
     assert not page.hit_table._checks[5].isChecked()  # 勾选回滚
@@ -726,8 +734,9 @@ def test_start_blast_imports_box_and_lists_sequences(window, monkeypatch):
     assert page.seq_table.isVisibleTo(page)
     assert page.seq_table.rowCount() == 1
     assert page.seq_table.item(0, 0).text() == "pasted_seq"
-    # 长度/基因型/状态列只读
-    assert not page.seq_table.item(0, 1).flags() & Qt.ItemFlag.ItemIsEditable
+    assert page.seq_table.item(0, 1).text() == "-"
+    for col in range(1, 5):
+        assert not page.seq_table.item(0, col).flags() & Qt.ItemFlag.ItemIsEditable
 
 
 def test_rename_sequence_moves_stores_and_result(window):
@@ -857,7 +866,7 @@ def test_enter_accessions_applies_values(window, monkeypatch):
     for sid in ("m1", "m2"):
         window.add_sequence(SeqInput(seq_id=sid, seq="ACGT" * 60, gene_type="tef1"))
         window.hits[sid] = [BlastHit(accession="AA000001", title="hit", pident=99.0,
-                                     qcovs=100.0, subject_len=60, flags={})]
+                                     qcovs=100.0, subject_len=260, flags={})]
     page = window.page_reference
     page.refresh()
     assert window.selected_refs["m2"] == ["AA000001"]       # refresh 自动取前 N 推荐
@@ -911,9 +920,8 @@ def test_review_status_wording_and_confirm(window, ref_record_seq, ref_gb_text):
 
 
 
-def test_export_page_writes_tbl_only(window, tmp_path, ref_record_seq, ref_gb_text, monkeypatch):
-    """P5 导出只写 .tbl（每条序列一个 + 多记录汇总 all_features.tbl）：
-    不再产生 .fsa 与验证报告 CSV。"""
+def test_export_page_writes_tables_and_reports(window, tmp_path, ref_record_seq, ref_gb_text, monkeypatch):
+    """界面导出注释表、HTML 报告和项目，无配对 .fsa。"""
     from PyQt6.QtWidgets import QMessageBox
 
     from fungal_annot.core.models import SeqInput
@@ -935,11 +943,13 @@ def test_export_page_writes_tbl_only(window, tmp_path, ref_record_seq, ref_gb_te
     page._export()
 
     files = sorted(p.name for p in out.glob("*.tbl"))
-    assert files == ["all_features.tbl", "e1.tbl"], files
-    content = (out / "e1.tbl").read_text(encoding="utf-8")
+    assert files == ["all_features.tbl"], files
+    assert {p.name for p in out.iterdir()} == {
+        "annotation_report.html", "all_features.tbl", "MycoFACT_project.json"}
+    assert not list(out.glob("*.fsa"))
+    content = (out / "all_features.tbl").read_text(encoding="utf-8")
     assert content.startswith(">Feature e1") and "CDS" in content
-    # 单序列：汇总文件与 per-seq .tbl 内容一致
-    assert (out / "all_features.tbl").read_text(encoding="utf-8") == content
+    assert content == window.chosen_result("e1").tbl_text
     assert shown and "Export done" in shown[0]
 
 
@@ -984,7 +994,7 @@ def test_export_confirms_red_sequences(window, tmp_path, ref_record_seq, ref_gb_
                         staticmethod(lambda *a, **k: QMessageBox.StandardButton.Yes))
     page._export()
     assert window.is_confirmed("r1")
-    assert (out / "r1.tbl").exists()
+    assert (out / "all_features.tbl").exists()
     assert page.table.item(0, 2).text() == "✗ Red · confirmed"
 
 
@@ -1045,9 +1055,29 @@ def test_page_help_buttons_and_guides(window):
                             ("page_review", "Needs review"),
                             ("page_export", "BankIt")):
         html = PAGE_HELP[term][1]
-        assert "How to use" in html
+        assert "<h3>" in html and "<b>" in html
         assert "Use reference" not in html and "Local GenBank" not in html
         assert must_have in html
+
+
+def test_clean_title_keeps_unsaved_changes_protection(window, monkeypatch):
+    from PyQt6.QtWidgets import QMessageBox
+    from fungal_annot.ui.main_window import MainWindow
+
+    title = window.windowTitle()
+    window.page_import.import_box.setPlainText(">example\nACGT")
+    assert window.dirty and "*" not in title and window.windowTitle() == title
+    monkeypatch.setattr(QMessageBox, "question", lambda *args: QMessageBox.StandardButton.Cancel)
+    assert not MainWindow._confirm_discard_changes(window)
+
+
+def test_help_explains_genome_search_and_species():
+    from fungal_annot.ui.widgets.help import APP_GUIDE, PAGE_HELP, HELP
+
+    for text in (APP_GUIDE[1], PAGE_HELP["page_reference"][1]):
+        assert all(word in text for word in ("Gene", "Protein", "Assembly", "[organism="))
+    assert "[isolate=G2]" in PAGE_HELP["page_import"][1]
+    assert "CDS exons" in HELP["identity"][1]
 
 
 def test_app_guide_term_and_about_dialogs(window, qtbot):
@@ -1194,7 +1224,7 @@ def test_start_annotate_disabled_while_queue_running(window):
 
     window.add_sequence(SeqInput(seq_id="s1", seq="ACGT" * 60, gene_type="tef1"))
     window.hits["s1"] = [BlastHit(accession="AA000001", title="hit", pident=99.0,
-                                  qcovs=100.0, subject_len=60, flags={})]
+                                  qcovs=100.0, subject_len=260, flags={})]
     window._annotate_pending = 1
     window.page_reference.refresh()
     assert not window.page_reference.b_annotate.isEnabled()
@@ -1217,7 +1247,7 @@ def test_abandon_queues_ignores_late_callbacks(window):
     stale_gen = window.blast_queue.gen - 1
     window._on_blast_finished(stale_gen, "s1", "",
                               [BlastHit(accession="AA000001", title="hit", pident=99.0,
-                                        qcovs=100.0, subject_len=60, flags={})])
+                                        qcovs=100.0, subject_len=260, flags={})])
     assert "s1" not in window.hits
     assert window._blast_pending == 0
     assert window.stack.currentIndex() == 0
@@ -1308,7 +1338,7 @@ def test_multi_reference_compare_adopt_and_export(qtbot, window, tmp_path,
     variants = window.results["m1"]
     assert set(variants) == {"REF00001.1", "REF00002.1"}
     assert all(v.tbl_text for v in variants.values())   # 两个参考都注释成功
-    assert window.chosen_accession("m1") in variants  # 首个返回者默认采纳
+    assert window.chosen_accession("m1") == "REF00001.1"  # 同分按选择顺序
 
     page = window.page_review
     page.refresh()
@@ -1331,9 +1361,9 @@ def test_multi_reference_compare_adopt_and_export(qtbot, window, tmp_path,
     out = tmp_path / "out"
     page_export.dir_edit.setText(str(out))
     page_export._export()
-    assert sorted(p.name for p in out.glob("*.tbl")) == ["all_features.tbl", "m1.tbl"]
+    assert sorted(p.name for p in out.glob("*.tbl")) == ["all_features.tbl"]
     # 导出的是采纳的 variant；汇总只含采纳者（单序列时与 m1.tbl 内容一致）
-    exported = (out / "m1.tbl").read_text(encoding="utf-8")
+    exported = (out / "all_features.tbl").read_text(encoding="utf-8")
     assert exported == variants[window.chosen_accession("m1")].tbl_text
     assert (out / "all_features.tbl").read_text(encoding="utf-8") == exported
     assert window.exported is True

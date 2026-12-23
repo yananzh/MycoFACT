@@ -1,9 +1,6 @@
 """P5 导出页（§7.2 + 多参考对比）：汇总表、输出目录、导出（红灯需确认后放行）。
 
-每序列一个 .tbl，取其采纳（Adopted）的 variant，另加多记录汇总
-all_features.tbl（全部序列的 >Feature 块合并，可整文件提交 BankIt）。
-
-BankIt 门户模式：导出只写 .tbl（每条序列一个，含 gene/CDS 等 feature）；
+界面导出合并表 all_features.tbl、离线 HTML 报告 和项目文件。
 organism 等来源信息在门户表单录入，因此 table2asn 预检不适用，已移除。
 """
 import os
@@ -15,6 +12,7 @@ from PyQt6.QtWidgets import (QFileDialog, QHBoxLayout, QLabel, QLineEdit,
                              QTableWidgetItem, QVBoxLayout, QWidget)
 
 from ...services.pipeline import write_outputs
+from ...services.reports import ReviewReports
 from ..widgets.help import MARKER_HINT, STATUS_COLOR, STATUS_MARK, show_page_help
 
 _N_COLS = 7
@@ -48,7 +46,7 @@ class PageExport(QWidget):
         dir_layout = QHBoxLayout()
         dir_layout.addWidget(QLabel("Output directory:"))
         self.dir_edit = QLineEdit()
-        self.dir_edit.setToolTip("Shared folder for the project file and exported feature tables")
+        self.dir_edit.setToolTip("Shared folder for the feature table, HTML report and the project")
         self.dir_edit.setText(str(self.win.last_export_dir))
         self.dir_edit.textChanged.connect(self._on_directory_changed)
         dir_layout.addWidget(self.dir_edit, 1)
@@ -58,11 +56,8 @@ class PageExport(QWidget):
         layout.addLayout(dir_layout)
 
         btns = QHBoxLayout()
-        self.b_export = QPushButton("Export Feature Table")
+        self.b_export = QPushButton("Export Results")
         self.b_export.setObjectName("PrimaryButton")
-        self.b_export.setToolTip("Write one five-column .tbl file per sequence, "
-                                 "plus a combined all_features.tbl with all records; "
-                                 "the project file is saved into the same folder")
         self.b_export.clicked.connect(self._export)
         b_open = QPushButton("Open output folder")
         b_open.clicked.connect(self._open_folder)
@@ -151,7 +146,7 @@ class PageExport(QWidget):
         # 无结果时禁用导出（点击才弹提示没有意义）
         has_results = any(self.win.results.values())
         self.b_export.setEnabled(has_results)
-        self.b_export.setToolTip("" if has_results else
+        self.b_export.setToolTip("Save the combined table, HTML report and project" if has_results else
                                  "Nothing to export yet - annotate sequences in "
                                  "steps 1-3 first")
 
@@ -201,10 +196,14 @@ class PageExport(QWidget):
                 continue
             chosen_results.append(variants[self.win.chosen_accession(s.seq_id)])
         skipped: list[str] = []
+        review = ReviewReports(
+            self.win.results, self.win.selected_refs,
+            {s.seq_id for s in inputs if self.win.is_confirmed(s.seq_id)},
+            self.win.make_config().identity_threshold)
         try:
             written = write_outputs(chosen_results, out, inputs,
                                     with_fsa=False, with_report=False,
-                                    skipped=skipped)
+                                    skipped=skipped, review=review)
         except OSError as ex:
             # 无效盘符/只读目录等写盘失败：弹窗告知，而非全局 excepthook 兜底成
             # 状态栏一行 traceback 尾巴
@@ -212,18 +211,20 @@ class PageExport(QWidget):
                                 f"Could not write to '{out}':\n{ex}")
             return
         self.win.last_export_dir = out
-        self.win.exported = bool(written)
+        n_tables = sum(w.endswith(".tbl") for w in written)
+        self.win.exported = bool(n_tables)
         self.win.mark_dirty()
         self.win.update_summary()
         # 项目文件随本次导出默认写进输出目录：正常流程导出后即已保存，
         # 关闭/新建/打开不再弹"未保存项目"提示；失败不拦导出，只附说明
         note = self.win.autosave_project(out)
-        msg = (f"Wrote {len(written)} .tbl file(s) to:\n{out}\n\n"
+        counts = f"{n_tables} feature table(s) and 1 HTML report"
+        msg = (f"Saved {counts} in\n{out}\n\n"
                + "\n".join(os.path.basename(w) for w in written))
         if skipped:
             # 零产出序列不写文件（只有 >Feature 头的表 BankIt 会拒收），
             # 但必须让用户知道是哪些序列、以及数量对不上
-            msg += ("\n\nNo feature table written for: " + ", ".join(skipped)
+            msg += ("\n\nAbsent from all_features.tbl: " + ", ".join(skipped)
                     + "\n(no feature could be transferred - check the reference "
                       "and the gene preset for these sequences)")
         if note:
@@ -231,7 +232,7 @@ class PageExport(QWidget):
         else:
             msg += ("\n\nProject file saved: "
                     + os.path.basename(self.win.project_path))
-        self.win.log(f"Exported {len(written)} .tbl file(s) to {out}"
+        self.win.log(f"Exported {counts} to {out}"
                      + (f" ({len(skipped)} sequence(s) produced no feature table)"
                         if skipped else ""))
         QMessageBox.information(self, "Export done", msg)

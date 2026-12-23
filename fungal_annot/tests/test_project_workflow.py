@@ -16,7 +16,7 @@ def _dialogs(monkeypatch):
     monkeypatch.setattr(QMessageBox, "warning", lambda *a, **k: QMessageBox.StandardButton.Ok)
 
 
-def test_save_open_restores_batch_and_readonly_results(window, tmp_path, monkeypatch,
+def test_save_open_restores_batch_and_editable_results(window, tmp_path, monkeypatch,
                                                      ref_record_seq, ref_gb_text):
     s = SeqInput("s1", ref_record_seq[0][300:1600], "tef1")
     window.add_sequence(s)
@@ -41,7 +41,8 @@ def test_save_open_restores_batch_and_readonly_results(window, tmp_path, monkeyp
     assert window.local_references == {"local:REF": ref_gb_text}
     assert window.page_import.import_box.toPlainText() == ">next\nACGTACGT"
     assert "[s1] annotation completed" in window.task_log
-    assert not window.page_review.feature_table.editTriggers()
+    assert window.page_review.feature_table.editTriggers()
+    assert window.results['s1']['REF'].detail.mapping.blocks == result.detail.mapping.blocks
     assert not window.dirty
 
 

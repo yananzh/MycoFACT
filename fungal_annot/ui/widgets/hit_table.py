@@ -76,7 +76,7 @@ class HitTable(QTableWidget):
                 QTableWidgetItem(h.accession),
                 title_item,
                 QTableWidgetItem(f"{h.pident:.2f}"),
-                QTableWidgetItem(f"{h.qcovs:.1f}"),
+                QTableWidgetItem("<100" if 99.995 <= h.qcovs < 100 else f"{h.qcovs:.2f}"),
                 QTableWidgetItem(f"{ratio:.2f}"),
             ]
             for col, item in enumerate(items):
@@ -91,8 +91,11 @@ class HitTable(QTableWidget):
                 ratio_item.setToolTip("Much longer than query: genome-scale record; "
                                       "windowed fetch will be used")
             qcovs_item = self.item(row, 3)
-            if h.qcovs >= 99.95:
+            if h.qcovs == 100.0:
                 qcovs_item.setForeground(QColor("#1a7f37"))
+            else:
+                qcovs_item.setForeground(QColor("#9a6700"))
+                qcovs_item.setToolTip("Incomplete query coverage. Manual selection only.")
             # 行内复选框：勾选 = 该参考参与对比注释（页面裁定 1-5 上限）
             chk = QCheckBox()
             chk.setChecked(h.accession in wanted)

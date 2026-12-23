@@ -46,12 +46,14 @@ def _restore_console_streams() -> bool:
 
 def main() -> int:
     argv = sys.argv[1:]
-    if argv and argv[0] in ("run", "presets", "-h", "--help"):
+    if argv and argv[0] in ("run", "presets", "-h", "--help", "--version"):
         if getattr(sys, "frozen", False) and not _restore_console_streams():
             argv = []          # 无父控制台可附着：CLI 输出不可见，回退图形界面
         else:
             from fungal_annot.cli import main as cli_main
             return cli_main(argv)
+    if argv == ["--smoke-test"]:
+        os.environ["QT_QPA_PLATFORM"] = "offscreen"
     from PyQt6.QtWidgets import QApplication
 
     from fungal_annot.ui.main_window import MainWindow
@@ -63,6 +65,23 @@ def main() -> int:
         with open(qss, encoding="utf-8") as fh:
             app.setStyleSheet(fh.read())
     win = MainWindow()
+    if argv == ["--smoke-test"]:
+        from PyQt6.QtSvg import QSvgRenderer
+        from fungal_annot.core.models import Feature, FeaturePart, SeqInput
+        from fungal_annot.services.pipeline import SeqResult
+        from fungal_annot.services.structure_view import structure_svg
+        win.add_sequence(SeqInput("demo", "ACG" * 80, "tef1"))
+        variants = {str(i): SeqResult("demo", "green", gene_type="tef1",
+                    features=[Feature("CDS", 1, [FeaturePart(1, 240)])]) for i in range(5)}
+        win.results["demo"] = variants
+        win.resize(1060, 700)
+        win.go_page(2)
+        win.show()
+        app.processEvents()
+        table = win.page_review.variant_table
+        svg = structure_svg(240, variants, list(variants), "0")
+        return 0 if (table.rowCount() == 5 and table.verticalScrollBar().maximum() == 0
+                     and QSvgRenderer(svg.encode()).isValid()) else 1
 
     # PyQt6 对 slot 内未捕获的异常默认 qFatal（整个进程退出）。安装自定义
     # excepthook 后改为记录日志，界面保持可用（§7.3 非阻塞与异常处理）。

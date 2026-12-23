@@ -4,6 +4,7 @@
 O(n·m) 全序列比对；efetch 的 seq_start/seq_stop 返回的子记录坐标帧已重建。
 """
 import http.client
+from hashlib import sha256
 import os
 import re
 import threading
@@ -80,8 +81,23 @@ def fetch_gb_text(accession: str, email: str = "", api_key: str = "",
     os.makedirs(cache_dir, exist_ok=True)
     tag = region.replace("..", "-") if window else "full"
     cache_file = os.path.join(cache_dir, f"{accession.replace('.', '_')}_{tag}.gb")
-    if _is_complete_gb(_read_text(cache_file)):
-        return _read_text(cache_file), region
+    with _CACHE_LOCKS[hash(os.path.abspath(cache_file)) % len(_CACHE_LOCKS)]:
+        cached = _read_text(cache_file)
+        checksum = _read_text(cache_file + ".sha256").strip()
+        if (_is_complete_gb(cached) and
+                (not checksum or checksum == sha256(cached.encode()).hexdigest())):
+            return cached, region
+        return _download(accession, email, api_key, window, region, throttle, cache_file)
+
+
+_CACHE_LOCKS = [threading.Lock() for _ in range(64)]
+_PUBLIC_RATE = Throttle(1.2)
+_KEY_RATE = Throttle(0.35)
+
+
+def _download(accession, email, api_key, window, region, throttle, cache_file):
+    if window:
+        s, e = map(int, region.split(".."))
 
     # 不预设邮箱（NCBI 要求真实联系方式，必须由用户在 Settings / --email 提供）
     email = (email or "").strip()
@@ -89,7 +105,7 @@ def fetch_gb_text(accession: str, email: str = "", api_key: str = "",
         raise GbFetchError("NCBI contact email is missing - set it in menu ▸ Settings "
                            "(CLI: pass --email) before downloading.")
     if throttle is None:
-        throttle = Throttle(0.35 if api_key else 1.2)
+        throttle = _KEY_RATE if api_key else _PUBLIC_RATE
 
     # 邮箱/API Key 随每次调用传入，不写 Entrez 的全局变量（多线程下互不覆盖）
     params = dict(db="nuccore", id=accession, rettype="gb", retmode="text", email=email)
@@ -110,14 +126,16 @@ def fetch_gb_text(accession: str, email: str = "", api_key: str = "",
             # HTTPException 覆盖截断响应的 IncompleteRead 等读取期协议错误，
             # 否则绕过重试并以原始 traceback 打崩调用方
             if attempt == 2:
-                raise GbFetchError(f"Failed to download {accession} after 3 attempts: {ex}") from ex
+                raise GbFetchError(f"Failed to download {accession} after 3 attempts ({type(ex).__name__})") from ex
             time.sleep(5 * (2 ** attempt))
         finally:
             if handle is not None:
                 handle.close()
     if not _is_complete_gb(text):
         raise GbFetchError(f"{accession}: response is not GenBank text")
+    text = text.replace("\r\n", "\n")
     _write_atomic(cache_file, text)
+    _write_atomic(cache_file + ".sha256", sha256(text.encode()).hexdigest())
     return text, region
 
 
