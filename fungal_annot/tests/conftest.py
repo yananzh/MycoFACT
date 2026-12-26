@@ -7,8 +7,10 @@
 - gene 201..1149；source 带参考菌株修饰符（不得迁移，§2.4）
 """
 import io
+import json
 import os
 import random
+from urllib.parse import parse_qsl, urlsplit
 
 import pytest
 from Bio import SeqIO
@@ -181,3 +183,46 @@ def query_plus_insertion(seq: str) -> str:
     """查询 = ref[301..1600] + 框内 3bp 插入（query 0-based 402 处，位于 exon2 读码框内）。"""
     q = seq[300:1600]
     return q[:402] + "GCA" + q[402:]
+
+
+@pytest.fixture
+def case(monkeypatch, ref_gb_text):
+    """基因组回退场景（test_genome_reference / test_release050 共用）：
+    (查询序列, 配置, 调用过的 Entrez 端点列表, Gene esummary 数据)。
+    放在 conftest 而不由别的测试模块 import——测试函数的 `case` 形参会遮蔽
+    模块级导入，ruff 报 F811。"""
+    from fungal_annot.core import genome_reference as genome
+    from fungal_annot.services import pipeline
+    from fungal_annot.ui.pages.page_import import parse_pasted_input
+
+    rec = genome.parse_gb(ref_gb_text)
+    seq = parse_pasted_input(f">q [organism=Fusarium referenceus]\n{rec.seq[200:1149]}")[0]
+    short = rec[0:600]
+    short.annotations.update(molecule_type="DNA", organism="Fusarium referenceus")
+    out = io.StringIO()
+    SeqIO.write(short, out, "genbank")
+    monkeypatch.setattr(pipeline, "fetch_gb_text", lambda *a, **kw: (out.getvalue(), "full"))
+    data = {"name": "TEF1", "organism": {"scientificname": "Fusarium referenceus strain A"},
+            "genomicinfo": [{"chraccver": rec.id, "chrstart": 1499, "chrstop": 500}]}
+    calls = []
+
+    def request(endpoint, **params):
+        calls.append(endpoint)
+        if endpoint == "esearch":
+            assert '"Fusarium referenceus"[Organism]' in params["term"]
+            return {"esearchresult": {"idlist": ["999"]}}
+        return {"result": {"999": data}}
+
+    def fetch(acc, **kw):
+        assert kw["window"] == (501, 1500)
+        return ref_gb_text.replace("ACCESSION   REF00001", "ACCESSION   REF00001 REGION: 1..2000"), "1..2000"
+
+    def respond(url, timeout):
+        parts = urlsplit(url)
+        endpoint = parts.path.split("/")[-1].split(".")[0]
+        return io.BytesIO(json.dumps(request(endpoint, **dict(parse_qsl(parts.query)))).encode())
+
+    monkeypatch.setattr(genome, "urlopen", respond)
+    monkeypatch.setattr(genome._THROTTLE, "wait", lambda: None)
+    monkeypatch.setattr(genome, "fetch_gb_text", fetch)
+    return seq, pipeline.PipelineConfig(email="test@example.invalid"), calls, data

@@ -13,7 +13,6 @@ from fungal_annot.core.validator import relationship_issues
 from fungal_annot.services import pipeline, project_store
 from fungal_annot.services.structure_view import metrics, structure_svg
 from fungal_annot.tests.test_consensus import result
-from fungal_annot.tests.test_genome_reference import case  # noqa: F401
 
 
 def test_rank_complete_annotation():
