@@ -16,7 +16,8 @@ jobs:
       # UI 冒烟测试（pytest-qt）在 import 链上需要 PyQt6/qtawesome，装完整运行时依赖
       - run: pip install -r requirements.txt
       # 风格/静态问题（未使用的导入、可疑写法等）在测试之前就挡掉
-      - run: pip install ruff && ruff check fungal_annot benchmark main.py scripts
+      # 固定版本：ruff 规则集随版本变化，不固定会让门禁随时间漂移
+      - run: pip install ruff==0.15.18 && ruff check fungal_annot benchmark main.py scripts
       # headless Linux 上 PyQt6 离屏渲染所需的系统库
       - if: runner.os == 'Linux'
         run: |
