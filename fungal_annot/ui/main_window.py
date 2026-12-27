@@ -25,7 +25,7 @@ from PyQt6.QtGui import QColor, QGuiApplication
 
 from ..core.blast_runner import BlastHit
 from ..core.models import Issue, SeqInput
-from ..core.consensus import compare
+from ..core.consensus import review
 from ..core.tbl_writer import tbl_text_from, write_fsa
 from ..core.validator import SEQID_MAX_LEN, SEQID_RE
 from ..services.pipeline import PipelineConfig, needs_rescue
@@ -427,7 +427,7 @@ class MainWindow(QMainWindow):
     def compare_references(self, sid):
         seq = next((s for s in self.sequences if s.seq_id == sid), None)
         organism = seq.source_qualifiers.get("organism", "") if seq else ""
-        return compare(self.results.get(sid, {}), self.selected_refs.get(sid, []), organism)
+        return review(self.results.get(sid, {}), self.selected_refs.get(sid, []), organism)
 
     def chosen_result(self, seq_id: str):
         return (self.results.get(seq_id) or {}).get(self.chosen_accession(seq_id) or "")
@@ -758,8 +758,10 @@ class MainWindow(QMainWindow):
         for sid, variants in self.results.items():
             if not variants:
                 self.chosen_ref.pop(sid, None)
-            elif self.chosen_ref.get(sid) not in variants:
+            else:
                 assessment = self.compare_references(sid)
+                if self.chosen_ref.get(sid) in variants:
+                    continue
                 self.chosen_ref[sid] = assessment.recommended or assessment.order[0]
 
     def _reconcile_gene_types(self):

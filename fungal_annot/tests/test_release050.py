@@ -38,7 +38,7 @@ def test_relationship(strand, end, code):
     cds = result("A").features[0]
     gene = Feature("gene", strand, [FeaturePart(1, end)])
     assert [i.code for i in relationship_issues([gene, cds])] == ([code] if code else [])
-    assert not list(relationship_issues([cds]))
+    assert [i.code for i in relationship_issues([cds])] == ["gene_missing"]
     cds.parts[1].start = 81
     assert "cds_overlap" in {i.code for i in relationship_issues([cds])}
 

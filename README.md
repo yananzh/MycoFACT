@@ -84,13 +84,13 @@ splice and identity checks still apply. No query bases are added. Offline
 `--ref-gb` and unrecognized markers skip online fallback. Assemblies without
 verifiable annotations cannot be used for transfer.
 
-### Review and recovery (v0.5.0)
+### Review and recovery (v0.5.1)
 
 Use **Compare structures** to inspect strand, partial ends and boundaries on the query axis.
 Orange marks differences. Hover over Identity for BLAST, alignment, CDS and protein values.
 Grades describe evidence. A requires independent corroboration, B has limited support,
 C needs review and D has errors. They never relax the nucleotide or translation checks.
-CDS-only annotations and longer genes are allowed. Opposite strands, overlapping CDS
+A CDS without a linked gene triggers a warning. Longer genes are allowed. Opposite strands, overlapping CDS
 segments and CDS outside the corresponding gene are errors.
 
 Use **File → Recover batch** and **Retry failed or unfinished tasks** after interruption.
@@ -101,7 +101,7 @@ when the regular pool fails or no eligible hit is found, given species, email an
 Each candidate must pass validation. Ties in alignment identity require review and differences
 of at most 0.5 percentage points are flagged. Manual and local references remain explicit choices.
 
-### Comparing references (v0.5.0)
+### Comparing references (v0.5.1)
 
 Step 2 selects up to five references by default (adjustable from 1 to 5). Both the GUI and automatic CLI searches select only eligible hits with exactly 100% query coverage. When none qualify, supply species and email for genome lookup.
 **Recommended** is a suggestion. **Use** controls export. A recheck does not replace a manual choice.

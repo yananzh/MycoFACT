@@ -19,7 +19,7 @@ from .align_mapper import AlignmentError, CoverageError, build_mapping
 from .gb_fetcher import GbFetchError, Throttle, extract_region, fetch_gb_text, parse_gb
 
 _THROTTLE = Throttle(0.36)
-_MAX_WINDOWS = 6
+_MAX_WINDOWS = 12
 
 
 def _species(name):
@@ -117,7 +117,7 @@ def _gene_loci(species, preset, cfg):
         if len(name) >= 5:
             terms.append(f'"{name}"[Protein Name]')
     term = f'"{species}"[Organism] AND (' + " OR ".join(terms) + ")"
-    search = _request("esearch", cfg, term=term, retmax=30)["esearchresult"]
+    search = _request("esearch", cfg, term=term, retmax=60)["esearchresult"]
     ids = search["idlist"]
     if not ids:
         return []
@@ -131,7 +131,7 @@ def _gene_loci(species, preset, cfg):
         labels = [item["name"], item.get("description", "")]
         labels.extend(item.get("otheraliases", "").split(","))
         labels.extend(item.get("otherdesignations", "").split("|"))
-        if not any(label.strip().lower() in names for label in labels):
+        if not any(_product_name(label) in names for label in labels):
             continue
         for loc in item.get("genomicinfo", []):
             # Gene summary endpoints are zero-based, inclusive and strand ordered.
@@ -143,8 +143,26 @@ def _gene_loci(species, preset, cfg):
             for _, uid, acc, start, end in sorted(entries, key=lambda e: e[0])[:_MAX_WINDOWS]]
 
 
+_GENOME_NAMES = {
+    "tub2": ("tubulin beta chain", "tubulin beta-2 chain", "beta tubulin", "beta-tubulin 2", "tubulin beta"),
+    "tef1": ("elongation factor 1-alpha", "elongation factor 1 alpha", "elongation factor 1alpha"),
+    "rpb2": ("DNA-directed RNA polymerase II subunit RPB2", "DNA-directed RNA polymerase II subunit 2", "RNA polymerase II second largest subunit RPB2"),
+    "gapdh": ("glyceraldehyde-3-phosphate dehydrogenase 1", "glyceraldehyde-3-phosphate dehydrogenase, cytosolic"),
+    "act": ("actin-1", "actin 1"),
+    "lsu": ("28S ribosomal RNA", "25S ribosomal RNA", "26S ribosomal RNA"),
+}
+
+
+def _product_name(value):
+    name = " ".join(value.lower().split())
+    for prefix in ("predicted: ", "putative ", "probable "):
+        name = name.removeprefix(prefix)
+    return name.removesuffix(", putative")
+
+
 def _names(preset):
     names = {n.strip().lower() for n in [preset.name, *preset.aliases] if n.strip()}
+    names.update(n.lower() for n in _GENOME_NAMES.get(preset.name.lower(), ()))
     return sorted(n for n in names if not re.search(r'["\[\]]', n))
 
 
@@ -153,7 +171,7 @@ def _protein_loci(species, preset, cfg):
         return []
     terms = " OR ".join(f'"{name}"[Title]' for name in _names(preset))
     term = f'"{species}"[Organism] AND ({terms}) NOT partial[Title]'
-    ids = _request("esearch", cfg, db="protein", term=term, retmax=20)["esearchresult"]["idlist"]
+    ids = _request("esearch", cfg, db="protein", term=term, retmax=50)["esearchresult"]["idlist"]
     if not ids:
         return []
     text = _request("efetch", cfg, db="protein", id=",".join(ids), rettype="gp", retmode="text")
@@ -162,7 +180,7 @@ def _protein_loci(species, preset, cfg):
         if _species(rec.annotations.get("organism")) != species:
             continue
         title = rec.description.split(" [")[0].lower().removeprefix("predicted: ")
-        if title not in _names(preset):
+        if _product_name(title) not in _names(preset):
             continue
         for f in rec.features:
             if f.type != "CDS":
@@ -199,7 +217,7 @@ def _gff_loci(lines, assembly, preset):
         if len(cols) != 9 or cols[2] != preset.kind:
             continue
         attrs = dict(pair.split("=", 1) for pair in cols[8].split(";") if "=" in pair)
-        if not any(unquote(attrs.get(k, "")).lower() in names for k in ("gene", "product", "Name")):
+        if not any(_product_name(unquote(attrs.get(k, ""))) in names for k in ("gene", "product", "Name")):
             continue
         key = "protein_id" if attrs.get("protein_id") else "locus_tag"
         if not attrs.get(key) or not attrs.get("ID"):
@@ -214,7 +232,7 @@ def _gff_loci(lines, assembly, preset):
 
 def _assembly_loci(species, preset, cfg):
     term = f'"{species}"[Organism] AND "has annotation"[Properties]'
-    ids = _request("esearch", cfg, db="assembly", term=term, retmax=5)["esearchresult"]["idlist"]
+    ids = _request("esearch", cfg, db="assembly", term=term, retmax=10)["esearchresult"]["idlist"]
     if not ids:
         return []
     data = _request("esummary", cfg, db="assembly", id=",".join(ids))["result"]

@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 from hashlib import sha256
 
 from .presets import load_presets
+from .models import Issue
 
 
 def record_evidence(record, provenance):
@@ -159,7 +160,10 @@ def compare(variants, preferred=(), species=""):
         uncertain = (out.conflict or warnings or r.status != "green" or
                      p.source == "genome" or not p.reference or p.nt_identity is None)
         out.grades[key] = "C" if uncertain else ("A" if corroborated >= 2 else "B")
-        scores[key] = (corroborated, full, r.status == "green", -len(warnings),
+        # An absent gene is missing evidence, never a vote against a documented gene.
+        linked_gene = bool(annotations[key][1]) and not any(
+            i.code in ("gene_unlinked", "gene_ambiguous") for i in r.issues)
+        scores[key] = (full, linked_gene, corroborated, r.status == "green", -len(warnings),
                        p.marker_match is True, same, nt, aa)
         notes = [f"Matching annotations {out.support[key]}", f"Independent support {out.sources[key]}",
                  f"Reliability {out.grades[key]}"]
@@ -197,3 +201,24 @@ def compare(variants, preferred=(), species=""):
         else:
             out.summary += " Conflicting structures. Review the differences."
     return out
+
+
+def review(variants, preferred=(), species=""):
+    """Recompute cross-reference warnings without feeding them back into ranking."""
+    from .validator import status_of
+    for result in variants.values():
+        if any(i.code == "structure_conflict" for i in result.issues):
+            result.issues = [i for i in result.issues if i.code != "structure_conflict"]
+            if result.status == "yellow":
+                result.status = status_of(result.issues)
+    comparison = compare(variants, preferred, species)
+    if comparison.conflict:
+        for key, result in variants.items():
+            if result.status not in ("green", "yellow") or getattr(result, "validation_pending", False):
+                continue
+            if key not in comparison.support and comparison.support:
+                continue
+            result.issues.append(Issue("warning", "structure_conflict",
+                                       "Reference annotations disagree. Compare gene and target boundaries before export."))
+            result.status = "yellow"
+    return comparison

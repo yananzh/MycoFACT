@@ -177,6 +177,8 @@ def relationship_issues(features):
         if any(a.end >= b.start for a, b in zip(cds.parts, cds.parts[1:])):
             yield Issue("error", "cds_overlap", "CDS segments overlap or are out of order.")
         if not genes:
+            yield Issue("warning", "gene_missing",
+                        "CDS has no corresponding gene feature. Verify gene boundaries before submission.")
             continue
         linked = genes
         for field in ("locus_tag", "gene"):

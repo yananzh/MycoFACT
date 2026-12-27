@@ -649,7 +649,7 @@ class PageReview(QWidget):
         s = next((x for x in self.win.sequences if x.seq_id == sid), None)
         if s is None:
             return True
-        old_issues = [(i.level, i.code, i.message) for i in res.issues]
+        old_issues = [(i.level, i.code, i.message) for i in res.issues if i.code != "structure_conflict"]
         issues = validate(s, res.features, res.detail.mapping, res.detail.ref_features,
                           res.detail.ref_seq, res.detail.preset, self.win.make_config(),
                           provenance=res.provenance)
@@ -667,6 +667,7 @@ class PageReview(QWidget):
         self._reval_timer.stop()
         for sid, acc in list(self._pending):
             self._validate_result(sid, acc)
+            self.win.compare_references(sid)
             self._refresh_seq_row(sid)
         if self.current:
             self._populate_variant_table(self.current)
@@ -683,6 +684,7 @@ class PageReview(QWidget):
             accs = ([self.win.chosen_accession(s.seq_id)] if chosen_only else list(variants))
             for acc in accs:
                 valid = self._validate_result(s.seq_id, acc) and valid
+            self.win.compare_references(s.seq_id)
         return valid
 
     def clear_edits(self):

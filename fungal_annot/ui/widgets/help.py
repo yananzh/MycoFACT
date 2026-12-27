@@ -128,7 +128,7 @@ If the species comes from the reference, verify it manually in step 3.</p>
 Hover over Identity for BLAST, alignment, CDS and protein metrics. Ranking counts duplicate sources once.
 Use <b>Compare structures</b> to inspect orange boundary differences and strand direction.</p>
 <p><b>Grade</b> A corroborated · B limited evidence · C review · D QC error.
-Grades do not override QC. Check <b>Recommended</b> against <b>Issues</b>, then select <b>Use</b> to export.</p>
+A missing gene for a CDS or a reference conflict triggers a review warning. Check the orange boundaries before export. Check <b>Recommended</b> against <b>Issues</b>, then select <b>Use</b> to export.</p>
 <p>An arrow indicates a genomic reference. <b>View alignment</b> shows unmatched query ends
 when coverage fails.</p>
 {_STATUS}

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.1
+
+- Prioritize independently supported targets and linked gene records. Flag missing genes and conflicting structures for review.
+- Expand same-species locus search with additional marker names and larger search limits.
+
 ## 0.5.0
 
 - Rank complete structures by independent corroboration. Report record support, independent support and evidence grades separately.
