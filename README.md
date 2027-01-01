@@ -238,14 +238,30 @@ MycoFACT/
 └── demo/                  # Built-in examples (query FASTA / reference GenBank)
 ```
 
+## Benchmark
+
+MycoFACT v0.5.2 was evaluated on a held-out set of 160 public GenBank records from 154 species and 117 genera. The set contains 20 sequences per marker for ACT, CAL, GAPDH, HIS3, RPB2, TEF1, TUB2 and LSU.
+
+| Analysis | One reference | Up to five references |
+| --- | ---: | ---: |
+| Regular reference selection (primary) | 79/160 (49.4%) | 94/160 (58.8%) |
+| Same-species references excluded (secondary) | 49/160 (30.6%) | 58/160 (36.3%) |
+
+The regular analysis gained 16 usable matches and lost one, a net increase of 9.38 percentage points (95% CI 4.49–14.38). Warnings increased from 25 to 40. Among Ready results, discrepancies against GenBank decreased from 8/77 to 3/66. The secondary analysis gained nine matches and lost none.
+
+In a separate fallback analysis, same-species genome lookup recovered two matching HIS3 annotations among 54 queries that lacked a usable regular five-reference result. Both retained warnings. The combined regular workflow yielded 96/160 usable matches (60.0%).
+
+A usable match is an output with Ready or Warnings status that agrees with the original GenBank target structure and, when recorded, the gene annotation. The benchmark compares agreement with source records and includes all 160 queries in the denominator. The source annotations did not undergo independent expert adjudication.
+
+The manuscript's benchmark supplement contains the accession manifest, frozen query and reference records, query-level results, SHA-256 checksums and offline replay instructions. The earlier 80-query set is retained for regression testing.
+
 ## Status
 
 - **Core + CLI + tests** (M0–M2) and the **PyQt6 wizard UI** (M3–M5: background thread
   queue, project JSON persistence, instant revalidation of review edits) are complete.
   (The previously announced in-app table2asn preflight entry was dropped: organism info
   is entered in the BankIt portal form, so a preflight pass does not apply.)
-- **To do**: online BLAST validation against the live NCBI service (a gold-standard set
-  of real lab sequences is recommended), a table2asn CI gate (requires a BankIt template
+- **To do**: independent adjudication of annotation boundaries, a table2asn CI gate (requires a BankIt template
   .sbt), and Windows code signing / macOS notarization.
 
 Run the test suite with:
