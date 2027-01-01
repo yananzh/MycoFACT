@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.3
+
+- Fix the benchmark freeze check test on clean tagged checkouts.
+- Stage Windows, macOS and Linux packages as workflow artifacts for publication after CI and Build pass.
+
 ## 0.5.2
 
 - Separate missing gene evidence from boundary, strand, frame and partial conflicts. Check independent terminal support.
