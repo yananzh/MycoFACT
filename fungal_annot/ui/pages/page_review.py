@@ -5,6 +5,9 @@ variant，Use 列单选采纳，Issues 列悬停可见完整问题与建议）�
 微调直接改导出的 .tbl 即可。红灯序列在导出页导出时确认后才能导出（确认弹窗见
 page_export）。"""
 import html
+from datetime import datetime, timezone
+from PyQt6.QtWidgets import QComboBox, QLineEdit, QCheckBox
+from ...core.consensus import REVIEW_CODES, priority
 
 from Bio.Data.CodonTable import TranslationError
 from PyQt6.QtCore import Qt, QTimer, QByteArray
@@ -223,6 +226,9 @@ class PageReview(QWidget):
         self.lbl_ribbon.setTextFormat(Qt.TextFormat.RichText)
         ribbon.addWidget(self.lbl_ribbon)
         ribbon.addStretch(1)
+        queue = QPushButton("Batch review")
+        queue.clicked.connect(self._batch_review)
+        ribbon.addWidget(queue)
         outer.addLayout(ribbon)
 
         body = QHBoxLayout()
@@ -387,6 +393,98 @@ class PageReview(QWidget):
             self.viewed_ref = None
             self.load_result("")
 
+    def _batch_review(self):
+        if self.win._annotate_pending or not self.flush_validation():
+            QMessageBox.warning(self, "Batch review", "Finish annotation and validate edits first.")
+            return
+        self.refresh()
+        items = []
+        for seq in self.win.sequences:
+            result = self.win.chosen_result(seq.seq_id)
+            if result and result.status == "yellow":
+                issues = [i for i in result.issues if i.level == "warning"]
+                items.append((seq.seq_id, result, priority(result), issues))
+        if not items:
+            QMessageBox.information(self, "Batch review", "No selected results have warnings.")
+            return
+        dialog = QDialog(self)
+        dialog.setWindowTitle("Batch review · selected references")
+        dialog.resize(940, 540)
+        layout = QVBoxLayout(dialog)
+        filters = QHBoxLayout()
+        layout.addLayout(filters)
+        marker, reason, level = QComboBox(), QComboBox(), QComboBox()
+        for box, title, choices in (
+                (marker, "All markers", sorted({r.gene_type for _, r, _, _ in items})),
+                (reason, "All warnings", sorted({i.code for *_, issues in items for i in issues})),
+                (level, "All priorities", ["High", "Medium", "Low"])):
+            box.addItem(title)
+            box.addItems(choices)
+            filters.addWidget(box)
+        table = QTableWidget(len(items), 6)
+        table.setHorizontalHeaderLabels(["Sequence", "Marker", "Priority", "Reference", "Warnings", "Reviewed"])
+        table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
+        table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        layout.addWidget(table)
+        note = QLineEdit()
+        note.setPlaceholderText("Review reason (required). QC warnings remain active.")
+        layout.addWidget(note)
+        actions = QHBoxLayout()
+        layout.addLayout(actions)
+        select = QPushButton("Select visible")
+        save = QPushButton("Record review")
+        close = QPushButton("Close")
+        for button in (select, save, close):
+            actions.addWidget(button)
+        close.clicked.connect(dialog.accept)
+        tokens = {}
+        items.sort(key=lambda row: ("High", "Medium", "Low").index(row[2]))
+        for row, (sid, result, risk, issues) in enumerate(items):
+            tokens[sid] = self.win.confirmation_token(sid)
+            history = getattr(result, "review_history", [])
+            current = history and history[-1]["token"] == tokens[sid]
+            for col, value in enumerate((sid, result.gene_type, risk, self.win.chosen_accession(sid),
+                                         ", ".join(i.code for i in issues), "Yes" if current else "No")):
+                cell = QTableWidgetItem(value)
+                cell.setToolTip("\n".join(i.message for i in issues) if col != 5 else
+                                "\n".join(h["date"] + " " + h["reason"] for h in history))
+                table.setItem(row, col, cell)
+        table.resizeColumnsToContents()
+        table.horizontalHeader().setSectionResizeMode(4, QHeaderView.ResizeMode.Stretch)
+
+        def apply_filters():
+            table.clearSelection()
+            for row, (_, result, risk, issues) in enumerate(items):
+                visible = ((not marker.currentIndex() or marker.currentText() == result.gene_type)
+                           and (not level.currentIndex() or level.currentText() == risk)
+                           and (not reason.currentIndex() or any(i.code == reason.currentText() for i in issues)))
+                table.setRowHidden(row, not visible)
+
+        def record():
+            rows = [i.row() for i in table.selectionModel().selectedRows() if not table.isRowHidden(i.row())]
+            if not rows or not note.text().strip():
+                QMessageBox.warning(dialog, "Review", "Select rows and enter a reason.")
+                return
+            if any(tokens[items[n][0]] != self.win.confirmation_token(items[n][0]) for n in rows):
+                QMessageBox.warning(dialog, "Review", "Results changed. Reopen the queue.")
+                return
+            for row in rows:
+                sid, result, _, _ = items[row]
+                result.review_history.append(dict(token=tokens[sid], date=datetime.now(timezone.utc).isoformat(),
+                                                  reason=note.text().strip()))
+            self.win.mark_dirty()
+            self.win.exported = False
+            dialog.accept()
+
+        for box in (marker, level, reason):
+            box.currentIndexChanged.connect(apply_filters)
+        select.clicked.connect(table.selectAll)
+        save.clicked.connect(record)
+        table.cellDoubleClicked.connect(lambda row, col: self.seq_list.setCurrentRow(
+            next(n for n, seq in enumerate(self.win.sequences) if seq.seq_id == items[row][0])))
+        table.cellDoubleClicked.connect(dialog.accept)
+        dialog.exec()
+
     def _refresh_seq_row(self, seq_id: str):
         """只刷新清单中该序列的状态行（自动重验时避免整表重建打断编辑）。"""
         res = self.win.chosen_result(seq_id)
@@ -446,8 +544,6 @@ class PageReview(QWidget):
             return
         seq = next(s for s in self.win.sequences if s.seq_id == self.current)
         comp = self.win.compare_references(self.current)
-        svg = structure_svg(len(seq.seq), self._variants(self.current), comp.order,
-                            self.win.chosen_accession(self.current))
         dlg = QDialog(self)
         dlg.setWindowTitle(f"Compare structures · {seq.seq_id}")
         layout = QVBoxLayout(dlg)
@@ -456,8 +552,17 @@ class PageReview(QWidget):
         layout.addWidget(summary)
         scroll = QScrollArea()
         view = QSvgWidget()
-        view.load(QByteArray(svg.encode()))
-        view.resize(view.renderer().defaultSize())
+        differences = QCheckBox("Show differing features only")
+        layout.addWidget(differences)
+
+        def draw(checked=False):
+            svg = structure_svg(len(seq.seq), self._variants(self.current), comp.order,
+                                self.win.chosen_accession(self.current), checked)
+            view.load(QByteArray(svg.encode()))
+            view.resize(view.renderer().defaultSize())
+
+        differences.toggled.connect(draw)
+        draw()
         scroll.setWidget(view)
         layout.addWidget(scroll)
         dlg.resize(980, min(720, view.height() + 105))
@@ -649,7 +754,7 @@ class PageReview(QWidget):
         s = next((x for x in self.win.sequences if x.seq_id == sid), None)
         if s is None:
             return True
-        old_issues = [(i.level, i.code, i.message) for i in res.issues if i.code != "structure_conflict"]
+        old_issues = [(i.level, i.code, i.message) for i in res.issues if i.code not in REVIEW_CODES]
         issues = validate(s, res.features, res.detail.mapping, res.detail.ref_features,
                           res.detail.ref_seq, res.detail.preset, self.win.make_config(),
                           provenance=res.provenance)

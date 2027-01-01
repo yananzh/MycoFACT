@@ -16,7 +16,7 @@ def metrics(p):
             "CDS identity": pct(p.cds_identity), "Protein identity": pct(p.protein_identity)}
 
 
-def structure_svg(length, variants, order, selected):
+def structure_svg(length, variants, order, selected, differences_only=False):
     """Draw each feature on its own row. Ends are inclusive, coordinates on input strand."""
     colors = {"gene": "#4681bc", "CDS": "#08776e", "rRNA": "#8552a0"}
     def tracks(k):
@@ -25,7 +25,14 @@ def structure_svg(length, variants, order, selected):
         return {(f.ftype, f.strand, side, pos, partial) for p in f.parts
                 for side, pos, partial in (("left", p.start, p.partial_low), ("right", p.end, p.partial_high))}
     sets = [set().union(*(ends(f) for f in tracks(k))) for k in order if tracks(k)]
-    shared = set.intersection(*sets) if sets else set()
+    shared = set()
+    for kind in colors:
+        present = [{e for e in row if e[0] == kind} for row in sets]
+        known = [row for row in present if row]
+        if known:
+            shared.update(set.intersection(*known))
+    frames = {str((f.qualifiers.get("codon_start") or ["1"])[0]) for k in order
+              for f in tracks(k) if f.ftype == "CDS"}
     y = 66
     items = []
     def text(x, y, s, color="#243d54", size=13):
@@ -42,11 +49,20 @@ def structure_svg(length, variants, order, selected):
     text(12, 47, "Orange marks differing boundaries.   + / − strand     < / > partial ends     Thin line = gap between segments", "#805200", 12)
     for k in order:
         fs = tracks(k)
+        if differences_only:
+            fs = [f for f in fs if ends(f) - shared or
+                  (f.ftype == "CDS" and len(frames) > 1)]
         height = max(1, len(fs)) * 37 + 31
         rect(0, y-13, 920, height-6, "#e8f5f2" if k == selected else "#f3f6fa")
         text(12, y+4, ("Selected   " if k == selected else "") + k, "#075e62", 14)
         y += 23
-        if not fs:
+        if not fs and tracks(k):
+            note = "Known boundaries agree"
+            if not any(f.ftype == "gene" for f in tracks(k)):
+                note += " · gene unavailable"
+            text(12, y, note)
+            y += 37
+        elif not fs:
             text(12, y, "No mapped gene, CDS or rRNA")
             y += 37
         for f in fs:

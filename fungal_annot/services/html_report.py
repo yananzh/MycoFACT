@@ -55,6 +55,10 @@ def sequence_section(seq, selected, variants, comparison, key, confirmed, expand
     <span class="tag {_text(status)}">{_text(label)}</span></summary><section>"""]
     if confirmed:
         parts.append('<p class="red">Export confirmed with unresolved errors.</p>')
+    if selected and getattr(selected, "review_history", []):
+        parts.append("<h3>Review history · recorded snapshots</h3>")
+        parts.append(_table(["UTC", "Reason", "Snapshot"], [
+            (entry["date"], entry["reason"], entry["token"][:12]) for entry in selected.review_history]))
     if selected and selected.features:
         rows = []
         for feat in ordered_features(selected.features):

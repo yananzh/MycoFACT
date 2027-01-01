@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.2
+
+- Separate missing gene evidence from boundary, strand, frame and partial conflicts. Check independent terminal support.
+- Add filtered batch review, recorded reasons, and a differences-only view.
+- Replay the 0.5.1 evidence offline and track the 21 warning transitions.
+
 ## 0.5.1
 
 - Prioritize independently supported targets and linked gene records. Flag missing genes and conflicting structures for review.

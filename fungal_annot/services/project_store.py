@@ -122,6 +122,7 @@ def _result_to_dict(r) -> dict:
         "issues": [{"level": i.level, "code": i.code, "message": i.message}
                    for i in r.issues],
         "provenance": vars(r.provenance),
+        "review_history": getattr(r, "review_history", []),
         "alignment": _snapshot(getattr(r, "detail", None)),
         # 与 features 现算保持一致：结果对象上缓存的文本可能落后于表格编辑，
         # 直接存会把"表与文本不符"冻结进项目文件
@@ -135,6 +136,12 @@ def _result_from_dict(r, marker=""):
     from ..core.models import Issue, Provenance
     res = SeqResultLite(seq_id=r["seq_id"], status=r["status"],
                         tbl_text=r["tbl_text"], fsa_text=r["fsa_text"])
+    res.review_history = r.get("review_history", [])
+    if not isinstance(res.review_history, list) or any(
+        not isinstance(entry, dict) or not all(isinstance(entry.get(k), str) for k in ("token", "date", "reason"))
+        for entry in res.review_history
+    ):
+        raise ValueError("Invalid review history")
     res.gene_type = r.get("gene_type") or marker
     res.features = [_feature_from_dict(d) for d in r.get("features", [])]
     # 旧项目文件里可能存着与 features 不符的文本：加载时按 features 校正

@@ -10,7 +10,7 @@ from Bio.Data.CodonTable import TranslationError
 
 from ..core.align_mapper import AlignmentError, CoverageError, build_mapping
 from ..core.blast_runner import BlastError, default_hits, rank_hits, run_blast
-from ..core.consensus import compare, record_evidence
+from ..core.consensus import review, record_evidence
 from ..core.feature_parser import extract_features
 from ..core.feature_transfer import transfer_features
 from ..core.gb_fetcher import GbFetchError, fetch_gb_text, parse_gb
@@ -73,6 +73,7 @@ class SeqResult:
     detail: AnnotateDetail | None = None
     validation_pending: bool = False
     edit_error: str = ""
+    review_history: list = field(default_factory=list)
 
     def report_row(self) -> dict:
         p = self.provenance
@@ -116,7 +117,7 @@ def _compare_hits(seq_input, cfg, hits, progress):
     if needs_rescue(seq_input, cfg, variants):
         rescue = annotate_sequence(seq_input, replace(cfg, genome_only=True), hits=list(pool.values()), progress=progress)
         variants["Genome"] = rescue
-    assessment = compare(variants, pool, seq_input.source_qualifiers.get("organism", ""))
+    assessment = review(variants, pool, seq_input.source_qualifiers.get("organism", ""))
     chosen = assessment.recommended or assessment.order[0]
     winner = variants[chosen]
     if "Genome" in variants and chosen != "Genome":

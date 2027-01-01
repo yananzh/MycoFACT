@@ -149,6 +149,9 @@ def transfer_features(ref_features, mapping, query_len: int,
                     f"{feat.ftype} segment {p.start}..{p.end} lies inside the aligned interval but cannot be mapped"
                     " (deletion/gap in query); segment dropped - manual review required"))
                 continue
+            if is_cds and ((p is feat.parts[0] and shrink_l) or (p is feat.parts[-1] and shrink_r)):
+                issues.append(Issue("warning", "terminal_gap",
+                                    f"CDS endpoint remapped across a gap at reference {s if shrink_l else e}."))
             parts_rc.append(FeaturePart(
                 start=int(qs), end=int(qe),
                 partial_low=bool(p.partial_low or clip_low or shrink_l),

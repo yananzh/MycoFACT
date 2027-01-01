@@ -39,6 +39,8 @@ class Comparison:
     grades: dict = field(default_factory=dict)
     sources: dict = field(default_factory=dict)
     distinct: int = 0
+    evidence: dict = field(default_factory=dict)
+    flags: dict = field(default_factory=dict)
 
 
 def _structure(features, kind):
@@ -71,6 +73,103 @@ def _groups(variants, eligible):
                 members.extend(keys)
         groups.append((tags, members))
     return [keys for _, keys in groups]
+
+
+REVIEW_CODES = {"structure_conflict", "gene_boundary_conflict", "cds_structure_conflict",
+                "frame_conflict", "partial_conflict", "gene_evidence_limited",
+                "gene_evidence_incomplete", "terminal_boundary_uncertain"}
+
+
+def priority(result):
+    codes = {i.code for i in result.issues if i.level == "warning"}
+    if codes & ((REVIEW_CODES - {"gene_evidence_limited", "gene_evidence_incomplete"}) | {"terminal_gap"}):
+        return "High"
+    if codes == {"gene_evidence_limited"}:
+        return "Low"
+    return "Medium"
+
+
+def direct_ends(result):
+    """Require the original CDS endpoints, partial flags and aligned terminal codons."""
+    detail = getattr(result, "detail", None)
+    if not detail or not detail.mapping:
+        return False
+    m = detail.mapping
+    targets = [f for f in result.features if f.ftype == "CDS" and f.parts]
+    if len(targets) != 1:
+        return False
+    target = targets[0]
+    reverse = m.orientation == "reverse"
+    for ref in detail.ref_features:
+        if ref.ftype != "CDS" or not ref.parts or ref.strand != (-target.strand if reverse else target.strand):
+            continue
+        low, high = ref.parts[0], ref.parts[-1]
+        if min(low.end-low.start, high.end-high.start) < 2:
+            continue
+        ends = [(target.start, target.parts[0].partial_low),
+                (target.end, target.parts[-1].partial_high)]
+        if reverse:
+            ends = [(len(m.query_seq)+1-pos, partial) for pos, partial in reversed(ends)]
+        if ends != [(m.ref_to_query.get(low.start), low.partial_low),
+                    (m.ref_to_query.get(high.end), high.partial_high)]:
+            continue
+        if all(m.ref_to_query.get(r+i*step) == q+i*step
+               and m.ref_seq[r+i*step-1] == m.query_seq[q+i*step-1] in "ACGT"
+               for r, q, step in ((low.start, ends[0][0], 1), (high.end, ends[1][0], -1))
+               for i in range(3)):
+            return True
+    return False
+
+
+def assess_evidence(out, variants, annotations, groups, kind, independent):
+    genes = Counter(g for _, g in annotations.values() if g)
+    targets = Counter(t for t, _ in annotations.values())
+    available = sum(genes.values())
+    mixed = 0 < available < len(annotations)
+    out.conflict = len(genes) > 1 or len(targets) > 1
+    direct = {k for k, (_, gene) in annotations.items() if gene and kind == "CDS"
+              and direct_ends(variants[k]) and variants[k].status in ("green", "yellow")
+              and not any(i.level == "warning" and i.code not in REVIEW_CODES for i in variants[k].issues)
+              and variants[k].provenance.source != "genome"
+              and variants[k].provenance.reference and variants[k].provenance.evidence_ids}
+    ends = sum(bool(direct.intersection(group)) and all(annotations[k][1] for k in group)
+               for group in groups)
+    frames = Counter(tuple(f for _, _, f in t) for t, _ in annotations.values())
+    bounds = Counter(tuple((s, tuple(p[:2] for p in parts)) for s, parts, _ in t)
+                     for t, _ in annotations.values())
+    partial = {tuple(tuple(p[2:] for p in parts) for _, parts, _ in t) for t in targets}
+    for k, (target, gene) in annotations.items():
+        flags = out.flags[k] = []
+        frame = tuple(f for _, _, f in target)
+        coord = tuple((s, tuple(p[:2] for p in parts)) for s, parts, _ in target)
+        out.evidence[k] = dict(target=f"{targets[target]}/{len(annotations)}",
+                               gene=f"{genes[gene]}/{available}" if gene else "N/A",
+                               available=f"{available}/{len(annotations)}",
+                               frame=f"{frames[frame]}/{len(annotations)}" if kind == "CDS" else "N/A",
+                               boundaries=f"{bounds[coord]}/{len(annotations)}",
+                               direct_sources=ends if kind == "CDS" and not out.conflict else "N/A")
+        if len(genes) > 1:
+            flags.append(Issue("warning", "gene_boundary_conflict", "Known gene boundaries or partial flags differ."))
+        if len(bounds) > 1:
+            code = "cds_structure_conflict" if kind == "CDS" else "structure_conflict"
+            flags.append(Issue("warning", code, f"{kind} coordinates or strand differ."))
+        if len(frames) > 1 and kind == "CDS":
+            flags.append(Issue("warning", "frame_conflict", "CDS reading frames differ."))
+        if len(partial) > 1 and len(bounds) == 1:
+            flags.append(Issue("warning", "partial_conflict", "Target partial flags differ."))
+        if mixed and not out.conflict:
+            if not gene and any(i.code == "gene_missing" for i in variants[k].issues):
+                continue
+            if not gene or independent[annotations[k]] < 2:
+                flags.append(Issue("warning", "gene_evidence_limited", "Fewer than two independent sources support this gene."))
+            elif kind != "CDS" or ends < 2:
+                feature = next(f for f in variants[k].features if f.ftype == kind and f.parts)
+                flags.append(Issue("warning", "terminal_boundary_uncertain",
+                                   f"Partial gene evidence. Verify {kind} ends {feature.start} and "
+                                   f"{feature.end}. Direct CDS sources: {ends}."))
+            else:
+                flags.append(Issue("info", "gene_evidence_incomplete",
+                                   "Some references omit gene. Known genes agree and independent CDS ends match."))
 
 
 def compare(variants, preferred=(), species=""):
@@ -114,8 +213,7 @@ def compare(variants, preferred=(), species=""):
         annotations[key] = (shape[0], gene[0] if gene else ())
     totals = Counter(annotations.values())
     out.support = {k: f"{totals[sig]}/{len(shapes)}" for k, sig in annotations.items()}
-    gene_conflict = len({sig[1] for sig in annotations.values()}) > 1
-    out.conflict = len(totals) > 1
+    gene_conflict = len({sig[1] for sig in annotations.values() if sig[1]}) > 1
     votes = []
     duplicates = {}
     groups = _groups(variants, shapes)
@@ -127,6 +225,7 @@ def compare(variants, preferred=(), species=""):
         if len(structures) == 1:
             independent[annotations[keys[0]]] += 1
     out.sources = {k: f"{independent[sig]}/{len(groups)}" for k, sig in annotations.items()}
+    assess_evidence(out, variants, annotations, groups, presets[next(iter(markers))].kind, independent)
     for keys in groups:
         if len({shapes[k] for k in keys}) > 1:
             out.conflict = True
@@ -150,14 +249,14 @@ def compare(variants, preferred=(), species=""):
         r = variants[key]
         p = r.provenance
         full, splice, frame = [counts[i][value] for i, value in enumerate(sig)]
-        warnings = [i.code for i in r.issues if i.level == "warning"]
+        warnings = [i.code for i in r.issues if i.level == "warning" and i.code not in REVIEW_CODES]
         same = bool(species and p.organism and len(species.split()) >= 2 and
                     species.casefold().split()[:2] == p.organism.casefold().split()[:2])
         nt = p.nt_identity if p.nt_identity is not None else -1
         aa = p.protein_identity if p.protein_identity is not None else -1
         # Rank by independently corroborated structure, then QC, identity and stable input rank.
         corroborated = independent[annotations[key]]
-        uncertain = (out.conflict or warnings or r.status != "green" or
+        uncertain = (out.conflict or any(i.level == "warning" for i in out.flags[key]) or warnings or r.status != "green" or
                      p.source == "genome" or not p.reference or p.nt_identity is None)
         out.grades[key] = "C" if uncertain else ("A" if corroborated >= 2 else "B")
         # An absent gene is missing evidence, never a vote against a documented gene.
@@ -167,6 +266,9 @@ def compare(variants, preferred=(), species=""):
                        p.marker_match is True, same, nt, aa)
         notes = [f"Matching annotations {out.support[key]}", f"Independent support {out.sources[key]}",
                  f"Reliability {out.grades[key]}"]
+        labels = {"target": "Target agreement", "gene": "Known gene agreement", "available": "Gene availability",
+                  "frame": "Frame agreement", "boundaries": "Boundary agreement", "direct_sources": "Direct CDS sources"}
+        notes.extend(f"{labels[label]} {value}" for label, value in out.evidence[key].items())
         if gene_conflict:
             bounds = ", ".join(f"{part[0]}–{part[1]}" for _, parts, _ in annotations[key][1]
                                for part in parts)
@@ -207,18 +309,21 @@ def review(variants, preferred=(), species=""):
     """Recompute cross-reference warnings without feeding them back into ranking."""
     from .validator import status_of
     for result in variants.values():
-        if any(i.code == "structure_conflict" for i in result.issues):
-            result.issues = [i for i in result.issues if i.code != "structure_conflict"]
+        if any(i.code in REVIEW_CODES for i in result.issues):
+            result.issues = [i for i in result.issues if i.code not in REVIEW_CODES]
             if result.status == "yellow":
                 result.status = status_of(result.issues)
     comparison = compare(variants, preferred, species)
-    if comparison.conflict:
+    if comparison.flags or comparison.conflict:
         for key, result in variants.items():
             if result.status not in ("green", "yellow") or getattr(result, "validation_pending", False):
                 continue
             if key not in comparison.support and comparison.support:
                 continue
-            result.issues.append(Issue("warning", "structure_conflict",
-                                       "Reference annotations disagree. Compare gene and target boundaries before export."))
-            result.status = "yellow"
+            flags = comparison.flags.get(key)
+            if flags is None:
+                flags = [Issue("warning", "structure_conflict", comparison.summary)]
+            result.issues.extend(flags)
+            if any(i.level == "warning" for i in flags):
+                result.status = "yellow"
     return comparison

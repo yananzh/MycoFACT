@@ -84,7 +84,7 @@ splice and identity checks still apply. No query bases are added. Offline
 `--ref-gb` and unrecognized markers skip online fallback. Assemblies without
 verifiable annotations cannot be used for transfer.
 
-### Review and recovery (v0.5.1)
+### Review and recovery (v0.5.2)
 
 Use **Compare structures** to inspect strand, partial ends and boundaries on the query axis.
 Orange marks differences. Hover over Identity for BLAST, alignment, CDS and protein values.
@@ -101,7 +101,9 @@ when the regular pool fails or no eligible hit is found, given species, email an
 Each candidate must pass validation. Ties in alignment identity require review and differences
 of at most 0.5 percentage points are flagged. Manual and local references remain explicit choices.
 
-### Comparing references (v0.5.1)
+### Comparing references (v0.5.2)
+
+Hover over Support for agreement by feature and independent evidence. Missing gene evidence among candidates requires matching structures and two independent sources with genes and direct CDS endpoints to qualify for an informational notice. Batch review filters by marker, reason and priority. Double-click to inspect a sequence. Record reasons for selected rows in the project and HTML report while retaining QC findings.
 
 Step 2 selects up to five references by default (adjustable from 1 to 5). Both the GUI and automatic CLI searches select only eligible hits with exactly 100% query coverage. When none qualify, supply species and email for genome lookup.
 **Recommended** is a suggestion. **Use** controls export. A recheck does not replace a manual choice.
