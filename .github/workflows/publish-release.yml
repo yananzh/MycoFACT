@@ -1,0 +1,86 @@
+name: Publish verified release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag
+        required: true
+        type: string
+      ci_run:
+        description: Successful CI run ID for this tag
+        required: true
+        type: string
+      build_run:
+        description: Successful Build run ID for this tag
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: release-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RELEASE_TAG: ${{ inputs.tag }}
+      CI_RUN: ${{ inputs.ci_run }}
+      BUILD_RUN: ${{ inputs.build_run }}
+    steps:
+      - name: Verify the tagged CI and Build runs
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$CI_RUN" =~ ^[0-9]+$ && "$BUILD_RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GH_REPO/git/ref/tags/$RELEASE_TAG" > /dev/null
+          commit=$(gh api "repos/$GH_REPO/commits/$RELEASE_TAG" --jq .sha)
+          verify_run() {
+            local run_id=$1 workflow_path=$2
+            gh api "repos/$GH_REPO/actions/runs/$run_id" |
+              jq -e --arg tag "$RELEASE_TAG" --arg sha "$commit" --arg path "$workflow_path" '
+                .event == "push" and .head_branch == $tag and .head_sha == $sha
+                and .path == $path and .status == "completed" and .conclusion == "success"
+              ' > /dev/null
+          }
+          verify_run "$CI_RUN" .github/workflows/ci.yml
+          verify_run "$BUILD_RUN" .github/workflows/build.yml
+
+      - name: Download the tagged build archives
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.build_run }}
+          pattern: MycoFACT-${{ inputs.tag }}-*
+          path: release-assets
+          merge-multiple: true
+
+      - name: Verify and publish the three packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          prefix="release-assets/MycoFACT-$RELEASE_TAG"
+          windows="$prefix-windows-x64.zip"
+          macos="$prefix-macos-arm64.zip"
+          linux="$prefix-linux-x64.tar.gz"
+          unzip -tq "$windows"
+          unzip -tq "$macos"
+          tar -tzf "$linux" > /dev/null
+          [[ $(find release-assets -type f | wc -l) -eq 3 ]]
+          sha256sum "$windows" "$macos" "$linux"
+          cat >release-notes.md <<EOF
+          This patch release includes the benchmark freeze-check fix for clean tagged checkouts.
+
+          Packages are available for Windows x64, macOS Apple silicon and Linux x64.
+
+          The tagged [CI run]($GITHUB_SERVER_URL/$GH_REPO/actions/runs/$CI_RUN) and [three-platform build]($GITHUB_SERVER_URL/$GH_REPO/actions/runs/$BUILD_RUN) passed.
+          EOF
+          gh release create "$RELEASE_TAG" "$windows" "$macos" "$linux" \
+            --verify-tag --title "MycoFACT $RELEASE_TAG" --notes-file release-notes.md
