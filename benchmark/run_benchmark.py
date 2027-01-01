@@ -42,8 +42,10 @@ def _git(args: list[str]) -> str:
 def check_frozen(
     set_name: str,
     force: bool = False,
-    git: Callable[[list[str]], str] = _git,
+    git: Callable[[list[str]], str] | None = None,
 ) -> FreezeInfo:
+    if git is None:
+        git = _git
     try:
         commit = git(["rev-parse", "HEAD"])
         dirty = bool(
