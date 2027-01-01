@@ -76,11 +76,9 @@ jobs:
           [[ $(find release-assets -type f | wc -l) -eq 3 ]]
           sha256sum "$windows" "$macos" "$linux"
           cat >release-notes.md <<EOF
-          This patch release includes the benchmark freeze-check fix for clean tagged checkouts.
-
           Packages are available for Windows x64, macOS Apple silicon and Linux x64.
 
           The tagged [CI run]($GITHUB_SERVER_URL/$GH_REPO/actions/runs/$CI_RUN) and [three-platform build]($GITHUB_SERVER_URL/$GH_REPO/actions/runs/$BUILD_RUN) passed.
           EOF
           gh release create "$RELEASE_TAG" "$windows" "$macos" "$linux" \
-            --verify-tag --title "MycoFACT $RELEASE_TAG" --notes-file release-notes.md
+            --verify-tag --title "MycoFACT $RELEASE_TAG" --notes-file release-notes.md --generate-notes
